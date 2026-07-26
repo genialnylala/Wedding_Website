@@ -79,7 +79,7 @@
         },
         {
           "type": "list",
-          "items": ["A car", "A scooter", "An ATV"]
+          "items": ["A car", "A scooter", "An ATV", "An E-bike"]
         },
         {
           "type": "paragraph",
