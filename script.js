@@ -220,6 +220,10 @@ function renderSchedule(scheduleData, lang) {
     throw new Error("Missing schedule content element.");
   }
 
+  const scheduleSection = byId("schedule");
+  const scheduleLabel = scheduleSection?.querySelector('[data-i18n="scheduleLabel"]');
+  const scheduleTitle = scheduleSection?.querySelector('[data-i18n="scheduleTitle"]');
+
   container.innerHTML = "";
 
   if (scheduleData.days) {
@@ -236,6 +240,14 @@ function renderSchedule(scheduleData, lang) {
 
     const daysDiv = document.createElement("div");
     daysDiv.className = "rich-section";
+
+    if (scheduleLabel) {
+      container.appendChild(scheduleLabel);
+    }
+    if (scheduleTitle) {
+      container.appendChild(scheduleTitle);
+    }
+
     for (const day of scheduleData.days) {
       const dayDiv = document.createElement("div");
       dayDiv.className = "schedule-day";
