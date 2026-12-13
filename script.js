@@ -22,8 +22,6 @@ const UI_TEXT = {
     scheduleChecklistTitle: "Don't forget:",
     travelLabel: "Travel",
     travelTitle: "Travel & Stay",
-    travelPlannerLabel: "Travel Planner",
-    travelPlannerTitle: "Plan your journey",
     faqTitle: "Guest Questions",
     errorTitle: "Content failed to load",
     errorBody: "Please check your content files in /content and try again."
@@ -44,8 +42,6 @@ const UI_TEXT = {
     scheduleChecklistTitle: "Nie zapomnij:",
     travelLabel: "Podróż",
     travelTitle: "Dojazd i nocleg",
-    travelPlannerLabel: "Planer podróży",
-    travelPlannerTitle: "Zaplanuj swoją podróż",
     faqTitle: "Pytania gości",
     errorTitle: "Nie udało się wczytać treści",
     errorBody: "Sprawdź pliki w /content i spróbuj ponownie."
@@ -66,8 +62,6 @@ const UI_TEXT = {
     scheduleChecklistTitle: "Μην ξεχάσετε:",
     travelLabel: "Ταξίδι",
     travelTitle: "Μετακίνηση και διαμονή",
-    travelPlannerLabel: "Πλάνο ταξιδιού",
-    travelPlannerTitle: "Προγραμματίστε το ταξίδι σας",
     faqTitle: "Ερωτήσεις καλεσμένων",
     errorTitle: "Δεν ήταν δυνατή η φόρτωση περιεχομένου",
     errorBody: "Ελέγξτε τα αρχεία στο /content και δοκιμάστε ξανά."

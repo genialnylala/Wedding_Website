@@ -3,810 +3,629 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patmos Wedding Travel Planner (1–8 June 2027)</title>
+  <title>Patmos Wedding Travel Planner (June 1–8, 2027)</title>
   <style>
     :root {
-      --bg: #faf9f6;
-      --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #1d4ed8;
-      --flight: #2563eb;
-      --buffer: #f59e0b;
-      --dodekanisos: #0d9488;
-      --bluestar: #1e3a8a;
-      --patmos: #10b981;
+      --bg: #faf9f6; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --green: #059669; --green-soft: #ecfdf5; --teal: #0d9488; --teal-soft: #f0fdfa;
+      --blue: #2563eb; --blue-soft: #eff6ff; --amber-bg: #fffbeb; --amber-border: #fde68a; --amber-ink: #78350f;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.01em;
-    }
-    .header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .lang-switch {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.15s ease;
-    }
-    .lang-btn.active {
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .filter-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .filter-group select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--ink);
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.84rem;
-      margin-bottom: 18px;
-      padding: 10px 14px;
-      background: #f8fafc;
-      border-radius: 10px;
-    }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 500;
-    }
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-    .timeline-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    .timeline-grid {
-      min-width: 820px;
-    }
-    .days-header {
-      display: grid;
-      grid-template-columns: 270px repeat(8, 1fr);
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-    }
-    .days-header div {
-      padding: 10px 4px;
-      border-right: 1px solid var(--border);
-    }
-    .days-header div:first-child {
-      text-align: left;
-      padding-left: 14px;
-    }
-    .days-header div.wedding-day {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      border-bottom: 1px solid var(--border);
-      align-items: center;
-      transition: background 0.15s ease;
-    }
-    .row:last-child { border-bottom: none; }
-    .row:hover { background: #f8fafc; }
-    .row-meta {
-      padding: 12px 14px;
-      border-right: 1px solid var(--border);
-    }
-    .row-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 3px;
-    }
-    .row-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .track {
-      position: relative;
-      height: 54px;
-      background-image: repeating-linear-gradient(
-        to right,
-        transparent,
-        transparent calc(12.5% - 1px),
-        #f1f5f9 calc(12.5% - 1px),
-        #f1f5f9 12.5%
-      );
-    }
-    .bar {
-      position: absolute;
-      top: 12px;
-      height: 30px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0 6px;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .bar:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-      z-index: 5;
-    }
-    .detail-box {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-    }
-    .detail-box h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-    .detail-box p {
-      margin: 4px 0;
-      font-size: 0.9rem;
-      color: #334155;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: #e0e7ff;
-      color: #1e40af;
-      margin-right: 6px;
+    body { margin: 0; padding: 18px 12px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .patmos-planner { max-width: 1200px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 10px 30px rgba(15,23,42,0.06); }
+    .pp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .pp-title { margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .pp-sub { margin: 5px 0 10px; color: var(--muted); font-size: 0.9rem; }
+    .pp-price-pill { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .pp-lang-group { display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 10px; gap: 4px; }
+    .pp-lang-btn { border: none; background: transparent; padding: 7px 13px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
+    .pp-lang-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .pp-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .pp-filter label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 5px; }
+    .pp-filter select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.86rem; font-weight: 600; background: #fff; color: var(--ink); cursor: pointer; }
+    .pp-legend { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; font-size: 0.79rem; margin-bottom: 12px; }
+    .pp-legend-items { display: flex; flex-wrap: wrap; gap: 14px; }
+    .pp-legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .pp-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .pp-axis-scale { display: grid; grid-template-columns: 315px 1fr 180px; padding: 5px 14px; font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .pp-scale-ticks { display: flex; justify-content: space-between; padding: 0 4px; }
+    .pp-chart-box { border: 1px solid var(--border); border-radius: 14px; max-height: 420px; overflow-y: auto; background: #fff; }
+    .pp-row { display: grid; grid-template-columns: 315px 1fr 180px; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.12s; }
+    .pp-row:last-child { border-bottom: none; }
+    .pp-row:hover { background: #f8fafc; }
+    .pp-row.selected { background: var(--blue-soft); border-left: 4px solid var(--blue); padding-left: 10px; }
+    .pp-route-name { font-weight: 700; font-size: 0.84rem; color: var(--ink); }
+    .pp-route-dates { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .pp-bar-track { width: 100%; height: 24px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .pp-bar-fill { height: 100%; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-size: 0.74rem; font-weight: 800; transition: width 0.22s ease; white-space: nowrap; }
+    .pp-price-col { text-align: right; font-weight: 800; font-size: 0.83rem; color: var(--ink); }
+    .pp-price-col .pp-breakdown { display: block; font-weight: 600; font-size: 0.7rem; color: #0f766e; }
+    .pp-price-col .pp-per { display: block; font-weight: 600; font-size: 0.68rem; color: var(--muted); }
+    .pp-empty { padding: 26px; text-align: center; color: var(--muted); font-weight: 600; }
+    .pp-inspector { margin-top: 16px; border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: #f8fafc; }
+    .pp-insp-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .pp-insp-title { margin: 0; font-size: 1.1rem; font-weight: 800; }
+    .pp-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pp-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .pp-badge-stay { background: var(--green-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .pp-badge-price { background: #e0e7ff; color: #1e40af; border: 1px solid #c7d2fe; }
+    .pp-badge-split { background: var(--teal-soft); color: #115e59; border: 1px solid #99f6e4; }
+    .pp-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-2tabs { border: none; background: #0f172a; color: #fff; font-weight: 700; font-size: 0.81rem; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+    .btn-2tabs:hover { background: #1e293b; }
+    .btn-link { text-decoration: none; font-weight: 700; font-size: 0.81rem; padding: 9px 13px; border-radius: 10px; color: #fff; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-sky { background: var(--blue); }
+    .btn-ferry { background: var(--teal); }
+    .pp-legs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .pp-leg-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+    .pp-leg-card h4 { margin: 0 0 9px; font-size: 0.9rem; font-weight: 800; }
+    .pp-steps { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #1e293b; }
+    .pp-steps li { margin-bottom: 6px; }
+    .pp-info-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 14px; }
+    .pp-note { padding: 11px 14px; border-radius: 10px; background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-ink); font-size: 0.79rem; }
+    .pp-note strong { display: block; margin-bottom: 3px; }
+    @media (max-width: 780px) {
+      .pp-axis-scale { display: none; }
+      .pp-row { grid-template-columns: 1fr; gap: 6px; }
+      .pp-price-col { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div>
-        <h1 id="ui-title">Patmos Wedding Travel Planner (June 1–8, 2027)</h1>
-        <p id="ui-subtitle">Click any travel bar to inspect exact airports, airlines, ferries, and price estimates.</p>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button class="lang-btn active" data-lang="en">English</button>
-        <button class="lang-btn" data-lang="el">Ελληνικά</button>
-        <button class="lang-btn" data-lang="pl">Polski</button>
-      </div>
+
+<div class="patmos-planner">
+  <div class="pp-header">
+    <div>
+      <h2 class="pp-title" id="pp-title">Patmos Wedding Travel Planner (June 1–8, 2027)</h2>
+      <p class="pp-sub" id="pp-sub">Click any route bar below to see exact Outbound &amp; Return steps and book in 2 tabs.</p>
+      <div class="pp-price-pill" id="pp-pill">💶 All Prices = Round-Trip (Back &amp; Forth) Total for 1 Person (Flight + Ferry Combined)</div>
     </div>
-
-    <div class="filters">
-      <div class="filter-group">
-        <label id="lbl-origin" for="filter-origin">Departure City / Airport</label>
-        <select id="filter-origin">
-          <option value="ALL">All Origins</option>
-          <option value="VIE">Vienna (VIE)</option>
-          <option value="PL">Poland (KRK / WAW / GDN / KTW)</option>
-          <option value="MUC">Munich (MUC)</option>
-          <option value="ATH">Athens / Piraeus (ATH / PIR)</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label id="lbl-depart" for="filter-depart">Outbound Date</label>
-        <select id="filter-depart">
-          <option value="ALL">All Dates (1/6 – 4/6)</option>
-          <option value="1/6">1/6 (Tue)</option>
-          <option value="2/6">2/6 (Wed)</option>
-          <option value="3/6">3/6 (Thu)</option>
-          <option value="4/6">4/6 (Fri)</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label id="lbl-return" for="filter-return">Return Date</label>
-        <select id="filter-return">
-          <option value="ALL">All Dates (6/6 – 8/6)</option>
-          <option value="6/6">6/6 (Sun)</option>
-          <option value="7/6">7/6 (Mon)</option>
-          <option value="8/6">8/6 (Tue)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="legend" id="ui-legend"></div>
-
-    <div class="timeline-wrap">
-      <div class="timeline-grid">
-        <div class="days-header" id="ui-days"></div>
-        <div id="ui-rows"></div>
-      </div>
-    </div>
-
-    <div class="detail-box" id="ui-detail">
-      <h3 id="detail-title">Select a bar on the timeline above</h3>
-      <p id="detail-body">Filter by your departure airport, outbound date (1/6–4/6), and return date (6/6–8/6) to compare flight and ferry options.</p>
+    <div class="pp-lang-group">
+      <button type="button" class="pp-lang-btn active" data-lang="en">English</button>
+      <button type="button" class="pp-lang-btn" data-lang="el">Ελληνικά</button>
+      <button type="button" class="pp-lang-btn" data-lang="pl">Polski</button>
     </div>
   </div>
 
-  <script>
-    const I18N = {
-      en: {
-        title: "Patmos Wedding Travel Planner (June 1–8, 2027)",
-        subtitle: "Click any travel bar to inspect exact airports, airlines, ferries, and price estimates.",
-        origin: "Departure City / Airport",
-        depart: "Outbound Date",
-        ret: "Return Date",
-        allOrigins: "All Origins",
-        allDepart: "All Dates (1/6 – 4/6)",
-        allReturn: "All Dates (6/6 – 8/6)",
-        routeCol: "Ready-Made Route Option",
-        days: ["1/6 Tue", "2/6 Wed", "3/6 Thu", "4/6 Fri", "5/6 Sat ★", "6/6 Sun", "7/6 Mon", "8/6 Tue"],
-        legs: {
-          flight: "Flight",
-          buffer: "Port Transfer / Overnight Buffer",
-          dodekanisos: "Dodekanisos Seaways",
-          bluestar: "Blue Star Ferries",
-          patmos: "On Patmos"
-        },
-        promptTitle: "Click any segment on the timeline",
-        promptBody: "View flight carriers, ferry departure times (Blue Star Ferries & Dodekanisos Seaways), and round-trip price ranges."
-      },
-      el: {
-        title: "Πλάνο Ταξιδιού Γάμου στην Πάτμο (1–8 Ιουνίου 2027)",
-        subtitle: "Κάντε κλικ σε οποιαδήποτε μπάρα για να δείτε αεροδρόμια, πτήσεις, πλοία και εκτιμώμενο κόστος.",
-        origin: "Πόλη / Αεροδρόμιο Αναχώρησης",
-        depart: "Ημερομηνία Μετάβασης",
-        ret: "Ημερομηνία Επιστροφής",
-        allOrigins: "Όλες οι Αφετηρίες",
-        allDepart: "Όλες οι Ημερομηνίες (1/6 – 4/6)",
-        allReturn: "Όλες οι Ημερομηνίες (6/6 – 8/6)",
-        routeCol: "Έτοιμες Επιλογές Διαδρομής",
-        days: ["1/6 Τρί", "2/6 Τετ", "3/6 Πέμ", "4/6 Παρ", "5/6 Σάβ ★", "6/6 Κυρ", "7/6 Δευ", "8/6 Τρί"],
-        legs: {
-          flight: "Πτήση",
-          buffer: "Μεταφορά / Διανυκτέρευση",
-          dodekanisos: "Dodekanisos Seaways",
-          bluestar: "Blue Star Ferries",
-          patmos: "Στην Πάτμο"
-        },
-        promptTitle: "Επιλέξτε ένα τμήμα στο χρονοδιάγραμμα",
-        promptBody: "Δείτε λεπτομέρειες πτήσεων, ωράρια πλοίων (Blue Star Ferries & Dodekanisos Seaways) και εκτιμώμενες τιμές."
-      },
-      pl: {
-        title: "Planer Podróży na Ślub na Patmos (1–8 czerwca 2027)",
-        subtitle: "Kliknij dowolny pasek na osi czasu, aby zobaczyć lotniska, linie lotnicze, promy i szacowane ceny.",
-        origin: "Miasto / Lotnisko wylotu",
-        depart: "Data wylotu",
-        ret: "Data powrotu",
-        allOrigins: "Wszystkie miasta",
-        allDepart: "Wszystkie daty (1/6 – 4/6)",
-        allReturn: "Wszystkie daty (6/6 – 8/6)",
-        routeCol: "Gotowe opcje podróży",
-        days: ["1/6 Wt", "2/6 Śr", "3/6 Czw", "4/6 Pt", "5/6 Sob ★", "6/6 Nd", "7/6 Pon", "8/6 Wt"],
-        legs: {
-          flight: "Lot",
-          buffer: "Transfer / Nocleg buforowy",
-          dodekanisos: "Dodekanisos Seaways",
-          bluestar: "Blue Star Ferries",
-          patmos: "Na Patmos"
-        },
-        promptTitle: "Kliknij dowolny etap na osi czasu",
-        promptBody: "Sprawdź szczegóły lotów, godziny promów (Blue Star Ferries i Dodekanisos Seaways) oraz szacowane koszty."
-      }
-    };
+  <div class="pp-filters">
+    <div class="pp-filter"><label id="lbl-origin" for="sel-origin">Departure City</label><select id="sel-origin"></select></div>
+    <div class="pp-filter"><label id="lbl-out" for="sel-out">Outbound Date</label><select id="sel-out"></select></div>
+    <div class="pp-filter"><label id="lbl-ret" for="sel-ret">Return Date</label><select id="sel-ret"></select></div>
+    <div class="pp-filter"><label id="lbl-budget" for="sel-budget">Budget &amp; Route Type</label><select id="sel-budget"></select></div>
+  </div>
 
-    // Total timeline = 8 days = 192 hours starting Tue 1/6 00:00
-    const TOTAL_HOURS = 192;
+  <div class="pp-legend">
+    <div class="pp-legend-items" id="pp-legend-items"></div>
+    <div id="pp-axis-note" style="color:var(--muted);font-weight:600;"></div>
+  </div>
 
-    const ROUTES = [
-      {
-        origin: "VIE", depart: "1/6", ret: "6/6", price: "€170–€260",
-        title: {
-          en: "Vienna (VIE) → Kos (KGS) → Patmos (1/6 → 6/6)",
-          el: "Βιέννη (VIE) → Κως (KGS) → Πάτμος (1/6 → 6/6)",
-          pl: "Wiedeń (VIE) → Kos (KGS) → Patmos (1/6 → 6/6)"
-        },
-        segs: [
-          { type: "flight", s: 6, e: 9.3, label: "VIE→KGS", info: {
-            en: "Austrian / Ryanair early flight VIE → KGS (06:00–09:20).",
-            el: "Πρωινή πτήση Austrian / Ryanair VIE → KGS (06:00–09:20).",
-            pl: "Poranny lot Austrian / Ryanair VIE → KGS (06:00–09:20)."
-          }},
-          { type: "dodekanisos", s: 10.4, e: 12.7, label: "10:25 Catamaran", info: {
-            en: "Dodekanisos Express KGS → Patmos (10:25–12:40, ~€23–€48).",
-            el: "Dodekanisos Express Κως → Πάτμος (10:25–12:40, ~23–48 €).",
-            pl: "Dodekanisos Express Kos → Patmos (10:25–12:40, ok. 23–48 €)."
-          }},
-          { type: "patmos", s: 12.7, e: 129.75, label: "Patmos", info: {
-            en: "5 nights on Patmos (1/6–6/6).",
-            el: "5 διανυκτερεύσεις στην Πάτμο (1/6–6/6).",
-            pl: "5 nocy na Patmos (1/6–6/6)."
-          }},
-          { type: "dodekanisos", s: 129.75, e: 131.9, label: "09:45 Boat", info: {
-            en: "Dodekanisos Express Patmos → KGS (Sun 6/6, 09:45–11:55).",
-            el: "Dodekanisos Express Πάτμος → Κως (Κυρ 6/6, 09:45–11:55).",
-            pl: "Dodekanisos Express Patmos → Kos (nd. 6/6, 09:45–11:55)."
-          }},
-          { type: "flight", s: 137.5, e: 138.9, label: "KGS→VIE", info: {
-            en: "Afternoon return flight KGS → VIE (17:30–18:55).",
-            el: "Απογευματινή πτήση επιστροφής KGS → VIE (17:30–18:55).",
-            pl: "Popołudniowy lot powrotny KGS → VIE (17:30–18:55)."
-          }}
-        ]
-      },
-      {
-        origin: "VIE", depart: "2/6", ret: "7/6", price: "€160–€240",
-        title: {
-          en: "Vienna (VIE) → Athens (ATH) → Piraeus (2/6 → 7/6)",
-          el: "Βιέννη (VIE) → Αθήνα (ATH) → Πειραιάς (2/6 → 7/6)",
-          pl: "Wiedeń (VIE) → Ateny (ATH) → Pireus (2/6 → 7/6)"
-        },
-        segs: [
-          { type: "flight", s: 33.5, e: 36.75, label: "VIE→ATH", info: {
-            en: "Ryanair / Austrian / Aegean VIE → ATH (Wed 2/6, 09:30–12:45).",
-            el: "Ryanair / Austrian / Aegean VIE → ATH (Τετ 2/6, 09:30–12:45).",
-            pl: "Ryanair / Austrian / Aegean VIE → ATH (śr. 2/6, 09:30–12:45)."
-          }},
-          { type: "buffer", s: 36.75, e: 39, label: "PIR", info: {
-            en: "Metro Line 3 or X96 Bus from ATH to Piraeus Gate E1 (~60–90 min).",
-            el: "Μετρό Γραμμή 3 ή X96 από ATH προς Πειραιά Πύλη Ε1 (~60–90').",
-            pl: "Metro linia 3 lub autobus X96 z ATH do Pireusu bramka E1 (~60–90 min)."
-          }},
-          { type: "bluestar", s: 39, e: 46.3, label: "Blue Star", info: {
-            en: "Blue Star Ferries Piraeus → Patmos (15:00–22:20, ~€44–€57).",
-            el: "Blue Star Ferries Πειραιάς → Πάτμος (15:00–22:20, ~44–57 €).",
-            pl: "Blue Star Ferries Pireus → Patmos (15:00–22:20, ok. 44–57 €)."
-          }},
-          { type: "patmos", s: 46.3, e: 144.25, label: "Patmos", info: {
-            en: "Full stay on Patmos including all of Sunday 6/6.",
-            el: "Πλήρης διαμονή στην Πάτμο συμπεριλαμβανομένης όλης της Κυριακής 6/6.",
-            pl: "Pełny pobyt na Patmos wraz z całą niedzielą 6/6."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Overnight", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Mon 7/6, 00:15–08:25; cabins ~€95–€150).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Δευ 7/6, 00:15–08:25· καμπίνες ~95–150 €).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (pon. 7/6, 00:15–08:25; kabiny ok. 95–150 €)."
-          }},
-          { type: "flight", s: 156.5, e: 157.9, label: "ATH→VIE", info: {
-            en: "Midday flight ATH → VIE (12:30–13:55).",
-            el: "Μεσημεριανή πτήση ATH → VIE (12:30–13:55).",
-            pl: "Lot w południe ATH → VIE (12:30–13:55)."
-          }}
-        ]
-      },
-      {
-        origin: "VIE", depart: "3/6", ret: "8/6", price: "€180–€270",
-        title: {
-          en: "Vienna (VIE) → Kos (KGS) + Overnight Buffer (3/6 → 8/6)",
-          el: "Βιέννη (VIE) → Κως (KGS) + Διανυκτέρευση (3/6 → 8/6)",
-          pl: "Wiedeń (VIE) → Kos (KGS) + Nocleg buforowy (3/6 → 8/6)"
-        },
-        segs: [
-          { type: "flight", s: 64.7, e: 68, label: "VIE→KGS", info: {
-            en: "Ryanair / Austrian afternoon flight VIE → KGS (Thu 3/6, 16:40–20:00).",
-            el: "Απογευματινή πτήση Ryanair / Austrian VIE → KGS (Πέμ 3/6, 16:40–20:00).",
-            pl: "Popołudniowy lot Ryanair / Austrian VIE → KGS (czw. 3/6, 16:40–20:00)."
-          }},
-          { type: "buffer", s: 68, e: 82.4, label: "Kos Night", info: {
-            en: "Relaxed 1-night stay in Kos Town before morning catamaran.",
-            el: "Χαλαρή διανυκτέρευση στην πόλη της Κω πριν το πρωινό καταμαράν.",
-            pl: "Spokojny nocleg w mieście Kos przed porannym katamaranem."
-          }},
-          { type: "dodekanisos", s: 82.4, e: 84.7, label: "10:25 Boat", info: {
-            en: "Dodekanisos Express KGS → Patmos (Fri 4/6, 10:25–12:40).",
-            el: "Dodekanisos Express Κως → Πάτμος (Παρ 4/6, 10:25–12:40).",
-            pl: "Dodekanisos Express Kos → Patmos (pt. 4/6, 10:25–12:40)."
-          }},
-          { type: "patmos", s: 84.7, e: 178.75, label: "Patmos", info: {
-            en: "4 nights on Patmos (4/6–8/6).",
-            el: "4 διανυκτερεύσεις στην Πάτμο (4/6–8/6).",
-            pl: "4 noce na Patmos (4/6–8/6)."
-          }},
-          { type: "dodekanisos", s: 178.75, e: 181, label: "10:45 Boat", info: {
-            en: "Dodekanisos Express Patmos → KGS (Tue 8/6, 10:45–13:00).",
-            el: "Dodekanisos Express Πάτμος → Κως (Τρί 8/6, 10:45–13:00).",
-            pl: "Dodekanisos Express Patmos → Kos (wt. 8/6, 10:45–13:00)."
-          }},
-          { type: "flight", s: 186.7, e: 188.1, label: "KGS→VIE", info: {
-            en: "Evening flight KGS → VIE (18:40–20:05).",
-            el: "Βραδινή πτήση KGS → VIE (18:40–20:05).",
-            pl: "Wieczorny lot KGS → VIE (18:40–20:05)."
-          }}
-        ]
-      },
-      {
-        origin: "VIE", depart: "4/6", ret: "7/6", price: "€230–€380",
-        title: {
-          en: "Vienna (VIE) → ATH → Piraeus (4/6 → 7/6 Weekend Sprint)",
-          el: "Βιέννη (VIE) → ATH → Πειραιάς (4/6 → 7/6 Σύντομο ΣΚ)",
-          pl: "Wiedeń (VIE) → ATH → Pireus (4/6 → 7/6 Szybki weekend)"
-        },
-        segs: [
-          { type: "flight", s: 84.5, e: 86.7, label: "VIE→ATH", info: {
-            en: "Austrian / Aegean midday flight landing in ATH before 15:30.",
-            el: "Μεσημεριανή πτήση Austrian / Aegean με άφιξη ATH πριν τις 15:30.",
-            pl: "Lot w południe Austrian / Aegean z lądowaniem w ATH przed 15:30."
-          }},
-          { type: "bluestar", s: 90, e: 98.2, label: "18:00 Ferry", info: {
-            en: "Blue Star 2 Piraeus → Patmos (Fri 4/6, 18:00–02:10 Sat).",
-            el: "Blue Star 2 Πειραιάς → Πάτμος (Παρ 4/6, 18:00–02:10 Σάβ).",
-            pl: "Blue Star 2 Pireus → Patmos (pt. 4/6, 18:00–02:10 sob.)."
-          }},
-          { type: "patmos", s: 98.2, e: 144.25, label: "Patmos", info: {
-            en: "Weekend on Patmos (Sat 5/6 & Sun 6/6).",
-            el: "Σαββατοκύριακο στην Πάτμο (Σάβ 5/6 & Κυρ 6/6).",
-            pl: "Weekend na Patmos (sob. 5/6 i nd. 6/6)."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Overnight", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Mon 7/6, 00:15–08:25).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Δευ 7/6, 00:15–08:25).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (pon. 7/6, 00:15–08:25)."
-          }},
-          { type: "flight", s: 156.5, e: 157.9, label: "ATH→VIE", info: {
-            en: "Midday flight ATH → VIE (back in Vienna by 14:00 Mon).",
-            el: "Μεσημεριανή πτήση ATH → VIE (επιστροφή Βιέννη έως 14:00 Δευ).",
-            pl: "Lot w południe ATH → VIE (powrót do Wiednia ok. 14:00 pon.)."
-          }}
-        ]
-      },
-      {
-        origin: "PL", depart: "1/6", ret: "7/6", price: "€140–€225",
-        title: {
-          en: "Poland (KRK/WAW/GDN/KTW) → ATH → Piraeus (1/6 → 7/6)",
-          el: "Πολωνία (KRK/WAW/GDN/KTW) → ATH → Πειραιάς (1/6 → 7/6)",
-          pl: "Polska (KRK/WAW/GDN/KTW) → ATH → Pireus (1/6 → 7/6)"
-        },
-        segs: [
-          { type: "flight", s: 8.5, e: 12, label: "PL→ATH", info: {
-            en: "Wizz Air / Ryanair / LOT / Aegean morning flight to Athens (1/6).",
-            el: "Πρωινή πτήση Wizz Air / Ryanair / LOT / Aegean για Αθήνα (1/6).",
-            pl: "Poranny lot Wizz Air / Ryanair / LOT / Aegean do Aten (1/6)."
-          }},
-          { type: "bluestar", s: 15, e: 22.3, label: "Blue Star", info: {
-            en: "Blue Star Ferries Piraeus → Patmos (Tue 1/6, 15:00–22:20, ~€44–€57).",
-            el: "Blue Star Ferries Πειραιάς → Πάτμος (Τρί 1/6, 15:00–22:20, ~44–57 €).",
-            pl: "Blue Star Ferries Pireus → Patmos (wt. 1/6, 15:00–22:20, ok. 44–57 €)."
-          }},
-          { type: "patmos", s: 22.3, e: 144.25, label: "Patmos", info: {
-            en: "Relaxed 5-night stay on Patmos (1/6–7/6).",
-            el: "Χαλαρή διαμονή 5 διανυκτερεύσεων στην Πάτμο (1/6–7/6).",
-            pl: "Spokojny 5-dniowy pobyt na Patmos (1/6–7/6)."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Overnight", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Mon 7/6, 00:15–08:25).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Δευ 7/6, 00:15–08:25).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (pon. 7/6, 00:15–08:25)."
-          }},
-          { type: "flight", s: 157, e: 158.5, label: "ATH→PL", info: {
-            en: "Afternoon flight ATH → KRK / WAW / GDN / KTW.",
-            el: "Απογευματινή πτήση ATH → KRK / WAW / GDN / KTW.",
-            pl: "Popołudniowy lot ATH → KRK / WAW / GDN / KTW."
-          }}
-        ]
-      },
-      {
-        origin: "PL", depart: "3/6", ret: "8/6", price: "€185–€290",
-        title: {
-          en: "Poland (KRK/WAW/KTW/GDN) → Rhodes/Kos → Patmos (3/6 → 8/6)",
-          el: "Πολωνία (KRK/WAW/KTW/GDN) → Ρόδος/Κως → Πάτμος (3/6 → 8/6)",
-          pl: "Polska (KRK/WAW/KTW/GDN) → Rodos/Kos → Patmos (3/6 → 8/6)"
-        },
-        segs: [
-          { type: "flight", s: 55, e: 58.8, label: "PL→RHO/KGS", info: {
-            en: "Direct/charter flight from Poland to Rhodes (RHO) or Kos (KGS) on Thu 3/6.",
-            el: "Απευθείας/charter πτήση από Πολωνία προς Ρόδο (RHO) ή Κω (KGS) Πέμ 3/6.",
-            pl: "Lot bezpośredni/czarterowy z Polski na Rodos (RHO) lub Kos (KGS) czw. 3/6."
-          }},
-          { type: "buffer", s: 58.8, e: 80, label: "RHO/KGS", info: {
-            en: "1-night stay in Rhodes Town or Kos Town for zero connection stress.",
-            el: "1 διανυκτέρευση στη Ρόδο ή την Κω χωρίς άγχος ανταπόκρισης.",
-            pl: "1 nocleg na Rodos lub Kos bez stresu związanego z przesiadką."
-          }},
-          { type: "dodekanisos", s: 80, e: 84.6, label: "Catamaran", info: {
-            en: "Dodekanisos Seaways morning catamaran to Patmos (Fri 4/6).",
-            el: "Πρωινό καταμαράν Dodekanisos Seaways προς Πάτμο (Παρ 4/6).",
-            pl: "Poranny katamaran Dodekanisos Seaways na Patmos (pt. 4/6)."
-          }},
-          { type: "patmos", s: 84.6, e: 176.75, label: "Patmos", info: {
-            en: "4 nights on Patmos (4/6–8/6).",
-            el: "4 διανυκτερεύσεις στην Πάτμο (4/6–8/6).",
-            pl: "4 noce na Patmos (4/6–8/6)."
-          }},
-          { type: "dodekanisos", s: 176.75, e: 181, label: "Return Boat", info: {
-            en: "Dodekanisos Seaways Patmos → Kos/Rhodes (Tue 8/6).",
-            el: "Dodekanisos Seaways Πάτμος → Κως/Ρόδος (Τρί 8/6).",
-            pl: "Dodekanisos Seaways Patmos → Kos/Rodos (wt. 8/6)."
-          }},
-          { type: "flight", s: 185, e: 188.5, label: "→PL", info: {
-            en: "Return flight to Poland (Tue 8/6).",
-            el: "Πτήση επιστροφής στην Πολωνία (Τρί 8/6).",
-            pl: "Lot powrotny do Polski (wt. 8/6)."
-          }}
-        ]
-      },
-      {
-        origin: "PL", depart: "4/6", ret: "7/6", price: "€175–€320",
-        title: {
-          en: "Poland (GDN/WAW/KRK/KTW) → ATH → Piraeus (4/6 → 7/6 Sprint)",
-          el: "Πολωνία (GDN/WAW/KRK/KTW) → ATH → Πειραιάς (4/6 → 7/6 Σύντομο)",
-          pl: "Polska (GDN/WAW/KRK/KTW) → ATH → Pireus (4/6 → 7/6 Szybki weekend)"
-        },
-        segs: [
-          { type: "flight", s: 83, e: 86.9, label: "PL→ATH", info: {
-            en: "Fri 4/6 flight landing in ATH by 15:30 (incl. Wizz Air nonstop GDN–ATH Fri/Mon).",
-            el: "Πτήση Παρ 4/6 με άφιξη ATH έως 15:30 (και απευθείας Wizz Air GDN–ATH Παρ/Δευ).",
-            pl: "Lot pt. 4/6 z lądowaniem w ATH do 15:30 (w tym bezpośredni Wizz Air GDN–ATH pt./pon.)."
-          }},
-          { type: "bluestar", s: 90, e: 98.2, label: "18:00 Ferry", info: {
-            en: "Blue Star 2 Piraeus → Patmos (Fri 4/6, 18:00–02:10 Sat).",
-            el: "Blue Star 2 Πειραιάς → Πάτμος (Παρ 4/6, 18:00–02:10 Σάβ).",
-            pl: "Blue Star 2 Pireus → Patmos (pt. 4/6, 18:00–02:10 sob.)."
-          }},
-          { type: "patmos", s: 98.2, e: 144.25, label: "Patmos", info: {
-            en: "Full weekend on Patmos (Sat 5/6 & Sun 6/6).",
-            el: "Ολόκληρο το ΣΚ στην Πάτμο (Σάβ 5/6 & Κυρ 6/6).",
-            pl: "Cały weekend na Patmos (sob. 5/6 i nd. 6/6)."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Overnight", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Mon 7/6, 00:15–08:25).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Δευ 7/6, 00:15–08:25).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (pon. 7/6, 00:15–08:25)."
-          }},
-          { type: "flight", s: 157.5, e: 159.4, label: "ATH→PL", info: {
-            en: "Afternoon flight ATH → Poland (Mon 7/6).",
-            el: "Απογευματινή πτήση ATH → Πολωνία (Δευ 7/6).",
-            pl: "Popołudniowy lot ATH → Polska (pon. 7/6)."
-          }}
-        ]
-      },
-      {
-        origin: "MUC", depart: "3/6", ret: "7/6", price: "€220–€330",
-        title: {
-          en: "Munich (MUC) → Kos (KGS) → Patmos Same-Day (3/6 → 7/6)",
-          el: "Μόναχο (MUC) → Κως (KGS) → Πάτμος Αυθημερόν (3/6 → 7/6)",
-          pl: "Monachium (MUC) → Kos (KGS) → Patmos tego samego dnia (3/6 → 7/6)"
-        },
-        segs: [
-          { type: "flight", s: 54.5, e: 58.25, label: "MUC→KGS", info: {
-            en: "Condor / TUIfly / Discover morning flight MUC → KGS (Thu 3/6, 06:30–10:15).",
-            el: "Πρωινή πτήση Condor / TUIfly / Discover MUC → KGS (Πέμ 3/6, 06:30–10:15).",
-            pl: "Poranny lot Condor / TUIfly / Discover MUC → KGS (czw. 3/6, 06:30–10:15)."
-          }},
-          { type: "dodekanisos", s: 62, e: 64.25, label: "14:00 Boat", info: {
-            en: "Dodekanisos Pride KGS → Patmos same afternoon (Thu 3/6, 14:00–16:15).",
-            el: "Dodekanisos Pride Κως → Πάτμος το ίδιο απόγευμα (Πέμ 3/6, 14:00–16:15).",
-            pl: "Dodekanisos Pride Kos → Patmos tego samego popołudnia (czw. 3/6, 14:00–16:15)."
-          }},
-          { type: "patmos", s: 64.25, e: 152.75, label: "Patmos", info: {
-            en: "4 nights on Patmos (3/6–7/6).",
-            el: "4 διανυκτερεύσεις στην Πάτμο (3/6–7/6).",
-            pl: "4 noce na Patmos (3/6–7/6)."
-          }},
-          { type: "dodekanisos", s: 152.75, e: 154.9, label: "08:40 Boat", info: {
-            en: "Dodekanisos Express Patmos → KGS (Mon 7/6, 08:40–10:55).",
-            el: "Dodekanisos Express Πάτμος → Κως (Δευ 7/6, 08:40–10:55).",
-            pl: "Dodekanisos Express Patmos → Kos (pon. 7/6, 08:40–10:55)."
-          }},
-          { type: "flight", s: 160.5, e: 162.25, label: "KGS→MUC", info: {
-            en: "Afternoon flight KGS → MUC (16:30–18:15).",
-            el: "Απογευματινή πτήση KGS → MUC (16:30–18:15).",
-            pl: "Popołudniowy lot KGS → MUC (16:30–18:15)."
-          }}
-        ]
-      },
-      {
-        origin: "ATH", depart: "2/6", ret: "6/6", price: "€88–€115",
-        title: {
-          en: "Athens / Piraeus (PIR) → Patmos Direct Boat (2/6 → 6/6)",
-          el: "Αθήνα / Πειραιάς (PIR) → Πάτμος Απευθείας Πλοίο (2/6 → 6/6)",
-          pl: "Ateny / Pireus (PIR) → Patmos Bezpośredni prom (2/6 → 6/6)"
-        },
-        segs: [
-          { type: "bluestar", s: 39, e: 46.3, label: "Blue Star", info: {
-            en: "Blue Star Ferries Piraeus Gate E1 → Patmos (Wed 2/6, 15:00–22:20).",
-            el: "Blue Star Ferries Πειραιάς Πύλη Ε1 → Πάτμος (Τετ 2/6, 15:00–22:20).",
-            pl: "Blue Star Ferries Pireus bramka E1 → Patmos (śr. 2/6, 15:00–22:20)."
-          }},
-          { type: "patmos", s: 46.3, e: 144.25, label: "Patmos", info: {
-            en: "4 nights on Patmos (2/6–6/6).",
-            el: "4 διανυκτερεύσεις στην Πάτμο (2/6–6/6).",
-            pl: "4 noce na Patmos (2/6–6/6)."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Return Boat", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Sun night / Mon 00:15–08:25).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Κυρ βράδυ / Δευ 00:15–08:25).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (nd. noc / pon. 00:15–08:25)."
-          }}
-        ]
-      },
-      {
-        origin: "ATH", depart: "4/6", ret: "7/6", price: "€88–€115",
-        title: {
-          en: "Athens / Piraeus (PIR) → Patmos Weekend Boat (4/6 → 7/6)",
-          el: "Αθήνα / Πειραιάς (PIR) → Πάτμος Πλοίο Σαββατοκύριακου (4/6 → 7/6)",
-          pl: "Ateny / Pireus (PIR) → Patmos Prom weekendowy (4/6 → 7/6)"
-        },
-        segs: [
-          { type: "bluestar", s: 87, e: 94.3, label: "15:00 Ferry", info: {
-            en: "Blue Star Ferries Piraeus Gate E1 → Patmos (Fri 4/6, 15:00–22:20 or 18:00–02:10).",
-            el: "Blue Star Ferries Πειραιάς Πύλη Ε1 → Πάτμος (Παρ 4/6, 15:00–22:20 ή 18:00–02:10).",
-            pl: "Blue Star Ferries Pireus bramka E1 → Patmos (pt. 4/6, 15:00–22:20 lub 18:00–02:10)."
-          }},
-          { type: "patmos", s: 94.3, e: 144.25, label: "Patmos", info: {
-            en: "Weekend on Patmos (4/6–6/6).",
-            el: "Σαββατοκύριακο στην Πάτμο (4/6–6/6).",
-            pl: "Weekend na Patmos (4/6–6/6)."
-          }},
-          { type: "bluestar", s: 144.25, e: 152.4, label: "Overnight", info: {
-            en: "Overnight Blue Star Patmos → Piraeus (Mon 7/6, 00:15–08:25 — back in Athens for work).",
-            el: "Νυχτερινό Blue Star Πάτμος → Πειραιάς (Δευ 7/6, 00:15–08:25 — επιστροφή για δουλειά).",
-            pl: "Nocny prom Blue Star Patmos → Pireus (pon. 7/6, 00:15–08:25 — powrót do pracy)."
-          }}
-        ]
-      }
-    ];
+  <div class="pp-axis-scale">
+    <div id="col-hdr-route">Route &amp; Dates</div>
+    <div class="pp-scale-ticks"><span>€0</span><span>€100</span><span>€150</span><span>€200</span><span>€250</span><span>€300</span></div>
+    <div style="text-align:right" id="col-hdr-price">Round-Trip / 1 Person</div>
+  </div>
 
-    const COLORS = {
-      flight: "var(--flight)",
-      buffer: "var(--buffer)",
-      dodekanisos: "var(--dodekanisos)",
-      bluestar: "var(--bluestar)",
-      patmos: "var(--patmos)"
-    };
+  <div class="pp-chart-box" id="pp-chart-rows">
+    <div class="pp-empty">Loading 26 routes... (If this stays visible, embed this file via an &lt;iframe&gt; so your CMS doesn't strip &lt;script&gt; tags.)</div>
+  </div>
 
-    let currentLang = "en";
+  <div class="pp-inspector" id="pp-inspector">
+    <div class="pp-insp-top">
+      <div>
+        <h3 class="pp-insp-title" id="insp-title"></h3>
+        <div class="pp-badges">
+          <span class="pp-badge pp-badge-stay" id="insp-stay"></span>
+          <span class="pp-badge pp-badge-price" id="insp-price"></span>
+          <span class="pp-badge pp-badge-split" id="insp-split"></span>
+        </div>
+      </div>
+      <div class="pp-actions">
+        <button type="button" class="btn-2tabs" id="btn-open-both"></button>
+        <a class="btn-link btn-sky" id="lnk-sky" href="https://www.skyscanner.net/" target="_blank" rel="noopener noreferrer"></a>
+        <a class="btn-link btn-ferry" id="lnk-ferry" href="https://www.ferryhopper.com/en/ferries/greece/patmos" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+    <div class="pp-legs-grid">
+      <div class="pp-leg-card"><h4 id="hdr-outbound"></h4><ol class="pp-steps" id="list-outbound"></ol></div>
+      <div class="pp-leg-card"><h4 id="hdr-return"></h4><ol class="pp-steps" id="list-return"></ol></div>
+    </div>
+    <div class="pp-info-boxes">
+      <div class="pp-note" id="note-kos"></div>
+      <div class="pp-note" id="note-pl"></div>
+    </div>
+  </div>
+</div>
 
-    function render() {
-      const t = I18N[currentLang];
-      document.getElementById("ui-title").textContent = t.title;
-      document.getElementById("ui-subtitle").textContent = t.subtitle;
-      document.getElementById("lbl-origin").textContent = t.origin;
-      document.getElementById("lbl-depart").textContent = t.depart;
-      document.getElementById("lbl-return").textContent = t.ret;
+<script>
+(function () {
+  const I18N = {
+    en: {
+      title: "Patmos Wedding Travel Planner (June 1–8, 2027)",
+      sub: "Click any route bar below to inspect exact Outbound & Return steps, flight + boat price splits, and book in 2 tabs.",
+      pill: "All Prices = Round-Trip (Back & Forth) Total for 1 Person (Flight + Ferry Combined)",
+      origin: "Departure City", out: "Outbound Date (1/6–4/6)", ret: "Return Date (6/6–8/6)", budget: "Budget & Route Type",
+      colRoute: "Route & Dates", colPrice: "Round-Trip / 1 Person",
+      legGreen: "Total Under €200 (Flight + Boat)", legTeal: "1-Stop Poland → Kos (Flight <€200)", legBlue: "Comfort / Sprint €200–€295",
+      axisNote: "Ranked Lowest → Highest Round-Trip Cost / 1 Person", perPersonRT: "1 person · round-trip",
+      openBoth: "Open Flight & Boat (2 Tabs)", skyBtn: "✈ Skyscanner", ferryBtn: "⛴ Ferryhopper",
+      outHdr: "➡ Outbound Step-by-Step (To Patmos)", retHdr: "⬅ Return Step-by-Step (Back Home)",
+      empty: "No routes match this exact filter combination — set Outbound or Return to 'All' to see nearby dates.",
+      origins: [["ALL","All Cities (26 Options)"],["VIE","Vienna (VIE)"],["KRK","Kraków (KRK)"],["KTW","Katowice (KTW)"],["WAW_WMI","Warsaw (WAW & Modlin WMI)"],["GDN","Gdańsk (GDN)"],["MUC","Munich (MUC)"],["ATH","Athens / Piraeus (PIR)"]],
+      outs: [["ALL","All Outbound (1/6 – 4/6)"],["1/6","Tue 1/6"],["2/6","Wed 2/6"],["3/6","Thu 3/6 (PIR Boat TBC)"],["4/6","Fri 4/6"]],
+      rets: [["ALL","All Returns (6/6 – 8/6)"],["6/6","Sun 6/6"],["7/6","Mon 7/6"],["8/6","Tue 8/6"]],
+      budgets: [["ALL","All Under €300 (26 Options)"],["U200","Total Under €200 (Flight + Boat)"],["FLIGHT_U200","Flight Under €200 (incl. 1-Stop Kos)"],["KOS_1STOP","1-Stop Poland → Kos Only"]],
+      kosTitle: "🚌 Kos Airport (KGS) ↔ Kos Port (Mandraki) KTEL Bus & Taxi:",
+      kosBody: "KTEL Bus stop is 50m outside arrivals (€4.00 cash, ~35 min to Kleopatras 7 / harbor walk). Mon–Fri: Airport→Town 08:00, 12:00, 15:40, 17:15 (Sat 08:40, 12:00, 17:15; Sun 12:00, 17:15) | Town→Airport Mon–Fri 10:15, 13:00, 15:30, 20:30 (denser in June). Taxi is ~€38 (~30 min).",
+      plTitle: "💡 Tip for Polish Guests & Thursday Piraeus Ferry:",
+      plBody: "For 1-stop Ryanair/Wizz self-transfers to Kos, bring cabin bag only (or single-ticket SWISS/Aegean/SKY express). Direct 7-night charter seats to Kos/Rhodes drop in spring on tui.pl, r.pl & itaka.pl. Piraeus boats sail Tue, Wed & Fri (Thu 3/6 TBC)."
+    },
+    el: {
+      title: "Πλάνο Ταξιδιού Γάμου στην Πάτμο (1–8 Ιουνίου 2027)",
+      sub: "Πατήστε σε οποιαδήποτε διαδρομή για αναλυτικά βήματα Μετάβασης & Επιστροφής, ανάλυση τιμής και κράτηση σε 2 καρτέλες.",
+      pill: "Όλες οι τιμές είναι Μετ' Επιστροφής για 1 Άτομο (Αεροπορικά + Ακτοπλοϊκά μαζί)",
+      origin: "Πόλη Αναχώρησης", out: "Ημ/νία Μετάβασης (1/6–4/6)", ret: "Ημ/νία Επιστροφής (6/6–8/6)", budget: "Κόστος & Τύπος Διαδρομής",
+      colRoute: "Διαδρομή & Ημ/νίες", colPrice: "Μετ' Επιστροφής / 1 Άτομο",
+      legGreen: "Σύνολο <200 € (Πτήση + Πλοίο)", legTeal: "Πολωνία → Κως 1 Στάση (Πτήση <200 €)", legBlue: "Άνετο / ΣΚ 200 € – 295 €",
+      axisNote: "Ταξινόμηση από τη χαμηλότερη τιμή / 1 άτομο", perPersonRT: "1 άτομο · μετ' επιστροφής",
+      openBoth: "Άνοιγμα Πτήσης & Πλοίου (2 Καρτέλες)", skyBtn: "✈ Skyscanner", ferryBtn: "⛴ Ferryhopper",
+      outHdr: "➡ Βήματα Μετάβασης (Προς Πάτμο)", retHdr: "⬅ Βήματα Επιστροφής",
+      empty: "Δεν βρέθηκαν διαδρομές — επιλέξτε 'Όλες' στις ημερομηνίες.",
+      origins: [["ALL","Όλες οι Πόλεις (26 Επιλογές)"],["VIE","Βιέννη (VIE)"],["KRK","Κρακοβία (KRK)"],["KTW","Κατοβίτσε (KTW)"],["WAW_WMI","Βαρσοβία (WAW & Modlin)"],["GDN","Γκντανσκ (GDN)"],["MUC","Μόναχο (MUC)"],["ATH","Αθήνα / Πειραιάς (PIR)"]],
+      outs: [["ALL","Όλες οι Μεταβάσεις (1/6 – 4/6)"],["1/6","Τρί 1/6"],["2/6","Τετ 2/6"],["3/6","Πέμ 3/6 (Πλοίο TBC)"],["4/6","Παρ 4/6"]],
+      rets: [["ALL","Όλες οι Επιστροφές (6/6 – 8/6)"],["6/6","Κυρ 6/6"],["7/6","Δευ 7/6"],["8/6","Τρί 8/6"]],
+      budgets: [["ALL","Όλες κάτω από 300 € (26)"],["U200","Σύνολο κάτω από 200 €"],["FLIGHT_U200","Πτήση κάτω από 200 €"],["KOS_1STOP","Μόνο Πολωνία → Κως (1 Στάση)"]],
+      kosTitle: "🚌 Λεωφορείο ΚΤΕΛ Αεροδρόμιο Κω (KGS) ↔ Λιμάνι Κω:",
+      kosBody: "Στάση 50μ. έξω από τις αφίξεις (4,00 € μετρητά, ~35' έως Κλεοπάτρας 7 / λιμάνι). Δευ–Παρ: Αεροδρόμιο→Πόλη 08:00, 12:00, 15:40, 17:15 | Πόλη→Αεροδρόμιο 10:15, 13:00, 15:30, 20:30 (πυκνότερα τον Ιούνιο). Ταξί ~38 € (~30').",
+      plTitle: "💡 Σημείωση για Πειραιά & Ανταποκρίσεις:",
+      plBody: "Από Πειραιά τα πλοία Blue Star αναχωρούν Τρίτη, Τετάρτη & Παρασκευή (η Πέμπτη 3/6 θα επιβεβαιωθεί αργότερα). Για ανταποκρίσεις low-cost προτιμήστε χειραποσκευή ή ενιαίο εισιτήριο (SWISS/Aegean/SKY express)."
+    },
+    pl: {
+      title: "Planer Podróży na Ślub na Patmos (1–8 czerwca 2027)",
+      sub: "Kliknij dowolny pasek trasy, aby zobaczyć kroki Tam i z Powrotem, podział cen (lot + prom) i otworzyć 2 karty rezerwacji.",
+      pill: "Wszystkie Ceny = W Obie Strony (Tam i z Powrotem) za 1 Osobę (Lot + Prom Łącznie)",
+      origin: "Miasto Wylotu", out: "Data Wylotu (1/6–4/6)", ret: "Data Powrotu (6/6–8/6)", budget: "Budżet i Typ Trasy",
+      colRoute: "Trasa i Daty", colPrice: "W Obie Strony / 1 Os.",
+      legGreen: "Całość do 200 € (Lot + Prom)", legTeal: "Polska → Kos 1 Przesiadka (Lot <200 €)", legBlue: "Komfort / Weekend 200–295 €",
+      axisNote: "Od najtańszej opcji w obie strony / 1 os.", perPersonRT: "1 os. · w obie strony",
+      openBoth: "Otwórz Lot i Prom (2 Karty)", skyBtn: "✈ Skyscanner", ferryBtn: "⛴ Ferryhopper",
+      outHdr: "➡ Podróż Tam — Krok po Kroku (Na Patmos)", retHdr: "⬅ Powrót — Krok po Kroku (Do Domu)",
+      empty: "Brak tras dla wybranych filtrów — ustaw datę wylotu lub powrotu na 'Wszystkie'.",
+      origins: [["ALL","Wszystkie Miasta (26 Opcji)"],["VIE","Wiedeń (VIE)"],["KRK","Kraków (KRK)"],["KTW","Katowice (KTW)"],["WAW_WMI","Warszawa (WAW i Modlin)"],["GDN","Gdańsk (GDN)"],["MUC","Monachium (MUC)"],["ATH","Ateny / Pireus (PIR)"]],
+      outs: [["ALL","Wszystkie Wyloty (1/6 – 4/6)"],["1/6","Wt 1/6"],["2/6","Śr 2/6"],["3/6","Czw 3/6 (Prom TBC)"],["4/6","Pt 4/6"]],
+      rets: [["ALL","Wszystkie Powroty (6/6 – 8/6)"],["6/6","Nd 6/6"],["7/6","Pon 7/6"],["8/6","Wt 8/6"]],
+      budgets: [["ALL","Wszystkie do 300 € (26 Opcji)"],["U200","Całość do 200 € (Lot + Prom)"],["FLIGHT_U200","Sam Lot do 200 € (w tym 1 przesiadka)"],["KOS_1STOP","Tylko Polska → Kos (1 Przesiadka)"]],
+      kosTitle: "🚌 Autobus KTEL Lotnisko Kos (KGS) ↔ Port Kos (Mandraki):",
+      kosBody: "Przystanek 50 m od przylotów (4,00 € gotówką, ok. 35 min do Kleopatras 7 / portu). Pon.–pt.: Lotnisko→Kos 08:00, 12:00, 15:40, 17:15 | Kos→Lotnisko 10:15, 13:00, 15:30, 20:30 (w czerwcu częściej). Taksówka ok. 38 € (~30 min).",
+      plTitle: "💡 Wskazówka dla Gości z Polski (Przesiadki i Czartery):",
+      plBody: "Przy składanych lotach z 1 przesiadką (Ryanair/Wizz) leć tylko z bagażem podręcznym lub wybierz 1 bilet łączony (SWISS ok. 849 zł RT / Aegean / SKY express). Wiosną na tui.pl, r.pl i itaka.pl pojawiają się czartery na Kos i Rodos."
+    }
+  };
 
-      document.querySelector('#filter-origin option[value="ALL"]').textContent = t.allOrigins;
-      document.querySelector('#filter-depart option[value="ALL"]').textContent = t.allDepart;
-      document.querySelector('#filter-return option[value="ALL"]').textContent = t.allReturn;
+  const sky = (f, t, d1, d2) => `https://www.skyscanner.net/transport/flights/${f}/${t}/27060${d1[0]}/27060${d2[0]}/`;
+  const FPIR = "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos";
+  const FKGS = "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos";
+  const FRHO = "https://www.ferryhopper.com/en/ferry-routes/direct/rhodes-patmos";
+  const FSMI = "https://www.ferryhopper.com/en/ferry-routes/direct/samos-patmos";
+  const BSTAR = "https://www.bluestarferries.com/en-gb";
 
-      const legendEl = document.getElementById("ui-legend");
-      legendEl.innerHTML = Object.entries(t.legs).map(([k, label]) => `
-        <span class="legend-item"><span class="swatch" style="background:${COLORS[k]}"></span>${label}</span>
-      `).join("");
+  // Helper to build compact 26-route dataset cleanly
+  const R = (id, origin, hub, outDate, retDate, midEur, range, split, u200, flightU200, flightUrl, ferryUrl, title, stay, outSteps, retSteps) =>
+    ({ id, origin, hub, outDate, retDate, midEur, range, split, u200, flightU200, flightUrl, ferryUrl, title, stay, outSteps, retSteps });
 
-      const daysEl = document.getElementById("ui-days");
-      daysEl.innerHTML = `<div>${t.routeCol}</div>` + t.days.map((d, i) =>
-        `<div class="${i === 4 ? "wedding-day" : ""}">${d}</div>`
-      ).join("");
+  const ROUTES = [
+    R("1", "ATH", "PIR", "1/6", "7/6", 98, "€86–€114", "Boat €86–€114 RT", true, true, BSTAR, FPIR,
+      { en: "Athens / Piraeus Direct Boat (Tue 1/6 → Mon 7/6)", el: "Αθήνα / Πειραιάς Απευθείας Πλοίο (Τρί 1/6 → Δευ 7/6)", pl: "Ateny / Pireus Bezpośredni Prom (Wt 1/6 → Pon 7/6)" },
+      { en: "Patmos: Tue 1/6 22:20 → Mon 7/6 00:15", el: "Πάτμος: Τρί 1/6 22:20 → Δευ 7/6 00:15", pl: "Patmos: Wt 1/6 22:20 → Pon 7/6 00:15" },
+      { en: ["Tue 1/6: Reach Piraeus Port Gate E1 by 14:00.", "Board Blue Star Patmos 15:00 → 22:20 direct (7h 20m, from €43).", "Arrive Patmos (Skala) 22:20 Tuesday evening."],
+        el: ["Τρί 1/6: Πύλη Ε1 Πειραιά έως 14:00.", "Blue Star Patmos 15:00 → 22:20 (7ω 20λ, από 43 €).", "Άφιξη Σκάλα Πάτμου 22:20 Τρίτη βράδυ."],
+        pl: ["Wt 1/6: Port Pireus (bramka E1) do 14:00.", "Prom Blue Star Patmos 15:00 → 22:20 (7 godz. 20 min, od 43 €).", "Przypłynięcie na Patmos o 22:20 we wtorek."] },
+      { en: ["Full Sunday 6/6 on Patmos; board Blue Star Mon 7/6 at 00:15.", "Overnight crossing (seat from €43, cabin ~€95–€150).", "Arrive Piraeus Mon 7/6 at 08:25 morning."],
+        el: ["Όλη η Κυριακή 6/6 στην Πάτμο· επιβίβαση Δευ 7/6 00:15.", "Νυχτερινό ταξίδι (από 43 €, καμπίνα ~95–150 €).", "Άφιξη Πειραιά Δευ 7/6 στις 08:25."],
+        pl: ["Cała niedziela 6/6 na Patmos; nocny prom Pon 7/6 o 00:15.", "Nocny rejs (miejsce od 43 €, kabina ok. 95–150 €).", "Pireus pon. 7/6 o 08:25 rano."] }),
 
-      const fOrigin = document.getElementById("filter-origin").value;
-      const fDepart = document.getElementById("filter-depart").value;
-      const fReturn = document.getElementById("filter-return").value;
+    R("2", "ATH", "PIR", "2/6", "7/6", 98, "€86–€114", "Boat €86–€114 RT", true, true, BSTAR, FPIR,
+      { en: "Athens / Piraeus Direct Boat (Wed 2/6 → Mon 7/6)", el: "Αθήνα / Πειραιάς Απευθείας Πλοίο (Τετ 2/6 → Δευ 7/6)", pl: "Ateny / Pireus Bezpośredni Prom (Śr 2/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Πέμ 3/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Czw 3/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Wed 2/6: Reach Piraeus Gate E1 by 17:00.", "Sail Blue Star 2 18:00 → 02:10 (8h 10m, from €43).", "Arrive Patmos Thu 3/6 at 02:10 (notify hotel of late check-in)."],
+        el: ["Τετ 2/6: Πύλη Ε1 Πειραιά έως 17:00.", "Blue Star 2 18:00 → 02:10 (8ω 10λ, από 43 €).", "Άφιξη Πάτμο Πέμ 3/6 στις 02:10 (ενημερώστε το ξενοδοχείο)."],
+        pl: ["Śr 2/6: Port Pireus (bramka E1) do 17:00.", "Prom Blue Star 2 18:00 → 02:10 (8 godz. 10 min, od 43 €).", "Patmos czw. 3/6 o 02:10 (uprzedź hotel)."] },
+      { en: ["Spend full Sunday 6/6 on Patmos; board Blue Star Mon 7/6 at 00:15.", "Sleep aboard overnight.", "Arrive Piraeus Mon 7/6 at 08:25 ready for work."],
+        el: ["Όλη η Κυριακή 6/6 στην Πάτμο· πλοίο Δευ 7/6 00:15.", "Νυχτερινή επιστροφή.", "Άφιξη Πειραιά Δευ 7/6 στις 08:25."],
+        pl: ["Cała niedziela 6/6 na Patmos; nocny prom Pon 7/6 o 00:15.", "Sen na pokładzie.", "Pireus pon. 7/6 o 08:25 rano."] }),
 
-      const filtered = ROUTES.filter(r =>
-        (fOrigin === "ALL" || r.origin === fOrigin) &&
-        (fDepart === "ALL" || r.depart === fDepart) &&
-        (fReturn === "ALL" || r.ret === fReturn)
-      );
+    R("3", "ATH", "PIR", "4/6", "7/6", 98, "€86–€114", "Boat €86–€114 RT", true, true, BSTAR, FPIR,
+      { en: "Athens / Piraeus Weekend Boat (Fri 4/6 → Mon 7/6)", el: "Αθήνα / Πειραιάς Πλοίο ΣΚ (Παρ 4/6 → Δευ 7/6)", pl: "Ateny / Pireus Prom Weekendowy (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Σάβ 5/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Sob 5/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Fri 4/6 after work: Reach Piraeus Gate E1 by 17:00.", "Sail Blue Star 2 18:00 → 02:10 (8h 10m, from €43).", "Arrive Patmos Sat 5/6 at 02:10 ahead of Saturday ceremony."],
+        el: ["Παρ 4/6 μετά τη δουλειά: Πειραιάς Πύλη Ε1 έως 17:00.", "Blue Star 2 18:00 → 02:10 (8ω 10λ, από 43 €).", "Άφιξη Πάτμο Σάβ 5/6 στις 02:10."],
+        pl: ["Pt 4/6 po pracy: Pireus (bramka E1) do 17:00.", "Prom Blue Star 2 18:00 → 02:10 (8 godz. 10 min, od 43 €).", "Patmos sob. 5/6 o 02:10 przed ślubem."] },
+      { en: ["Full Sunday 6/6 on Patmos; board Blue Star Mon 7/6 at 00:15.", "Overnight crossing.", "Arrive Piraeus Mon 7/6 at 08:25 morning."],
+        el: ["Όλη η Κυριακή 6/6 στην Πάτμο· πλοίο Δευ 7/6 00:15.", "Νυχτερινή επιστροφή.", "Άφιξη Πειραιά Δευ 7/6 στις 08:25."],
+        pl: ["Cała niedziela 6/6 na Patmos; nocny prom Pon 7/6 o 00:15.", "Nocny rejs.", "Pireus pon. 7/6 o 08:25."] }),
 
-      const rowsEl = document.getElementById("ui-rows");
-      rowsEl.innerHTML = filtered.map((r, rIdx) => {
-        const bars = r.segs.map((seg, sIdx) => {
-          const leftPct = (seg.s / TOTAL_HOURS) * 100;
-          const widthPct = Math.max(((seg.e - seg.s) / TOTAL_HOURS) * 100, 1.4);
-          return `<div class="bar" style="left:${leftPct}%;width:${widthPct}%;background:${COLORS[seg.type]}" data-r="${rIdx}" data-s="${sIdx}">${seg.label}</div>`;
-        }).join("");
-        return `
-          <div class="row">
-            <div class="row-meta">
-              <div class="row-title">${r.title[currentLang]}</div>
-              <div class="row-sub">${r.depart} → ${r.ret} · Est. ${r.price}</div>
-            </div>
-            <div class="track">${bars}</div>
-          </div>
-        `;
-      }).join("");
+    R("4", "ATH", "PIR", "3/6", "7/6", 102, "€86–€118 (TBC)", "Boat €86–€118 RT", true, true, BSTAR, FPIR,
+      { en: "Athens / Piraeus Thu Boat [TBC] (Thu 3/6 → Mon 7/6)", el: "Αθήνα / Πειραιάς Πλοίο Πέμπτης [TBC] (Πέμ 3/6 → Δευ 7/6)", pl: "Ateny / Pireus Prom Czwartkowy [TBC] (Czw 3/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 [TBC] → Mon 7/6 00:15", el: "Πάτμος: Πέμ 3/6 [TBC] → Δευ 7/6 00:15", pl: "Patmos: Czw 3/6 [TBC] → Pon 7/6 00:15" },
+      { en: ["Thu 3/6 Piraeus boat awaits Blue Star summer schedule confirmation.", "Fallback: Wed 2/6 18:00 or Fri 4/6 18:00 boat, or 55m ATH→KGS flight + Thu 20:30 Kos boat.", "Arrive Patmos Thursday night."],
+        el: ["Το πλοίο Πέμπτης 3/6 από Πειραιά αναμένει επιβεβαίωση.", "Εναλλακτικά: Τετ 2/6, Παρ 4/6 ή πτήση ATH→KGS + πλοίο 20:30.", "Άφιξη Πάτμο Πέμπτη βράδυ."],
+        pl: ["Czwartkowy prom 3/6 z Pireusu czeka na potwierdzenie.", "Alternatywnie: prom śr. 2/6, pt. 4/6 lub lot ATH→KGS + prom 20:30.", "Patmos w czwartek wieczorem."] },
+      { en: ["Board overnight Blue Star Mon 7/6 at 00:15.", "Sail 8h 10m overnight.", "Arrive Piraeus Mon 7/6 at 08:25."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15.", "Ταξίδι 8ω 10λ.", "Άφιξη Πειραιά Δευ 7/6 08:25."],
+        pl: ["Nocny prom Blue Star Pon 7/6 o 00:15.", "Rejs 8 godz. 10 min.", "Pireus pon. 7/6 o 08:25."] }),
 
-      rowsEl.querySelectorAll(".bar").forEach(el => {
-        el.addEventListener("click", () => {
-          const route = filtered[Number(el.dataset.r)];
-          const seg = route.segs[Number(el.dataset.s)];
-          document.getElementById("detail-title").innerHTML =
-            `<span class="badge">${t.legs[seg.type]}</span> ${route.title[currentLang]}`;
-          document.getElementById("detail-body").textContent =
-            `${seg.info[currentLang]} (${route.price})`;
-        });
-      });
+    R("5", "KTW", "PIR", "2/6", "7/6", 152, "€120–€185", "Flight ~€65 + Boat €87", true, true, sky("ktw","ath","2/6","7/6"), FPIR,
+      { en: "Katowice → Athens Direct → Piraeus (Wed 2/6 → Mon 7/6)", el: "Κατοβίτσε → Αθήνα → Πειραιάς (Τετ 2/6 → Δευ 7/6)", pl: "Katowice → Ateny Bezpośredni → Pireus (Śr 2/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Πέμ 3/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Czw 3/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Wed 2/6: Direct Wizz Air W6 1021 KTW 07:00 → ATH 10:30 (or Ryanair FR 2615 12:35→16:05).", "Metro Line 3 / X96 bus to Piraeus Gate E1 (~65m).", "Blue Star 2 18:00 → Patmos 02:10 Thu."],
+        el: ["Τετ 2/6: Απευθείας Wizz Air W6 1021 KTW 07:00 → ATH 10:30 (ή Ryanair FR 2615).", "Μετρό Γραμμή 3 προς Πειραιά (~65').", "Blue Star 2 18:00 → Πάτμος 02:10 Πέμ."],
+        pl: ["Śr 2/6: Bezpośredni Wizz Air W6 1021 KTW 07:00 → ATH 10:30 (lub Ryanair FR 2615).", "Metro linia 3 / autobus X96 do Pireusu (~65 min).", "Blue Star 2 18:00 → Patmos 02:10 czw."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Metro Piraeus → ATH Airport.", "Afternoon direct Ryanair / Wizz Air flight ATH → KTW."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετρό προς Αεροδρόμιο Αθήνας.", "Απογευματινή πτήση ATH → KTW."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Metro na lotnisko ATH.", "Popołudniowy lot bezpośredni ATH → KTW."] }),
 
-      document.getElementById("detail-title").textContent = t.promptTitle;
-      document.getElementById("detail-body").textContent = t.promptBody;
+    R("6", "VIE", "KGS", "1/6", "8/6", 155, "€128–€185", "Flight ~€105 + Boat ~€50", true, true, sky("vie","kgs","1/6","8/6"), FKGS,
+      { en: "Vienna → Kos Direct (Ryanair) → Patmos (Tue 1/6 → Tue 8/6)", el: "Βιέννη → Κως (Ryanair) → Πάτμος (Τρί 1/6 → Τρί 8/6)", pl: "Wiedeń → Kos (Ryanair) → Patmos (Wt 1/6 → Wt 8/6)" },
+      { en: "Patmos: Tue 23:45 / Wed 12:30 → Tue 8/6 10:30", el: "Πάτμος: Τρί 23:45 / Τετ 12:30 → Τρί 8/6 10:30", pl: "Patmos: Wt 23:45 / Śr 12:30 → Wt 8/6 10:30" },
+      { en: ["Tue 1/6: Direct Ryanair FR 7330 VIE (T1) 16:05 → KGS 19:30.", "Fast taxi (€38) for Tue 20:30 Blue Star → Patmos 23:45, OR 1 night in Kos Town.", "Wed 2/6: Dodekanisos Seaways 10:20 → Patmos 12:30."],
+        el: ["Τρί 1/6: Απευθείας Ryanair FR 7330 VIE 16:05 → KGS 19:30.", "Ταξί (38 €) για Blue Star 20:30, Ή 1 νύχτα στην Κω.", "Τετ 2/6: Dodekanisos Seaways 10:20 → Πάτμος 12:30."],
+        pl: ["Wt 1/6: Bezpośredni Ryanair FR 7330 VIE 16:05 → KGS 19:30.", "Taksówka (38 €) na prom 20:30 LUB 1 nocleg na Kos.", "Śr 2/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Tue 8/6: Dodekanisos boat Patmos 10:30 → Kos 12:50 (no hotel needed!).", "KTEL Airport Bus at 15:30 (€4 cash).", "Direct Ryanair FR 7331 KGS 20:00 → VIE 21:35."],
+        el: ["Τρί 8/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "Λεωφορείο ΚΤΕΛ στις 15:30 (4 €).", "Απευθείας Ryanair FR 7331 KGS 20:00 → VIE 21:35."],
+        pl: ["Wt 8/6: Katamaran Patmos 10:30 → Kos 12:50 (bez noclegu!).", "Autobus KTEL o 15:30 na lotnisko (4 €).", "Bezpośredni Ryanair FR 7331 KGS 20:00 → VIE 21:35."] }),
+
+    R("7", "KRK", "PIR", "2/6", "7/6", 158, "€125–€190", "Flight ~€71 + Boat €87", true, true, sky("krk","ath","2/6","7/6"), FPIR,
+      { en: "Kraków → Athens Direct (Ryanair) → Piraeus (Wed 2/6 → Mon 7/6)", el: "Κρακοβία → Αθήνα (Ryanair) → Πειραιάς (Τετ 2/6 → Δευ 7/6)", pl: "Kraków → Ateny (Ryanair) → Pireus (Śr 2/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Πέμ 3/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Czw 3/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Wed 2/6: Direct Ryanair KRK → ATH (~2h 25m, lowest early-June fare).", "Metro Line 3 to Piraeus Gate E1 (~60m).", "Blue Star 2 18:00 → Patmos 02:10 Thu."],
+        el: ["Τετ 2/6: Απευθείας Ryanair KRK → ATH (~2ω 25λ).", "Μετρό Γραμμή 3 προς Πειραιά (~60').", "Blue Star 2 18:00 → Πάτμος 02:10 Πέμ."],
+        pl: ["Śr 2/6: Bezpośredni Ryanair KRK → ATH (~2 godz. 25 min).", "Metro linia 3 do Pireusu (~60 min).", "Prom Blue Star 2 18:00 → Patmos 02:10 czw."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Metro Piraeus → ATH Airport.", "Afternoon direct Ryanair / Aegean flight ATH → KRK."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετρό προς Αεροδρόμιο Αθήνας.", "Απογευματινή πτήση ATH → KRK."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Metro na lotnisko ATH.", "Popołudniowy lot bezpośredni ATH → KRK."] }),
+
+    R("8", "VIE", "PIR", "1/6", "7/6", 160, "€130–€195", "Flight ~€73 + Boat €87", true, true, sky("vie","ath","1/6","7/6"), FPIR,
+      { en: "Vienna → Athens Direct (Ryanair) → Piraeus (Tue 1/6 → Mon 7/6)", el: "Βιέννη → Αθήνα (Ryanair) → Πειραιάς (Τρί 1/6 → Δευ 7/6)", pl: "Wiedeń → Ateny (Ryanair) → Pireus (Wt 1/6 → Pon 7/6)" },
+      { en: "Patmos: Tue 1/6 22:20 → Mon 7/6 00:15", el: "Πάτμος: Τρί 1/6 22:20 → Δευ 7/6 00:15", pl: "Patmos: Wt 1/6 22:20 → Pon 7/6 00:15" },
+      { en: ["Tue 1/6: Direct Ryanair FR 45 VIE 09:50 → ATH 13:05 (same-day Patmos arrival!).", "Metro / taxi straight to Piraeus Gate E1.", "Blue Star Patmos 15:00 → Patmos 22:20 Tue night."],
+        el: ["Τρί 1/6: Απευθείας Ryanair FR 45 VIE 09:50 → ATH 13:05.", "Μετρό/ταξί στον Πειραιά Πύλη Ε1.", "Blue Star Patmos 15:00 → Πάτμος 22:20."],
+        pl: ["Wt 1/6: Bezpośredni Ryanair FR 45 VIE 09:50 → ATH 13:05.", "Metro / taksówka do Pireusu bramka E1.", "Blue Star Patmos 15:00 → Patmos 22:20."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Metro to ATH Airport.", "Afternoon flight ATH → VIE (Ryanair FR 700 14:40→16:05 / Austrian)."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετρό στο Αεροδρόμιο Αθήνας.", "Πτήση ATH → VIE (Ryanair FR 700 / Austrian)."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Metro na lotnisko ATH.", "Popołudniowy lot ATH → VIE (Ryanair FR 700 / Austrian)."] }),
+
+    R("9", "VIE", "KGS", "1/6", "7/6", 162, "€135–€190", "Flight ~€112 + Boat ~€50", true, true, sky("vie","kgs","1/6","7/6"), FKGS,
+      { en: "Vienna → Kos Direct (Ryanair) → Patmos (Tue 1/6 → Mon 7/6)", el: "Βιέννη → Κως (Ryanair) → Πάτμος (Τρί 1/6 → Δευ 7/6)", pl: "Wiedeń → Kos (Ryanair) → Patmos (Wt 1/6 → Pon 7/6)" },
+      { en: "Patmos: Wed 2/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Τετ 2/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Śr 2/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Tue 1/6: Direct Ryanair FR 7330 VIE 16:05 → KGS 19:30.", "1 relaxed night in Kos Town (or Tue 20:30 Blue Star with carry-on).", "Wed 2/6: Dodekanisos Seaways 10:20 → Patmos 12:30."],
+        el: ["Τρί 1/6: Απευθείας Ryanair FR 7330 VIE 16:05 → KGS 19:30.", "1 νύχτα στην Κω (ή Blue Star 20:30).", "Τετ 2/6: Dodekanisos Seaways 10:20 → Πάτμος 12:30."],
+        pl: ["Wt 1/6: Bezpośredni Ryanair FR 7330 VIE 16:05 → KGS 19:30.", "1 nocleg w mieście Kos (lub prom 20:30).", "Śr 2/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 10:30 → Kos 12:50 (same-day return!).", "KTEL Airport Bus at 15:30 (€4).", "Direct Ryanair FR 7331 KGS 20:15 → VIE 21:50."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ στις 15:30 για Αεροδρόμιο (4 €).", "Απευθείας Ryanair FR 7331 KGS 20:15 → VIE 21:50."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50 (powrót tego samego dnia!).", "Autobus KTEL o 15:30 na lotnisko (4 €).", "Bezpośredni Ryanair FR 7331 KGS 20:15 → VIE 21:50."] }),
+
+    R("10", "KRK", "RHO", "1/6", "7/6", 165, "€130–€198", "Flight ~€95 + Boat ~€70", true, true, sky("krk","rho","1/6","7/6"), FRHO,
+      { en: "Kraków → Rhodes Direct (Ryanair) → Patmos (Tue 1/6 → Mon 7/6)", el: "Κρακοβία → Ρόδος (Ryanair) → Πάτμος (Τρί 1/6 → Δευ 7/6)", pl: "Kraków → Rodos (Ryanair) → Patmos (Wt 1/6 → Pon 7/6)" },
+      { en: "Patmos: Wed 2/6 12:35 → Sun 6/6 12:35", el: "Πάτμος: Τετ 2/6 12:35 → Κυρ 6/6 12:35", pl: "Patmos: Śr 2/6 12:35 → Nd 6/6 12:35" },
+      { en: ["Tue 1/6: Direct Ryanair FR 7040 KRK 11:40 → RHO 15:20.", "Bus/taxi (~25m) to Rhodes Old Town & 1 night hotel.", "Wed 2/6: Dodekanisos catamaran 08:00 → Patmos 12:35."],
+        el: ["Τρί 1/6: Απευθείας Ryanair FR 7040 KRK 11:40 → RHO 15:20.", "1 διανυκτέρευση στη Ρόδο.", "Τετ 2/6: Dodekanisos 08:00 → Πάτμος 12:35."],
+        pl: ["Wt 1/6: Bezpośredni Ryanair FR 7040 KRK 11:40 → RHO 15:20.", "1 nocleg w mieście Rodos.", "Śr 2/6: Katamaran Dodekanisos 08:00 → Patmos 12:35."] },
+      { en: ["Sun 6/6: Dodekanisos boat Patmos 12:35 → Rhodes 17:10.", "1 night in Rhodes Town.", "Mon 7/6: Direct flight RHO → KRK."],
+        el: ["Κυρ 6/6: Καταμαράν Πάτμος 12:35 → Ρόδος 17:10.", "1 βράδυ στη Ρόδο.", "Δευ 7/6: Απευθείας πτήση RHO → KRK."],
+        pl: ["Nd 6/6: Katamaran Patmos 12:35 → Rodos 17:10.", "1 nocleg na Rodos.", "Pon 7/6: Bezpośredni lot RHO → KRK."] }),
+
+    R("11", "WAW_WMI", "RHO", "1/6", "7/6", 168, "€135–€199", "Flight ~€98 + Boat ~€70", true, true, sky("wmi","rho","1/6","7/6"), FRHO,
+      { en: "Warsaw Modlin → Rhodes Direct (Ryanair) → Patmos (Tue 1/6 → Mon 7/6)", el: "Βαρσοβία Modlin → Ρόδος (Ryanair) → Πάτμος (Τρί 1/6 → Δευ 7/6)", pl: "Warszawa Modlin → Rodos (Ryanair) → Patmos (Wt 1/6 → Pon 7/6)" },
+      { en: "Patmos: Wed 2/6 12:35 → Sun 6/6 12:35", el: "Πάτμος: Τετ 2/6 12:35 → Κυρ 6/6 12:35", pl: "Patmos: Śr 2/6 12:35 → Nd 6/6 12:35" },
+      { en: ["Tue 1/6: Direct Ryanair FR 7492 WMI 10:25 → RHO 14:20.", "1 night in Rhodes Old Town (or afternoon Blue Star if scheduled).", "Wed 2/6: Dodekanisos Seaways 08:00 → Patmos 12:35."],
+        el: ["Τρί 1/6: Απευθείας Ryanair FR 7492 WMI 10:25 → RHO 14:20.", "1 διανυκτέρευση στη Ρόδο.", "Τετ 2/6: Dodekanisos 08:00 → Πάτμος 12:35."],
+        pl: ["Wt 1/6: Bezpośredni Ryanair FR 7492 WMI 10:25 → RHO 14:20.", "1 nocleg na Rodos.", "Śr 2/6: Katamaran Dodekanisos 08:00 → Patmos 12:35."] },
+      { en: ["Sun 6/6: Dodekanisos boat Patmos 12:35 → Rhodes 17:10.", "Stay 1 night in Rhodes.", "Mon 7/6: Direct flight RHO → WMI (Ryanair) or RHO → WAW (Wizz Air W6 1228 starts 7/6!)."],
+        el: ["Κυρ 6/6: Καταμαράν Πάτμος 12:35 → Ρόδος 17:10.", "1 νύχτα στη Ρόδο.", "Δευ 7/6: Πτήση RHO → WMI (Ryanair) ή RHO → WAW (Wizz Air)."],
+        pl: ["Nd 6/6: Katamaran Patmos 12:35 → Rodos 17:10.", "1 nocleg na Rodos.", "Pon 7/6: Lot RHO → WMI (Ryanair) lub RHO → WAW (Wizz Air W6 1228 od 7.06!)."] }),
+
+    R("12", "VIE", "KGS", "3/6", "7/6", 172, "€145–€199", "Flight ~€122 + Boat ~€50", true, true, sky("vie","kgs","3/6","7/6"), FKGS,
+      { en: "Vienna → Kos Direct (Ryanair) → Patmos (Thu 3/6 → Mon 7/6)", el: "Βιέννη → Κως (Ryanair) → Πάτμος (Πέμ 3/6 → Δευ 7/6)", pl: "Wiedeń → Kos (Ryanair) → Patmos (Czw 3/6 → Pon 7/6)" },
+      { en: "Patmos: Fri 4/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Παρ 4/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Pt 4/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Thu 3/6: Direct Ryanair FR 7330 VIE (T1) 18:20 → KGS 21:45.", "Evening taxi (~€38) & 1 night hotel in Kos Town.", "Fri 4/6: Dodekanisos Seaways 10:20 → Patmos 12:30 (ready for Friday welcome night!)."],
+        el: ["Πέμ 3/6: Απευθείας Ryanair FR 7330 VIE 18:20 → KGS 21:45.", "Ταξί (~38 €) & 1 νύχτα στην Κω.", "Παρ 4/6: Dodekanisos 10:20 → Πάτμος 12:30."],
+        pl: ["Czw 3/6: Bezpośredni Ryanair FR 7330 VIE 18:20 → KGS 21:45.", "Taksówka (~38 €) i 1 nocleg w mieście Kos.", "Pt 4/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 10:30 → Kos 12:50 (zero hotel needed on return).", "KTEL Airport Bus 15:30 (€4 cash).", "Direct Ryanair FR 7331 KGS 20:15 → VIE 21:50 (or Austrian OS 868 20:50)."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ στις 15:30 (4 €).", "Απευθείας Ryanair FR 7331 KGS 20:15 → VIE 21:50."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50 (bez noclegu powrotnego).", "Autobus KTEL o 15:30 na lotnisko (4 €).", "Bezpośredni Ryanair FR 7331 KGS 20:15 → VIE 21:50."] }),
+
+    R("13", "KRK", "RHO", "3/6", "8/6", 175, "€140–€210", "Flight ~€105 + Boat ~€70", true, true, sky("krk","rho","3/6","8/6"), FRHO,
+      { en: "Kraków → Rhodes Direct (Ryanair) → Patmos (Thu 3/6 → Tue 8/6)", el: "Κρακοβία → Ρόδος (Ryanair) → Πάτμος (Πέμ 3/6 → Τρί 8/6)", pl: "Kraków → Rodos (Ryanair) → Patmos (Czw 3/6 → Wt 8/6)" },
+      { en: "Patmos: Fri 4/6 12:35 → Mon 7/6 12:35", el: "Πάτμος: Παρ 4/6 12:35 → Δευ 7/6 12:35", pl: "Patmos: Pt 4/6 12:35 → Pon 7/6 12:35" },
+      { en: ["Thu 3/6: Direct Ryanair FR 7040 KRK 16:15 → RHO 19:55.", "Stay 1 night in Rhodes Town near harbor.", "Fri 4/6: Dodekanisos catamaran 08:00 → Patmos 12:35."],
+        el: ["Πέμ 3/6: Απευθείας Ryanair FR 7040 KRK 16:15 → RHO 19:55.", "1 νύχτα στη Ρόδο.", "Παρ 4/6: Καταμαράν Dodekanisos 08:00 → Πάτμος 12:35."],
+        pl: ["Czw 3/6: Bezpośredni Ryanair FR 7040 KRK 16:15 → RHO 19:55.", "1 nocleg w mieście Rodos.", "Pt 4/6: Katamaran Dodekanisos 08:00 → Patmos 12:35."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 12:35 → Rhodes 17:10.", "Overnight in Rhodes (or Tue 02:30→09:10 Blue Star).", "Tue 8/6: Direct flight RHO → KRK."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 12:35 → Ρόδος 17:10.", "Διανυκτέρευση στη Ρόδο.", "Τρί 8/6: Απευθείας πτήση RHO → KRK."],
+        pl: ["Pon 7/6: Katamaran Patmos 12:35 → Rodos 17:10.", "Nocleg na Rodos.", "Wt 8/6: Bezpośredni lot RHO → KRK."] }),
+
+    R("14", "KTW", "PIR", "4/6", "7/6", 175, "€140–€215", "Flight ~€88 + Boat €87", true, true, sky("ktw","ath","4/6","7/6"), FPIR,
+      { en: "Katowice → Athens Direct → Piraeus Sprint (Fri 4/6 → Mon 7/6)", el: "Κατοβίτσε → Αθήνα → Πειραιάς ΣΚ (Παρ 4/6 → Δευ 7/6)", pl: "Katowice → Ateny → Pireus Szybki Weekend (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Σάβ 5/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Sob 5/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Fri 4/6: Morning direct Ryanair FR 2615 KTW 07:20 → ATH 10:50.", "Coffee/lunch in Athens + Metro Line 3 to Piraeus Gate E1.", "Blue Star 2 18:00 → Patmos 02:10 Sat morning."],
+        el: ["Παρ 4/6: Πρωινή απευθείας Ryanair FR 2615 KTW 07:20 → ATH 10:50.", "Μετρό Γραμμή 3 προς Πειραιά.", "Blue Star 2 18:00 → Πάτμος 02:10 Σάβ."],
+        pl: ["Pt 4/6: Poranny bezpośredni Ryanair FR 2615 KTW 07:20 → ATH 10:50.", "Metro linia 3 do Pireusu.", "Prom Blue Star 2 18:00 → Patmos 02:10 sob."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Metro Piraeus → ATH Airport.", "Afternoon direct flight ATH → KTW."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετρό στο Αεροδρόμιο Αθήνας.", "Απογευματινή πτήση ATH → KTW."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Metro na lotnisko ATH.", "Popołudniowy lot powrotny ATH → KTW."] }),
+
+    R("15", "VIE", "RHO", "2/6", "8/6", 178, "€145–€215", "Flight ~€108 + Boat ~€70", true, true, sky("vie","rho","2/6","8/6"), FRHO,
+      { en: "Vienna → Rhodes Direct (Ryanair) → Patmos (Wed 2/6 → Tue 8/6)", el: "Βιέννη → Ρόδος (Ryanair) → Πάτμος (Τετ 2/6 → Τρί 8/6)", pl: "Wiedeń → Rodos (Ryanair) → Patmos (Śr 2/6 → Wt 8/6)" },
+      { en: "Patmos: Thu 3/6 12:35 → Mon 7/6 12:35", el: "Πάτμος: Πέμ 3/6 12:35 → Δευ 7/6 12:35", pl: "Patmos: Czw 3/6 12:35 → Pon 7/6 12:35" },
+      { en: ["Wed 2/6: Early direct Ryanair FR 602 VIE 05:55 → RHO 09:30.", "Beach day & 1 night in Rhodes Town.", "Thu 3/6: Dodekanisos Seaways 08:00 → Patmos 12:35."],
+        el: ["Τετ 2/6: Πρωινή απευθείας Ryanair FR 602 VIE 05:55 → RHO 09:30.", "1 νύχτα στη Ρόδο.", "Πέμ 3/6: Dodekanisos 08:00 → Πάτμος 12:35."],
+        pl: ["Śr 2/6: Poranny bezpośredni Ryanair FR 602 VIE 05:55 → RHO 09:30.", "Dzień na Rodos i 1 nocleg.", "Czw 3/6: Katamaran Dodekanisos 08:00 → Patmos 12:35."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 12:35 → Rhodes 17:10 + 1 night RHO.", "Tue 8/6 morning transfer to Rhodes Airport.", "Direct Austrian OS 872 RHO 10:05 → VIE 11:45 (or Ryanair FR 603)."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 12:35 → Ρόδος 17:10 + 1 νύχτα.", "Τρί 8/6 μετάβαση στο αεροδρόμιο.", "Απευθείας Austrian OS 872 RHO 10:05 → VIE 11:45."],
+        pl: ["Pon 7/6: Katamaran Patmos 12:35 → Rodos 17:10 + 1 nocleg.", "Wt 8/6 przejazd na lotnisko RHO.", "Bezpośredni Austrian OS 872 RHO 10:05 → VIE 11:45."] }),
+
+    R("16", "KRK", "RHO", "4/6", "8/6", 182, "€148–€218", "Flight ~€112 + Boat ~€70", true, true, sky("krk","rho","4/6","8/6"), FRHO,
+      { en: "Kraków → Rhodes Direct (Ryanair) → Patmos (Fri 4/6 → Tue 8/6)", el: "Κρακοβία → Ρόδος (Ryanair) → Πάτμος (Παρ 4/6 → Τρί 8/6)", pl: "Kraków → Rodos (Ryanair) → Patmos (Pt 4/6 → Wt 8/6)" },
+      { en: "Patmos: Sat 5/6 12:35 → Mon 7/6 12:35", el: "Πάτμος: Σάβ 5/6 12:35 → Δευ 7/6 12:35", pl: "Patmos: Sob 5/6 12:35 → Pon 7/6 12:35" },
+      { en: ["Fri 4/6: Early direct Ryanair FR 7040 KRK 06:15 → RHO 09:55.", "Afternoon Blue Star if scheduled OR 1 night in Rhodes Town.", "Sat 5/6: Dodekanisos catamaran 08:00 → Patmos 12:35 (ahead of wedding!)."],
+        el: ["Παρ 4/6: Πρωινή απευθείας Ryanair FR 7040 KRK 06:15 → RHO 09:55.", "1 νύχτα στη Ρόδο.", "Σάβ 5/6: Καταμαράν Dodekanisos 08:00 → Πάτμος 12:35."],
+        pl: ["Pt 4/6: Poranny bezpośredni Ryanair FR 7040 KRK 06:15 → RHO 09:55.", "1 nocleg w mieście Rodos.", "Sob 5/6: Katamaran Dodekanisos 08:00 → Patmos 12:35 (przed ślubem!)."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 12:35 → Rhodes 17:10.", "1 night in Rhodes.", "Tue 8/6: Direct flight RHO → KRK."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 12:35 → Ρόδος 17:10.", "1 νύχτα στη Ρόδο.", "Τρί 8/6: Απευθείας πτήση RHO → KRK."],
+        pl: ["Pon 7/6: Katamaran Patmos 12:35 → Rodos 17:10.", "1 nocleg na Rodos.", "Wt 8/6: Bezpośredni lot RHO → KRK."] }),
+
+    R("17", "VIE", "KGS", "4/6", "7/6", 185, "€150–€220", "Flight ~€135 + Boat ~€50", true, true, sky("vie","kgs","4/6","7/6"), FKGS,
+      { en: "Vienna → Kos Direct (Ryanair/Austrian) → Patmos (Fri 4/6 → Mon 7/6)", el: "Βιέννη → Κως (Ryanair/Austrian) → Πάτμος (Παρ 4/6 → Δευ 7/6)", pl: "Wiedeń → Kos (Ryanair/Austrian) → Patmos (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Σάβ 5/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Sob 5/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Fri 4/6: Direct Ryanair FR 7330 VIE 16:30 → KGS 19:55 OR Austrian OS 867 17:30 → 20:50.", "Taxi (~€38) & 1 night hotel in Kos Town.", "Sat 5/6: Dodekanisos Seaways 10:20 → Patmos 12:30 (before ceremony!)."],
+        el: ["Παρ 4/6: Απευθείας Ryanair FR 7330 VIE 16:30 → KGS 19:55 ή Austrian OS 867.", "1 νύχτα στην πόλη της Κω.", "Σάβ 5/6: Dodekanisos 10:20 → Πάτμος 12:30."],
+        pl: ["Pt 4/6: Bezpośredni Ryanair FR 7330 VIE 16:30 → KGS 19:55 lub Austrian OS 867.", "1 nocleg w mieście Kos.", "Sob 5/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 10:30 → Kos 12:50.", "KTEL Airport Bus at 15:30 (€4).", "Mon 7/6: Ryanair FR 7331 KGS 20:15 → VIE 21:50 (or Austrian OS 868 20:50)."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ στις 15:30 (4 €).", "Δευ 7/6: Ryanair FR 7331 KGS 20:15 → VIE 21:50."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL o 15:30 (4 €).", "Pon 7/6: Ryanair FR 7331 KGS 20:15 → VIE 21:50."] }),
+
+    R("18", "GDN", "PIR", "4/6", "7/6", 195, "€155–€245", "Flight ~€108 + Boat €87", true, true, sky("gdn","ath","4/6","7/6"), FPIR,
+      { en: "Gdańsk → Athens Direct (Wizz Air) → Patmos (Fri 4/6 → Mon 7/6)", el: "Γκντανσκ → Αθήνα (Wizz Air) → Πάτμος (Παρ 4/6 → Δευ 7/6)", pl: "Gdańsk → Ateny Bezpośredni (Wizz Air) → Patmos (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 12:30 (or Tue 1/6) → Mon 7/6 00:15", el: "Πάτμος: Σάβ 5/6 12:30 (ή Τρί 1/6) → Δευ 7/6 00:15", pl: "Patmos: Sob 5/6 12:30 (lub Wt 1/6) → Pon 7/6 00:15" },
+      { en: ["Direct Wizz Air W6 1717 GDN → ATH runs Mon & Fri (19:05→23:00). Tip: Fly Mon 31/5 for Tue 1/6 15:00 Piraeus boat!", "If flying Fri 4/6: take early Sat 55m ATH→KGS hop + Sat 10:20 Kos boat.", "Arrive Patmos Sat 5/6 at 12:30."],
+        el: ["Απευθείας Wizz Air W6 1717 GDN → ATH Δευ & Παρ (19:05→23:00).", "Για Παρ 4/6: πρωινή πτήση ATH→KGS Σάββατο + καταμαράν 10:20 (ή Δευ 31/5 + πλοίο Τρίτης).", "Άφιξη Πάτμο Σάβ 5/6 στις 12:30."],
+        pl: ["Bezpośredni Wizz Air W6 1717 GDN → ATH w pon. i pt. (19:05→23:00). Opcja A: lot pon. 31.05 + wtorkowy prom 15:00!", "Opcja B (pt. 4/6): poranny lot 55 min ATH→KGS w sob. + katamaran 10:20 z Kos.", "Patmos sob. 5/6 o 12:30."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Day in Athens + Metro to ATH Airport.", "Direct Wizz Air W6 1718 Mon 7/6 ATH 23:40 → GDN 01:35 (+1)."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Βόλτα στην Αθήνα + Μετρό.", "Απευθείας Wizz Air W6 1718 Δευ 7/6 ATH 23:40 → GDN 01:35."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Dzień w Atenach + metro na lotnisko.", "Bezpośredni Wizz Air W6 1718 Pon 7/6 ATH 23:40 → GDN 01:35."] }),
+
+    R("19", "WAW_WMI", "KGS_1STOP", "2/6", "7/6", 198, "€185–€235", "1-Stop Flight ~€149 + Boat ~€49", true, true, sky("waw","kgs","2/6","7/6"), FKGS,
+      { en: "Warsaw → Kos [1-Stop Flight ~€149 RT] → Patmos (Wed 2/6 → Mon 7/6)", el: "Βαρσοβία → Κως [1 Στάση ~149 €] → Πάτμος (Τετ 2/6 → Δευ 7/6)", pl: "Warszawa → Kos [1 Przesiadka ~149 €] → Patmos (Śr 2/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Πέμ 3/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Czw 3/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Wed 2/6: 1-stop flight WAW/WMI → Kos (KGS) via Athens or Milan/Vienna (Skyscanner flight-only from ~€149 RT / 1 person!).", "KTEL €4 bus or taxi to Kos Mandraki harbor.", "Same-night Blue Star (21:35→01:55) or 1 night Kos + catamaran → Patmos (only 2h 10m boat!)."],
+        el: ["Τετ 2/6: Πτήση με 1 στάση WAW/WMI → Κως (αεροπορικά από ~149 € μετ' επιστροφής!).", "ΚΤΕΛ (4 €) ή ταξί στο λιμάνι Κω.", "Blue Star 21:35 ή 1 νύχτα Κω + καταμαράν 2ω 10λ προς Πάτμο."],
+        pl: ["Śr 2/6: Lot z 1 przesiadką WAW/WMI → Kos (sam lot od ok. 149 € w obie strony / 1 os.!).", "Autobus KTEL (4 €) lub taksówka do portu Kos.", "Wieczorny prom 21:35 lub 1 nocleg + katamaran 2 godz. 10 min na Patmos."] },
+      { en: ["Mon 7/6: Dodekanisos catamaran Patmos 10:30 → Kos 12:50.", "KTEL Airport Bus at 13:00 or 15:30 (€4).", "Afternoon/evening 1-stop flight KGS → WAW/WMI."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ 13:00 ή 15:30 (4 €).", "Πτήση με 1 στάση KGS → WAW/WMI."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL 13:00 lub 15:30 (4 €).", "Lot powrotny z 1 przesiadką KGS → WAW/WMI."] }),
+
+    R("20", "WAW_WMI", "PIR", "4/6", "7/6", 215, "€175–€265", "Flight ~€128 + Boat €87", false, true, sky("waw","ath","4/6","7/6"), FPIR,
+      { en: "Warsaw (WAW) → Athens Direct → Piraeus Sprint (Fri 4/6 → Mon 7/6)", el: "Βαρσοβία (WAW) → Αθήνα → Πειραιάς ΣΚ (Παρ 4/6 → Δευ 7/6)", pl: "Warszawa (WAW) → Ateny → Pireus Weekend (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Σάβ 5/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Sob 5/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Fri 4/6: Morning/midday direct LOT / Aegean / SKY express WAW → ATH (land by 15:00).", "Metro Line 3 to Piraeus Gate E1.", "Blue Star 2 18:00 → Patmos 02:10 Sat."],
+        el: ["Παρ 4/6: Απευθείας LOT / Aegean / SKY express WAW → ATH.", "Μετρό Γραμμή 3 προς Πειραιά.", "Blue Star 2 18:00 → Πάτμος 02:10 Σάβ."],
+        pl: ["Pt 4/6: Bezpośredni LOT / Aegean / SKY express WAW → ATH (do 15:00).", "Metro linia 3 do Pireusu.", "Blue Star 2 18:00 → Patmos 02:10 sob."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Metro to ATH Airport.", "Afternoon direct flight ATH → WAW."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετρό στο Αεροδρόμιο.", "Απευθείας πτήση ATH → WAW."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Metro na lotnisko ATH.", "Popołudniowy bezpośredni lot ATH → WAW."] }),
+
+    R("21", "KTW", "KGS_1STOP", "4/6", "7/6", 222, "€205–€260", "1-Stop Flight ~€175 + Boat ~€47", false, true, sky("ktw","kgs","4/6","7/6"), FKGS,
+      { en: "Katowice → Kos [1-Stop Flight ~€175 RT] → Patmos (Fri 4/6 → Mon 7/6)", el: "Κατοβίτσε → Κως [1 Στάση ~175 €] → Πάτμος (Παρ 4/6 → Δευ 7/6)", pl: "Katowice → Kos [1 Przesiadka ~175 €] → Patmos (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Σάβ 5/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Sob 5/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Fri 4/6: 1-stop flight KTW → Kos (KGS) via Milan Bergamo or Athens (flight-only from ~€175 RT / 1 person!).", "1 night hotel in Kos Town (bring cabin bag only).", "Sat 5/6: Dodekanisos catamaran 10:20 → Patmos 12:30 (2h 10m fast boat)."],
+        el: ["Παρ 4/6: Πτήση με 1 στάση KTW → Κως (αεροπορικά από ~175 € μετ' επιστροφής!).", "1 νύχτα στην Κω.", "Σάβ 5/6: Καταμαράν Dodekanisos 10:20 → Πάτμος 12:30."],
+        pl: ["Pt 4/6: Lot z 1 przesiadką KTW → Kos (sam lot od ok. 175 € w obie strony!).", "1 nocleg w mieście Kos (bagaż podręczny).", "Sob 5/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Mon 7/6: Dodekanisos boat Patmos 10:30 → Kos 12:50.", "KTEL Airport Bus 13:00 or 15:30 (€4).", "1-stop return flight KGS → KTW."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ 13:00 ή 15:30 (4 €).", "Πτήση επιστροφής με 1 στάση KGS → KTW."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL 13:00 lub 15:30 (4 €).", "Lot powrotny z 1 przesiadką KGS → KTW."] }),
+
+    R("22", "VIE", "KGS", "3/6", "6/6", 225, "€185–€265", "Flight ~€175 + Boat ~€50", false, true, sky("vie","kgs","3/6","6/6"), FKGS,
+      { en: "Vienna → Kos Direct → Patmos Sunday Return (Thu 3/6 → Sun 6/6)", el: "Βιέννη → Κως → Πάτμος Επιστροφή Κυριακή (Πέμ 3/6 → Κυρ 6/6)", pl: "Wiedeń → Kos → Patmos Powrót w Niedzielę (Czw 3/6 → Nd 6/6)" },
+      { en: "Patmos: Fri 4/6 12:30 → Sun 6/6 02:30", el: "Πάτμος: Παρ 4/6 12:30 → Κυρ 6/6 02:30", pl: "Patmos: Pt 4/6 12:30 → Nd 6/6 02:30" },
+      { en: ["Thu 3/6: Direct Ryanair FR 7330 VIE 18:20 → KGS 21:45.", "1 night hotel in Kos Town.", "Fri 4/6: Dodekanisos Seaways 10:20 → Patmos 12:30."],
+        el: ["Πέμ 3/6: Απευθείας Ryanair FR 7330 VIE 18:20 → KGS 21:45.", "1 νύχτα στην Κω.", "Παρ 4/6: Dodekanisos 10:20 → Πάτμος 12:30."],
+        pl: ["Czw 3/6: Bezpośredni Ryanair FR 7330 VIE 18:20 → KGS 21:45.", "1 nocleg w mieście Kos.", "Pt 4/6: Katamaran Dodekanisos 10:20 → Patmos 12:30."] },
+      { en: ["Early Sun 6/6 (after party): Blue Star Patmos 02:30 → Kos 06:10.", "Morning taxi to Kos Airport (~30m).", "Direct Austrian OS 868 Sun 6/6 KGS 10:10 → VIE 11:40."],
+        el: ["Ξημερώματα Κυρ 6/6: Blue Star Πάτμος 02:30 → Κως 06:10.", "Ταξί στο Αεροδρόμιο Κω.", "Απευθείας Austrian OS 868 Κυρ 6/6 KGS 10:10 → VIE 11:40."],
+        pl: ["Wczesna nd. 6/6 (po weselu): Blue Star 02:30 → Kos 06:10.", "Taksówka na lotnisko Kos.", "Bezpośredni Austrian OS 868 Nd 6/6 KGS 10:10 → VIE 11:40."] }),
+
+    R("23", "KRK", "KGS_1STOP", "3/6", "7/6", 228, "€210–€265", "1-Stop Flight ~€181–€198 + Boat ~€47", false, true, sky("krk","kgs","3/6","7/6"), FKGS,
+      { en: "Kraków → Kos [1-Stop Ryanair/SWISS <€200] → Patmos (Thu 3/6 → Mon 7/6)", el: "Κρακοβία → Κως [1 Στάση <200 €] → Πάτμος (Πέμ 3/6 → Δευ 7/6)", pl: "Kraków → Kos [1 Przesiadka Ryanair/SWISS <200 €] → Patmos (Czw 3/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 23:55 / Fri 12:30 → Mon 7/6 10:30", el: "Πάτμος: Πέμ 23:55 / Παρ 12:30 → Δευ 7/6 10:30", pl: "Patmos: Czw 23:55 / Pt 12:30 → Pon 7/6 10:30" },
+      { en: ["Thu 3/6: 1-stop KRK → Kos: Ryanair (~€181 RT) OR protected single-ticket SWISS via Zurich (~849 PLN / €198 RT!).", "KTEL €4 bus or taxi to Kos Mandraki harbor.", "Thu 20:30 Blue Star (arr. 23:55) or 1 night Kos + Fri 10:20 catamaran → Patmos 12:30."],
+        el: ["Πέμ 3/6: Πτήση με 1 στάση KRK → Κως: Ryanair (~181 €) ή ενιαίο εισιτήριο SWISS (~198 €!).", "ΚΤΕΛ (4 €) ή ταξί στο λιμάνι Κω.", "Blue Star 20:30 ή 1 νύχτα Κω + Παρ 10:20 καταμαράν → Πάτμος 12:30."],
+        pl: ["Czw 3/6: Lot z 1 przesiadką KRK → Kos: Ryanair (~181 €) LUB 1 bilet SWISS przez Zurych (~849 zł / 198 € RT!).", "Autobus KTEL (4 €) lub taksówka do portu Kos.", "Prom 20:30 lub 1 nocleg + pt. 10:20 katamaran → Patmos 12:30."] },
+      { en: ["Mon 7/6: Dodekanisos catamaran Patmos 10:30 → Kos 12:50.", "KTEL Airport Bus 13:00 or 15:30 (€4).", "1-stop return flight KGS → KRK."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ 13:00 ή 15:30 (4 €).", "Πτήση επιστροφής KGS → KRK."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL 13:00 lub 15:30 (4 €).", "Lot powrotny z 1 przesiadką KGS → KRK."] }),
+
+    R("24", "MUC", "KGS", "3/6", "7/6", 235, "€190–€285", "Flight ~€185 + Boat ~€50", false, true, sky("muc","kgs","3/6","7/6"), FKGS,
+      { en: "Munich → Kos Direct → Patmos Same-Day Boat (Thu 3/6 → Mon 7/6)", el: "Μόναχο → Κως → Πάτμος Αυθημερόν (Πέμ 3/6 → Δευ 7/6)", pl: "Monachium → Kos → Patmos Tego Samego Dnia (Czw 3/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 23:55 → Mon 7/6 10:30", el: "Πάτμος: Πέμ 3/6 23:55 → Δευ 7/6 10:30", pl: "Patmos: Czw 3/6 23:55 → Pon 7/6 10:30" },
+      { en: ["Thu 3/6: Direct Condor / TUIfly / Discover MUC → KGS (morning/midday arrival).", "KTEL Airport Bus (12:00 / 15:40 / 17:15, €4) to Kos Mandraki harbor.", "Same-day Thu Blue Star Ferries 20:30 → Patmos 23:55 (no Kos hotel needed!)."],
+        el: ["Πέμ 3/6: Απευθείας Condor / TUIfly / Discover MUC → KGS.", "Λεωφορείο ΚΤΕΛ (4 €) στο λιμάνι Κω.", "Αυθημερόν Blue Star 20:30 → Πάτμος 23:55."],
+        pl: ["Czw 3/6: Bezpośredni Condor / TUIfly / Discover MUC → KGS.", "Autobus KTEL (4 €) do portu Kos.", "Tego samego dnia prom Blue Star 20:30 → Patmos 23:55."] },
+      { en: ["Mon 7/6: Dodekanisos catamaran Patmos 10:30 → Kos 12:50.", "KTEL Bus 13:00 or 15:30 to Kos Airport (€4).", "Afternoon/evening direct flight KGS → MUC."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ 13:00 ή 15:30 (4 €).", "Απευθείας πτήση KGS → MUC."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL 13:00 lub 15:30 (4 €).", "Bezpośredni lot KGS → MUC."] }),
+
+    R("25", "VIE", "PIR", "4/6", "7/6", 245, "€205–€290", "Flight ~€158 + Boat €87", false, false, sky("vie","ath","4/6","7/6"), FPIR,
+      { en: "Vienna → Athens Direct → Piraeus After-Work Sprint (Fri 4/6 → Mon 7/6)", el: "Βιέννη → Αθήνα → Πειραιάς ΣΚ (Παρ 4/6 → Δευ 7/6)", pl: "Wiedeń → Ateny → Pireus Szybki Weekend (Pt 4/6 → Pon 7/6)" },
+      { en: "Patmos: Sat 5/6 02:10 → Mon 7/6 00:15", el: "Πάτμος: Σάβ 5/6 02:10 → Δευ 7/6 00:15", pl: "Patmos: Sob 5/6 02:10 → Pon 7/6 00:15" },
+      { en: ["Fri 4/6: Midday direct Austrian / Aegean VIE → ATH (land by 15:00).", "Metro Line 3 / taxi to Piraeus Gate E1.", "Blue Star 2 18:00 → Patmos 02:10 Sat."],
+        el: ["Παρ 4/6: Μεσημεριανή απευθείας Austrian / Aegean VIE → ATH.", "Μετρό/ταξί στον Πειραιά.", "Blue Star 2 18:00 → Πάτμος 02:10 Σάβ."],
+        pl: ["Pt 4/6: Południowy bezpośredni Austrian / Aegean VIE → ATH (do 15:00).", "Metro / taksówka do Pireusu.", "Blue Star 2 18:00 → Patmos 02:10 sob."] },
+      { en: ["Overnight Blue Star Mon 7/6 00:15 → Piraeus 08:25.", "Transfer Piraeus → ATH Airport.", "Midday direct flight ATH → VIE (back in Vienna ~14:00–16:00 Mon)."],
+        el: ["Νυχτερινό Blue Star Δευ 7/6 00:15 → Πειραιάς 08:25.", "Μετάβαση στο Αεροδρόμιο.", "Μεσημεριανή πτήση ATH → VIE."],
+        pl: ["Nocny prom Blue Star Pon 7/6 00:15 → Pireus 08:25.", "Dojazd na lotnisko ATH.", "Południowy lot ATH → VIE."] }),
+
+    R("26", "MUC", "SMI", "1/6", "8/6", 248, "€205–€295", "Flight ~€195 + Boat ~€53", false, false, sky("muc","smi","1/6","8/6"), FSMI,
+      { en: "Munich → Samos Direct (Discover) → Patmos + Gdańsk 1-Stop Kos Option", el: "Μόναχο → Σάμος (Discover) → Πάτμος (Τρί 1/6 → Τρί 8/6)", pl: "Monachium → Samos (Discover) / Gdańsk → Kos 1-Przesiadka (~250 €)" },
+      { en: "Patmos: Wed 2/6 10:25 → Tue 8/6 15:10", el: "Πάτμος: Τετ 2/6 10:25 → Τρί 8/6 15:10", pl: "Patmos: Śr 2/6 10:25 → Wt 8/6 15:10" },
+      { en: ["Direct Discover Airlines 4Y 1274 MUC → Samos (SMI, 4 km from Pythagorio harbor!). (Note: GDN→KGS 1-stop Wed 2/6 is also ~€252 RT total).", "Stay 1 night in seaside Pythagorio.", "Morning Dodekanisos Seaways 08:00 → Patmos 09:45/10:25."],
+        el: ["Απευθείας Discover Airlines MUC → Σάμος (4 χλμ. από το Πυθαγόρειο!).", "1 νύχτα στο Πυθαγόρειο.", "Πρωινό Dodekanisos 08:00 → Πάτμος 09:45/10:25."],
+        pl: ["Bezpośredni Discover Airlines MUC → Samos (4 km od portu!). (Uwaga: GDN→KGS z 1 przesiadką śr. 2/6 to również ok. 252 € RT).", "1 nocleg w Pythagorio.", "Poranny katamaran 08:00 → Patmos 10:25."] },
+      { en: ["Afternoon Dodekanisos boat Patmos 15:10 → Pythagorio (Samos) 16:55.", "10-min taxi to SMI Airport.", "Direct flight SMI → MUC."],
+        el: ["Απογευματινό καταμαράν Πάτμος 15:10 → Πυθαγόρειο 16:55.", "10' ταξί στο Αεροδρόμιο Σάμου.", "Απευθείας πτήση SMI → MUC."],
+        pl: ["Popołudniowy katamaran Patmos 15:10 → Pythagorio 16:55.", "10 min taksówką na lotnisko SMI.", "Bezpośredni lot SMI → MUC."] })
+  ];
+
+  // Add GDN 1-stop Kos explicitly when filtering GDN
+  ROUTES.push(
+    R("27", "GDN", "KGS_1STOP", "2/6", "7/6", 252, "€235–€290", "1-Stop Flight ~€205 + Boat ~€47", false, false, sky("gdn","kgs","2/6","7/6"), FKGS,
+      { en: "Gdańsk → Kos [1-Stop Flight ~€205 RT] → Patmos (Wed 2/6 → Mon 7/6)", el: "Γκντανσκ → Κως [1 Στάση ~205 €] → Πάτμος (Τετ 2/6 → Δευ 7/6)", pl: "Gdańsk → Kos [Lot z 1 Przesiadką ~205 €] → Patmos (Śr 2/6 → Pon 7/6)" },
+      { en: "Patmos: Thu 3/6 12:30 → Mon 7/6 10:30", el: "Πάτμος: Πέμ 3/6 12:30 → Δευ 7/6 10:30", pl: "Patmos: Czw 3/6 12:30 → Pon 7/6 10:30" },
+      { en: ["Wed 2/6: 1-stop Ryanair/Wizz flight GDN → Kos (KGS) (~€205 RT flight / 1 person).", "1 night hotel in Kos Town.", "Thu 3/6: Fast boat Kos → Patmos (2h 10m vs 8h Piraeus ferry)."],
+        el: ["Τετ 2/6: Πτήση με 1 στάση GDN → Κως (~205 € μετ' επιστροφής).", "1 νύχτα στην Κω.", "Πέμ 3/6: Πλοίο Κως → Πάτμος."],
+        pl: ["Śr 2/6: Lot z 1 przesiadką GDN → Kos (sam lot ok. 205 € RT / 1 os.).", "1 nocleg w mieście Kos.", "Czw 3/6: Krótki prom Kos → Patmos (zamiast 8 godz. z Pireusu)."] },
+      { en: ["Mon 7/6: Dodekanisos catamaran Patmos 10:30 → Kos 12:50.", "KTEL Airport Bus 13:00 or 15:30 (€4).", "1-stop return flight KGS → GDN."],
+        el: ["Δευ 7/6: Καταμαράν Πάτμος 10:30 → Κως 12:50.", "ΚΤΕΛ 13:00 ή 15:30 (4 €).", "Πτήση επιστροφής KGS → GDN."],
+        pl: ["Pon 7/6: Katamaran Patmos 10:30 → Kos 12:50.", "Autobus KTEL 13:00 lub 15:30 (4 €).", "Lot powrotny z 1 przesiadką KGS → GDN."] })
+  );
+
+  let lang = "en";
+  let selectedId = ROUTES[0].id;
+  let activeRouteObj = ROUTES[0];
+
+  function barColor(r) {
+    if (r.hub === "KGS_1STOP") return "var(--teal)";
+    if (r.u200) return "var(--green)";
+    return "var(--blue)";
+  }
+
+  function fillSelect(id, opts, prev) {
+    const el = document.getElementById(id);
+    el.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+    if ([...el.options].some(o => o.value === prev)) el.value = prev;
+  }
+
+  function render() {
+    const t = I18N[lang];
+    const pO = document.getElementById("sel-origin").value || "ALL";
+    const pOut = document.getElementById("sel-out").value || "ALL";
+    const pRet = document.getElementById("sel-ret").value || "ALL";
+    const pB = document.getElementById("sel-budget").value || "ALL";
+
+    document.getElementById("pp-title").textContent = t.title;
+    document.getElementById("pp-sub").textContent = t.sub;
+    document.getElementById("pp-pill").textContent = "💶 " + t.pill;
+    document.getElementById("lbl-origin").textContent = t.origin;
+    document.getElementById("lbl-out").textContent = t.out;
+    document.getElementById("lbl-ret").textContent = t.ret;
+    document.getElementById("lbl-budget").textContent = t.budget;
+    document.getElementById("col-hdr-route").textContent = t.colRoute;
+    document.getElementById("col-hdr-price").textContent = t.colPrice;
+
+    fillSelect("sel-origin", t.origins, pO);
+    fillSelect("sel-out", t.outs, pOut);
+    fillSelect("sel-ret", t.rets, pRet);
+    fillSelect("sel-budget", t.budgets, pB);
+
+    document.getElementById("pp-legend-items").innerHTML = `
+      <span class="pp-legend-item"><span class="pp-dot" style="background:var(--green)"></span>${t.legGreen}</span>
+      <span class="pp-legend-item"><span class="pp-dot" style="background:var(--teal)"></span>${t.legTeal}</span>
+      <span class="pp-legend-item"><span class="pp-dot" style="background:var(--blue)"></span>${t.legBlue}</span>
+    `;
+    document.getElementById("pp-axis-note").textContent = t.axisNote;
+
+    const fO = document.getElementById("sel-origin").value;
+    const fOut = document.getElementById("sel-out").value;
+    const fRet = document.getElementById("sel-ret").value;
+    const fB = document.getElementById("sel-budget").value;
+
+    const list = ROUTES.filter(r => {
+      if (fO !== "ALL" && r.origin !== fO) return false;
+      if (fOut !== "ALL" && r.outDate !== fOut) return false;
+      if (fRet !== "ALL" && r.retDate !== fRet) return false;
+      if (fB === "U200" && !r.u200) return false;
+      if (fB === "FLIGHT_U200" && !r.flightU200) return false;
+      if (fB === "KOS_1STOP" && r.hub !== "KGS_1STOP") return false;
+      return true;
+    }).sort((a, b) => a.midEur - b.midEur);
+
+    const chartEl = document.getElementById("pp-chart-rows");
+    const inspEl = document.getElementById("pp-inspector");
+
+    if (!list.length) {
+      chartEl.innerHTML = `<div class="pp-empty">${t.empty}</div>`;
+      inspEl.style.display = "none";
+      return;
     }
 
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentLang = btn.dataset.lang;
+    inspEl.style.display = "block";
+    if (!list.some(r => r.id === selectedId)) selectedId = list[0].id;
+    activeRouteObj = list.find(r => r.id === selectedId) || list[0];
+
+    chartEl.innerHTML = list.map(r => {
+      const pct = Math.min(Math.max((r.midEur / 300) * 100, 24), 98).toFixed(1);
+      return `
+        <div class="pp-row ${r.id === selectedId ? "selected" : ""}" data-id="${r.id}">
+          <div>
+            <div class="pp-route-name">${r.title[lang]}</div>
+            <div class="pp-route-dates">${r.outDate} → ${r.retDate}</div>
+          </div>
+          <div class="pp-bar-track">
+            <div class="pp-bar-fill" style="width:${pct}%;background:${barColor(r)}">~€${r.midEur}</div>
+          </div>
+          <div class="pp-price-col">
+            ${r.range}
+            <span class="pp-breakdown">${r.split}</span>
+            <span class="pp-per">${t.perPersonRT}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    chartEl.querySelectorAll(".pp-row").forEach(el => {
+      el.addEventListener("click", () => {
+        selectedId = el.dataset.id;
         render();
       });
     });
 
-    ["filter-origin", "filter-depart", "filter-return"].forEach(id => {
-      document.getElementById(id).addEventListener("change", render);
-    });
+    document.getElementById("insp-title").textContent = activeRouteObj.title[lang];
+    document.getElementById("insp-stay").textContent = "⚓ " + activeRouteObj.stay[lang];
+    document.getElementById("insp-price").textContent = "💶 " + activeRouteObj.range + " (" + t.perPersonRT + ")";
+    document.getElementById("insp-split").textContent = "🧾 " + activeRouteObj.split;
+    document.getElementById("btn-open-both").textContent = t.openBoth;
+    document.getElementById("lnk-sky").textContent = t.skyBtn;
+    document.getElementById("lnk-sky").href = activeRouteObj.flightUrl;
+    document.getElementById("lnk-ferry").textContent = t.ferryBtn;
+    document.getElementById("lnk-ferry").href = activeRouteObj.ferryUrl;
 
-    render();
-  </script>
+    document.getElementById("hdr-outbound").textContent = t.outHdr;
+    document.getElementById("hdr-return").textContent = t.retHdr;
+    document.getElementById("list-outbound").innerHTML = activeRouteObj.outSteps[lang].map(s => `<li>${s}</li>`).join("");
+    document.getElementById("list-return").innerHTML = activeRouteObj.retSteps[lang].map(s => `<li>${s}</li>`).join("");
+
+    document.getElementById("note-kos").innerHTML = `<strong>${t.kosTitle}</strong>${t.kosBody}`;
+    document.getElementById("note-pl").innerHTML = `<strong>${t.plTitle}</strong>${t.plBody}`;
+  }
+
+  document.querySelectorAll(".pp-lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pp-lang-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      lang = btn.dataset.lang;
+      render();
+    });
+  });
+
+  ["sel-origin", "sel-out", "sel-ret", "sel-budget"].forEach(id => {
+    document.getElementById(id).addEventListener("change", render);
+  });
+
+  document.getElementById("btn-open-both").addEventListener("click", () => {
+    window.open(activeRouteObj.flightUrl, "_blank", "noopener,noreferrer");
+    window.open(activeRouteObj.ferryUrl, "_blank", "noopener,noreferrer");
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
