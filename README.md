@@ -8,8 +8,10 @@ This is a static wedding website with content managed in code.
 - `content/*.json`: site content
 - `content/*.en.json`, `content/*.pl.json`, `content/*.el.json`: language-specific content
 - `content/planner.*.json`: travel planner (departure cities, routes via Kos/Rhodes/Athens, ferry links)
-- `content/planner-prices.json`: approximate round-trip ferry fares per route (`[min, max]` €), used in the price chart
+- `content/planner-prices.json`: archived approximate round-trip ferry fares per route; not currently used by the planner
 - `content/planner-flights.json`: real flights from Google Flights per route and date (departure/arrival, airline, price), checked on the date in `searchedOn` — refresh before sharing the site, as prices change daily
+
+Travel content supports `link` blocks with a `text` label and an absolute HTTP(S) `url`.
 
 `content/site*.json` also supports media fields:
 

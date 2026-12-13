@@ -382,10 +382,6 @@ main {
   box-shadow: 0 20px 46px rgba(72, 48, 36, 0.11);
 }
 
-.planner-card {
-  padding: 0;
-}
-
 .planner-summary,
 .planner-route > summary {
   list-style: none;
@@ -402,8 +398,15 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem;
-  border-radius: 1.4rem;
+  margin: 0.9rem 0 1.2rem;
+  padding: 0.9rem 1rem 0.9rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.planner[open] .planner-summary {
+  margin-bottom: 1.2rem;
 }
 
 .planner-summary:focus-visible,
@@ -414,22 +417,10 @@ main {
   outline-offset: 2px;
 }
 
-.planner-summary .section-label {
-  display: block;
-}
-
-.planner-title {
-  display: block;
-  font-family: "Mynerve", Georgia, "Times New Roman", serif;
-  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.15;
-}
-
 .planner-intro {
   display: block;
-  margin-top: 0.35rem;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--accent-strong);
   font-size: 0.95rem;
 }
 
@@ -460,7 +451,7 @@ main {
 }
 
 .planner-body {
-  padding: 0 1.5rem 1.6rem;
+  padding: 0 0 1.2rem;
 }
 
 .planner-origin-label {
@@ -620,6 +611,11 @@ main {
   color: #8a3a2c;
 }
 
+.planner-badge.is-mild {
+  background: #fbf3e2;
+  color: #7a5a1e;
+}
+
 .planner-legs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -675,107 +671,28 @@ main {
   color: var(--muted);
 }
 
-.planner-chart {
-  padding: 1rem 1.1rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: #fff;
+.planner-ferry {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #edf4f4;
 }
 
-.planner-chart-title {
-  margin: 0 0 0.3rem;
-  font-weight: 600;
-}
-
-.planner-chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  margin: 0 0 0.7rem;
-  font-size: 0.8rem;
+.planner-ferry-main,
+.planner-ferry-schedule {
+  margin: 0;
+  font-size: 0.9rem;
   color: var(--muted);
+  line-height: 1.55;
 }
 
-.planner-chart-legend > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.planner-swatch {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 0.2rem;
-}
-
-.planner-swatch.is-flight,
-.planner-chart-bar.is-flight {
-  background: var(--accent-strong);
-}
-
-.planner-swatch.is-ferry,
-.planner-chart-bar.is-ferry {
-  background: #6f9ea5;
-}
-
-.planner-chart-row {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr 6.2rem;
-  align-items: center;
-  gap: 0.7rem;
-  width: 100%;
-  padding: 0.45rem 0;
-  border: 0;
-  background: none;
-  font: inherit;
+.planner-ferry-main strong {
   color: var(--text);
-  text-align: left;
-  cursor: pointer;
+  font-size: 0.98rem;
 }
 
-.planner-chart-row:hover .planner-chart-track {
-  background: #ece3da;
-}
-
-.planner-chart-row:focus-visible {
-  outline: 2px solid var(--accent-strong);
-  outline-offset: 2px;
-  border-radius: 0.4rem;
-}
-
-.planner-chart-row.is-dimmed {
-  opacity: 0.45;
-}
-
-.planner-chart-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.planner-chart-track {
-  display: flex;
-  height: 1.1rem;
-  border-radius: 999px;
-  overflow: hidden;
-  background: #f3ede7;
-  transition: background-color 160ms ease;
-}
-
-.planner-chart-bar {
-  height: 100%;
-}
-
-.planner-chart-value {
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.planner-chart-note {
-  margin: 0.5rem 0 0;
-  font-size: 0.78rem;
-  color: var(--muted);
+.planner-ferry-schedule {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
 }
 
 .planner-tips:empty {
@@ -1031,6 +948,10 @@ h2 {
   margin-bottom: 0;
 }
 
+.rich-link {
+  margin: 0.9rem 0 1.1rem;
+}
+
 .rich-list {
   margin: 0 0 0.75rem;
   padding-left: 1.35rem;
@@ -1214,18 +1135,6 @@ h2 {
     padding: 1.3rem 1rem 1.45rem;
   }
 
-  .planner-card {
-    padding: 0;
-  }
-
-  .planner-summary {
-    padding: 1.2rem 1rem;
-  }
-
-  .planner-body {
-    padding: 0 1rem 1.3rem;
-  }
-
   .planner-route > summary,
   .planner-route-body {
     padding-left: 0.9rem;
@@ -1240,11 +1149,6 @@ h2 {
   .planner-dates,
   .planner-legs {
     grid-template-columns: 1fr;
-  }
-
-  .planner-chart-row {
-    grid-template-columns: 5.2rem 1fr 5.6rem;
-    gap: 0.5rem;
   }
 
   .planner-facts dd {

@@ -8,7 +8,7 @@
         },
         {
           "type": "paragraph",
-          "text": "I tu zaczyna się zabawa! Przygoda rozpoczyna się jeszcze przed ślubem!\n\nPonieważ Patmos nie ma lotniska, najpierw trzeba dolecieć na **Kos (KGS)**, **Rodos (RHO)** lub do **Aten (ATH)**, a następnie kontynuować podróż promem. Patmos jest połączone promem ze wszystkimi trzema kierunkami."
+          "text": "I tu zaczyna się zabawa! Przygoda rozpoczyna się jeszcze przed ślubem!\n\nPonieważ Patmos nie ma lotniska, najpierw trzeba dolecieć na **Kos (KGS)**, **Rodos (RHO)** lub do **Aten (ATH)**, a następnie kontynuować podróż promem. **Samos (SMI)** i **Leros (LRS)** również mają dobre połączenia promowe z Patmos, choć loty na te wyspy są zazwyczaj droższe."
         },
         {
           "type": "heading3",
@@ -16,7 +16,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Dla wielu naszych gości Kos lub Rodos będą najwygodniejszą opcją.\n\nRyanair i inne linie lotnicze zazwyczaj publikują letnie rozkłady lotów od stycznia. W zależności od miejsca wylotu bilety w obie strony można znaleźć już od około 100 €.\n\nPo przylocie z lotniska do portu można łatwo dojechać busem lub taksówką. Postaramy się zamieścić tutaj link do rozkładu promów. Na Rodos Mapy Google działają doskonale."
+          "text": "Dla wielu naszych gości Kos lub Rodos będą najwygodniejszą opcją.\n\nRyanair i inne linie lotnicze zazwyczaj publikują letnie rozkłady lotów od stycznia, dlatego styczeń lub luty to dobry moment na rezerwację lotów. W zależności od miejsca wylotu bilety w obie strony można znaleźć już od około 100 €.\n\nPo przylocie z lotniska do portu można łatwo dojechać busem lub taksówką. Na Rodos Mapy Google działają doskonale."
         },
         {
           "type": "heading3",
@@ -24,7 +24,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ateny to często jedna z najtańszych opcji.\n\nJeśli lecisz przez Ateny, pamiętaj o zostawieniu sobie odpowiedniej ilości czasu na dojazd z lotniska do Portu Pireus:"
+          "text": "Ateny to często jedna z najtańszych opcji. W letnim rozkładzie może pojawić się dodatkowy czwartkowy prom z Pireusu.\n\nJeśli lecisz przez Ateny, pamiętaj o zostawieniu sobie odpowiedniej ilości czasu na dojazd z lotniska do Portu Pireus:"
         },
         {
           "type": "list",
@@ -39,7 +39,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Po wylądowaniu trzeba złapać prom na Patmos.\n\nGorąco zalecamy zostawienie co najmniej **1-2 godzin między przylotem a odpłynięciem promu**. Podróż po wyspach jest zazwyczaj spokojna, ale promy nie czekają, gdy lot ma opóźnienie!"
+          "text": "Po wylądowaniu trzeba złapać prom na Patmos. Pełne rozkłady promów na czerwiec 2027 powinny być dostępne w lutym, a promy nie kursują codziennie.\n\nPrzed rezerwacją lotów sprawdź połączenie promowe w serwisie Ferryhopper i zostaw co najmniej **2 godziny między przylotem a odpłynięciem promu**. Dojazd z lotniska do portu zajmuje czas, a promy nie czekają na opóźnione loty. W zależności od godzin lotów może być potrzebny nocleg na wyspie przylotu — potraktuj go jako dodatkowy mini-urlop!\n\nJeśli potrzebujesz pomocy w zaplanowaniu trasy, napisz do nas — chętnie pomożemy."
+        },
+        {
+          "type": "link",
+          "text": "Sprawdź rozkłady i zarezerwuj prom na Ferryhopper",
+          "url": "https://www.ferryhopper.com/en/ferries/greece/patmos"
         },
         {
           "type": "heading3",
@@ -54,13 +59,12 @@
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Bardziej szczegółowe informacje o promach i polecane połączenia opublikujemy po ukazaniu się rozkładów letnich."
-        },
-        {
           "type": "callout",
           "title": "Mała grecka wysepkowa wskazówka",
           "text": "Dotarcie na Patmos wymaga trochę wysiłku - i właśnie to czyni to miejsce wyjątkowym.\n\nNie planuj napiętych przesiadek. Kup kawę w porcie (freddooooo espressooo poproszę!), rozkoszuj się rejsem promem, patrz na morze i przestaw się na wyspiarskie tempo. Życie płynie tu wolniej - i to jest w tym wszystkim najpiękniejsze.\n\nCzerwiec to jeden z naszych ulubionych miesięcy na Patmos: ciepła pogoda, piękne warunki do kąpieli i znacznie spokojniejsza atmosfera niż w szczycie sezonu letniego."
+        },
+        {
+          "type": "planner"
         }
       ]
     },
@@ -69,7 +73,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Aktualnie negocjujemy specjalne stawki z wybranymi hotelami i apartamentami w Skali, gdzie odbędzie się przyjęcie. Uzupełnimy te informacje, gdy tylko wszystko zostanie potwierdzone."
+          "text": "Hotele i apartamenty są dostępne w Skali, gdzie odbędzie się przyjęcie."
         }
       ]
     },
@@ -109,10 +113,6 @@
             "**Diogenis** - pizza w Groikos",
             "**Atmos**"
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "*(Linki do Google Maps pojawią się wkrótce)*"
         }
       ]
     },
@@ -163,7 +163,7 @@
         },
         {
           "type": "callout",
-          "text": "**Jeśli chcesz zarezerwować miejsce w autobusie w piątek i/lub sobotę, napisz do nas na WhatsApp.**\n\nSzczegóły dotyczące miejsc i godzin odjazdu podamy bliżej wesela."
+          "text": "**Jeśli chcesz zarezerwować miejsce w autobusie w piątek i/lub sobotę, napisz do nas na WhatsApp.**"
         }
       ]
     }

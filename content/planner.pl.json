@@ -1,7 +1,11 @@
 {
   "label": "Planer podróży",
   "title": "Jak dotrzeć na Patmos",
-  "intro": "Wybierz miasto i daty, aby zobaczyć gotowe propozycje tras.",
+  "preface": {
+    "title": "Warto wiedzieć przed rezerwacją",
+    "text": "Najlepiej szukać lotów na Kos (KGS), Rodos (RHO) lub do Aten (ATH). Samos (SMI) oraz Leros (LRS) również mają świetne połączenia promowe z Patmos, ale loty na te wyspy są zazwyczaj droższe. Spodziewamy się, że pełne rozkłady promów zostaną opublikowane w lutym. Przed zakupem biletów lotniczych koniecznie sprawdźcie połączenie promowe w serwisie Ferryhopper i zostawcie co najmniej 2 godziny zapasu między samolotem a promem, ponieważ dojazd z lotniska do portu zajmuje trochę czasu. W zależności od godzin lotów może być potrzebny jeden nocleg na wyspie przylotu — potraktujcie to jako dodatkowy mini-urlop! W letnim rozkładzie może pojawić się dodatkowy czwartkowy prom z Pireusu. Jeśli potrzebujecie pomocy w zaplanowaniu trasy, śmiało piszcie do nas — z przyjemnością pomożemy!"
+  },
+  "intro": "Asystent AI: Zaplanuj trasę",
   "labels": {
     "origin": "Lecę z",
     "outDate": "Przylot do Grecji",
@@ -10,7 +14,6 @@
     "direct": "Loty bezpośrednie",
     "connecting": "1 przesiadka",
     "noFlight": "Bez lotu",
-    "notRecommended": "Niezalecane",
     "ferry": "Rozkład promów",
     "outbound": "Na Patmos",
     "back": "Powrót do domu",
@@ -21,13 +24,10 @@
       "many": "nocy",
       "other": "nocy"
     },
-    "warnBeach": "Dotrzesz w piątek i ominie Cię część dnia na plaży.",
-    "warnWedding": "Na Patmos dotrzesz dopiero w dniu ślubu — wybierz wcześniejszą datę.",
-    "warnLeave": "Musiałbyś wyjechać z Patmos w dniu ślubu — wybierz późniejszy powrót.",
+    "warnBeach": "Dotrzesz na Patmos w piątek, więc może Cię ominąć część piątkowego programu.",
+    "warnWedding": "Na Patmos dotrzesz dopiero w dniu ślubu i ominie Cię jego początek — wybierz wcześniejszą datę.",
+    "warnLeave": "Musiałbyś wyjechać z Patmos w dniu ślubu i ominęłoby Cię wesele — wybierz późniejszy powrót.",
     "tipsTitle": "Nasze wskazówki",
-    "chartTitle": "Koszt na osobę w Twoich datach (w obie strony)",
-    "chartFerry": "Prom",
-    "chartNote": "Najtańsze loty z Google Flights (sprawdzone 13.12.2026) + orientacyjna cena promu. Ceny zmieniają się codziennie. Kliknij pasek, aby zobaczyć szczegóły.",
     "flightOut": "Lot tam",
     "flightBack": "Lot powrotny",
     "nonstop": "bezpośredni",
@@ -35,8 +35,14 @@
     "otherFlights": "Inne opcje",
     "noFlightsDay": "Brak lotów w Google Flights tego dnia — wybierz inną datę.",
     "noFlights": "Brak lotów w Google Flights w tych dniach. Na tej trasie mogą latać czartery (np. tui.pl, r.pl, itaka.pl).",
-    "chartNoFlights": "brak lotów",
-    "chartFlight": "Loty"
+    "badgeFriday": "Przylot w piątek",
+    "badgeWedding": "Ominie Cię dzień ślubu",
+    "badgeLeave": "Ominie Cię wesele",
+    "badgeNoFlights": "Brak lotów",
+    "badgeSaturday": "Przylot w sobotę w południe",
+    "warnSaturday": "Dotrzesz na Patmos porannym promem około południa w sobotę — zdążysz na ślub o 16:00. Sprawdź godziny promów, gdy zostaną opublikowane.",
+    "ferryOut": "Prom tam",
+    "ferryBack": "Prom powrotny"
   },
   "outDates": [
     "2027-06-01",
@@ -73,11 +79,6 @@
       "search": "Krakow"
     },
     {
-      "id": "KTW",
-      "name": "Katowice",
-      "search": "Katowice"
-    },
-    {
       "id": "GDN",
       "name": "Gdańsk",
       "search": "Gdansk"
@@ -105,7 +106,7 @@
           "text": "Autobus lub taksówka do portu w mieście Kos (ok. 30 min)"
         },
         {
-          "text": "{arrive}: prom na Patmos (nocleg w Kos, jeśli lądujesz późno)"
+          "text": "{arrive}: prom na Patmos (08:15 lub później, po opublikowaniu rozkładu)"
         }
       ],
       "retSteps": [
@@ -115,7 +116,14 @@
         {
           "text": "Autobus lub taksówka na lotnisko"
         }
-      ]
+      ],
+      "morningFerry": true,
+      "ferryOutRoute": "Kos (KGS) → Patmos",
+      "ferryOutOperator": "Dodekanisos Seaways lub Blue Star",
+      "ferryOutSchedule": "Poranne promy mogą wyruszać o 08:15 do Patmos; wieczorne też są możliwe · godziny 2027 nieznane",
+      "ferryBackRoute": "Patmos → Kos (KGS)",
+      "ferryBackOperator": "Dodekanisos Seaways lub Blue Star",
+      "ferryBackSchedule": "Zwykle: poranny lub wieczorny prom · godziny 2027 nieznane"
     },
     {
       "id": "RHO",
@@ -143,7 +151,14 @@
         {
           "text": "Nocleg w mieście Rodos"
         }
-      ]
+      ],
+      "morningFerry": true,
+      "ferryOutRoute": "Rodos (RHO) → Patmos",
+      "ferryOutOperator": "Dodekanisos Seaways lub Blue Star",
+      "ferryOutSchedule": "Zwykle: poranny katamaran · 4,5–7 godz. · godziny 2027 nieznane",
+      "ferryBackRoute": "Patmos → Rodos (RHO)",
+      "ferryBackOperator": "Dodekanisos Seaways lub Blue Star",
+      "ferryBackSchedule": "Zwykle: popołudniowy lub wieczorny prom · godziny 2027 nieznane"
     },
     {
       "id": "ATH",
@@ -174,13 +189,19 @@
           "flight": true,
           "text": "Metro linii 3 na lotnisko (ok. 1 godz.)"
         }
-      ]
+      ],
+      "morningFerry": false,
+      "ferryOutRoute": "Pireus (ATH) → Patmos",
+      "ferryOutOperator": "Blue Star Ferries",
+      "ferryOutSchedule": "Zwykle: 15:00 lub 18:00 · 7–8 godz. · nie codziennie · godziny 2027 nieznane",
+      "ferryBackRoute": "Patmos → Pireus (ATH)",
+      "ferryBackOperator": "Blue Star Ferries",
+      "ferryBackSchedule": "Zwykle: nocny rejs około 00:15 · przyjazd ok. 08:25 · godziny 2027 nieznane"
     }
   ],
   "tips": [
-    "Przyjedź do **czwartku 3 czerwca**, aby skorzystać z piątkowego dnia na plaży.",
-    "Zostaw co najmniej **2 godziny** między lądowaniem a promem.",
-    "Promy nie pływają codziennie — rozkłady na czerwiec 2027 pojawią się wiosną.",
+    "Przyjedź najpóźniej w **piątek 4 czerwca** — czwartek daje spokojny start.",
+    "Promy nie pływają codziennie — pełnych rozkładów na czerwiec 2027 spodziewamy się w lutym.",
     "Sprawdź też miejsca w czarterach na Kos lub Rodos na tui.pl, r.pl i itaka.pl.",
     "Dwa osobne loty? Leć z bagażem podręcznym i zostaw zapas czasu na przesiadkę."
   ],

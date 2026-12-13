@@ -1,7 +1,11 @@
 {
   "label": "Travel planner",
   "title": "How to get to Patmos",
-  "intro": "Pick your city and dates for ready-made route suggestions.",
+  "preface": {
+    "title": "Good to Know Before You Book",
+    "text": "We recommend flying into Kos (KGS), Rhodes (RHO), or Athens (ATH). Samos (SMI) and Leros (LRS) also have great boat connections to Patmos, though flights there are usually a bit more expensive. We expect the ferry schedules to be fully published sometime in February. Before booking your flights, always double-check the ferry connection on Ferryhopper, and leave at least a 2-hour window between your flight and boat since getting from the airport to the port takes time. Depending on flight times, you may need to spend one night on your arrival island—think of it as an extra mini-holiday! An additional Thursday ferry from Piraeus may also be added to the summer schedule. If you need any help planning your route, please reach out to us—we would love to help!"
+  },
+  "intro": "AI helper: Plan your route",
   "labels": {
     "origin": "I'm flying from",
     "outDate": "Arrive in Greece",
@@ -10,7 +14,6 @@
     "direct": "Direct flights",
     "connecting": "1 stop",
     "noFlight": "No flight needed",
-    "notRecommended": "Not recommended",
     "ferry": "Ferry times",
     "outbound": "To Patmos",
     "back": "Back home",
@@ -19,13 +22,10 @@
       "one": "night",
       "other": "nights"
     },
-    "warnBeach": "You'll arrive on Friday and miss part of the beach day.",
-    "warnWedding": "You'd only reach Patmos on the wedding day — pick an earlier date.",
-    "warnLeave": "You'd have to leave Patmos on the wedding day — pick a later return.",
+    "warnBeach": "You'll reach Patmos on Friday, so you may miss part of Friday's programme.",
+    "warnWedding": "You'd only reach Patmos on the wedding day and would miss the start — try an earlier date.",
+    "warnLeave": "You'd have to leave Patmos on the wedding day and miss the party — try a later return.",
     "tipsTitle": "Our suggestions",
-    "chartTitle": "Cost per person for your dates (round trip)",
-    "chartFerry": "Ferry",
-    "chartNote": "Cheapest flights on Google Flights (checked 13 Dec 2026) + approx. ferry fare. Prices change daily. Tap a bar for details.",
     "flightOut": "Flight there",
     "flightBack": "Flight back",
     "nonstop": "direct",
@@ -33,8 +33,14 @@
     "otherFlights": "Other options",
     "noFlightsDay": "No flights on Google Flights for this day — try another date.",
     "noFlights": "No flights on Google Flights for these dates. Charter flights (e.g. tui.pl, r.pl, itaka.pl) may still fly this route.",
-    "chartNoFlights": "no flights",
-    "chartFlight": "Flights"
+    "badgeFriday": "Arrives Friday",
+    "badgeWedding": "Misses the wedding day",
+    "badgeLeave": "Misses the wedding party",
+    "badgeNoFlights": "No flights found",
+    "badgeSaturday": "Arrives Saturday midday",
+    "warnSaturday": "You'll reach Patmos around midday on Saturday on the morning ferry — in time for the 16:00 ceremony. Check the ferry times when they're published.",
+    "ferryOut": "Ferry there",
+    "ferryBack": "Ferry back"
   },
   "outDates": [
     "2027-06-01",
@@ -71,11 +77,6 @@
       "search": "Krakow"
     },
     {
-      "id": "KTW",
-      "name": "Katowice",
-      "search": "Katowice"
-    },
-    {
       "id": "GDN",
       "name": "Gdańsk",
       "search": "Gdansk"
@@ -103,7 +104,7 @@
           "text": "Bus or taxi to Kos Town port (~30 min)"
         },
         {
-          "text": "{arrive}: ferry to Patmos (night in Kos Town if you land late)"
+          "text": "{arrive}: ferry to Patmos (08:15 or later when published)"
         }
       ],
       "retSteps": [
@@ -113,7 +114,14 @@
         {
           "text": "Bus or taxi to the airport"
         }
-      ]
+      ],
+      "morningFerry": true,
+      "ferryOutRoute": "Kos (KGS) → Patmos",
+      "ferryOutOperator": "Dodekanisos Seaways or Blue Star",
+      "ferryOutSchedule": "Morning ferries can include 08:15 to Patmos; evening ferries are also possible · exact 2027 times pending",
+      "ferryBackRoute": "Patmos → Kos (KGS)",
+      "ferryBackOperator": "Dodekanisos Seaways or Blue Star",
+      "ferryBackSchedule": "Typical: morning ferry or evening Blue Star · exact 2027 times pending"
     },
     {
       "id": "RHO",
@@ -141,7 +149,14 @@
         {
           "text": "Night in Rhodes Town"
         }
-      ]
+      ],
+      "morningFerry": true,
+      "ferryOutRoute": "Rhodes (RHO) → Patmos",
+      "ferryOutOperator": "Dodekanisos Seaways or Blue Star",
+      "ferryOutSchedule": "Typical: morning catamaran · ~4.5–7 h · exact 2027 times pending",
+      "ferryBackRoute": "Patmos → Rhodes (RHO)",
+      "ferryBackOperator": "Dodekanisos Seaways or Blue Star",
+      "ferryBackSchedule": "Typical: afternoon or evening ferry · exact 2027 times pending"
     },
     {
       "id": "ATH",
@@ -172,13 +187,19 @@
           "flight": true,
           "text": "Metro line 3 to the airport (~1 h)"
         }
-      ]
+      ],
+      "morningFerry": false,
+      "ferryOutRoute": "Piraeus (ATH) → Patmos",
+      "ferryOutOperator": "Blue Star Ferries",
+      "ferryOutSchedule": "Typical: 15:00 or 18:00 · ~7–8 h · not daily · exact 2027 times pending",
+      "ferryBackRoute": "Patmos → Piraeus (ATH)",
+      "ferryBackOperator": "Blue Star Ferries",
+      "ferryBackSchedule": "Typical: overnight departure around 00:15 · arrival ~08:25 · exact 2027 times pending"
     }
   ],
   "tips": [
-    "Arrive by **Thursday 3 June** to enjoy Friday's beach day.",
-    "Leave at least **2 hours** between landing and your ferry.",
-    "Ferries don't sail every day — June 2027 timetables come out in spring.",
+    "Arrive by **Friday 4 June** at the latest — Thursday gives you a relaxed start.",
+    "Ferries don't sail every day — we expect the full June 2027 schedules sometime in February.",
     "From Poland, also check charter seats to Kos or Rhodes on tui.pl, r.pl and itaka.pl.",
     "Booking two separate flights? Travel light and leave extra time between them."
   ],
