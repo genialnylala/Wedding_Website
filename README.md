@@ -8,6 +8,7 @@ This is a static wedding website with content managed in code.
 - `content/*.json`: site content
 - `content/*.en.json`, `content/*.pl.json`, `content/*.el.json`: language-specific content
 - `content/planner.*.json`: travel planner (departure cities, routes via Kos/Rhodes/Athens, ferry links)
+- `content/planner-prices.json`: price-chart estimates (round-trip €, `[min, max]` per person) shared by all languages
 
 `content/site*.json` also supports media fields:
 

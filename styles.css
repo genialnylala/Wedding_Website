@@ -578,6 +578,185 @@ main {
   font-size: 0.92rem;
 }
 
+.planner-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.2rem;
+}
+
+.planner-hint {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.planner-route-facts {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.planner-warning {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #fbf3e2;
+  color: #7a5a1e;
+  font-size: 0.88rem;
+}
+
+.planner-warning.is-severe {
+  background: #fbe9e6;
+  color: #8a3a2c;
+}
+
+.planner-badge.is-warning {
+  background: #fbe9e6;
+  color: #8a3a2c;
+}
+
+.planner-legs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.planner-leg-title {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent-strong);
+}
+
+.planner-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.planner-steps li {
+  margin-bottom: 0.25rem;
+}
+
+.planner-tips {
+  margin-top: 1.2rem;
+}
+
+.planner-chart {
+  padding: 1rem 1.1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.planner-chart-title {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+}
+
+.planner-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.planner-chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.planner-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.2rem;
+}
+
+.planner-swatch.is-flight,
+.planner-chart-bar.is-flight {
+  background: var(--accent-strong);
+}
+
+.planner-swatch.is-ferry,
+.planner-chart-bar.is-ferry {
+  background: #6f9ea5;
+}
+
+.planner-chart-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 6.2rem;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.45rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.planner-chart-row:hover .planner-chart-track {
+  background: #ece3da;
+}
+
+.planner-chart-row:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+.planner-chart-row.is-dimmed {
+  opacity: 0.45;
+}
+
+.planner-chart-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.planner-chart-track {
+  display: flex;
+  height: 1.1rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #f3ede7;
+  transition: background-color 160ms ease;
+}
+
+.planner-chart-bar {
+  height: 100%;
+}
+
+.planner-chart-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.planner-chart-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.planner-tips:empty {
+  display: none;
+}
+
 .planner-facts dt {
   font-weight: 600;
   color: var(--accent-strong);
@@ -1031,6 +1210,16 @@ h2 {
   .planner-facts {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+  }
+
+  .planner-dates,
+  .planner-legs {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-chart-row {
+    grid-template-columns: 5.2rem 1fr 5.6rem;
+    gap: 0.5rem;
   }
 
   .planner-facts dd {

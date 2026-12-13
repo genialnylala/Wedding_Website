@@ -384,7 +384,10 @@ function renderTravel(travelData) {
   }
 }
 
-const plannerState = { origin: null, openRoutes: new Set() };
+const PLANNER_LOCALES = { en: "en-GB", pl: "pl-PL", el: "el-GR" };
+const WEDDING_DAY = "2027-06-05";
+const BEACH_DAY = "2027-06-04";
+const plannerState = { origin: null, out: null, ret: null, openRoutes: new Set() };
 
 function isSafeHttpUrl(value) {
   try {
@@ -405,32 +408,233 @@ function createExternalLink(label, href, className) {
   return link;
 }
 
+function addDays(isoDate, days) {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function daysBetween(fromIso, toIso) {
+  return Math.round((Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86400000);
+}
+
+function fillTemplate(text, vars) {
+  return String(text).replace(/\{(\w+)\}/g, (match, key) => (key in vars ? vars[key] : match));
+}
+
+function renderChips(containerId, label, items, activeId, onSelect) {
+  const container = byId(containerId);
+  container.setAttribute("aria-label", label);
+  container.innerHTML = "";
+  for (const item of items) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "planner-chip";
+    button.textContent = item.name;
+    const isActive = item.id === activeId;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+    button.addEventListener("click", () => onSelect(item.id, isActive));
+    container.appendChild(button);
+  }
+}
+
+function buildSuggestion(planner, hub, origin, formatDay) {
+  const out = plannerState.out;
+  const ret = plannerState.ret;
+  const isSameCity = origin.id === hub.id;
+  const isDirect = isSameCity || hub.directFrom.includes(origin.id);
+  const arrive = addDays(out, hub.arriveOffset);
+  const leave = addDays(ret, -hub.leaveOffset);
+  const nights = daysBetween(arrive, leave);
+  const vars = {
+    origin: origin.name,
+    out: formatDay(out),
+    outNext: formatDay(addDays(out, 1)),
+    ret: formatDay(ret),
+    retPrev: formatDay(addDays(ret, -1))
+  };
+  const steps = (list) => list.filter((step) => !(isSameCity && step.flight)).map((step) => fillTemplate(step.text, vars));
+
+  const warnings = [];
+  if (arrive >= WEDDING_DAY) {
+    warnings.push({ severe: true, text: planner.labels.warnWedding });
+  } else if (arrive === BEACH_DAY) {
+    warnings.push({ severe: false, text: planner.labels.warnBeach });
+  }
+  if (leave <= WEDDING_DAY) {
+    warnings.push({ severe: true, text: planner.labels.warnLeave });
+  }
+
+  const severity = warnings.filter((warning) => warning.severe).length;
+  const rank = (isSameCity ? 20 : isDirect ? 10 : 0) - severity * 100;
+  const pluralKey = new Intl.PluralRules(PLANNER_LOCALES[planner.lang] || "en-GB").select(nights);
+  const nightsLabel = planner.labels.nights[pluralKey] || planner.labels.nights.other;
+
+  return {
+    hub,
+    isSameCity,
+    isDirect,
+    rank,
+    stay: fillTemplate(planner.labels.stay, { arrive: formatDay(arrive), leave: formatDay(leave), nights, nightsLabel }),
+    outSteps: steps(hub.outSteps),
+    retSteps: steps(hub.retSteps),
+    warnings
+  };
+}
+
+function createStepList(title, items) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "planner-leg";
+  const heading = document.createElement("p");
+  heading.className = "planner-leg-title";
+  heading.textContent = title;
+  const list = document.createElement("ol");
+  list.className = "planner-steps";
+  for (const item of items) {
+    const li = document.createElement("li");
+    li.appendChild(renderInline(item));
+    list.appendChild(li);
+  }
+  wrapper.append(heading, list);
+  return wrapper;
+}
+
+function renderPriceChart(planner, origin, suggestions, container) {
+  const prices = planner.prices;
+  if (!prices) {
+    return;
+  }
+  const rows = suggestions
+    .map((suggestion) => {
+      const hubId = suggestion.hub.id;
+      const ferry = prices.ferry?.[hubId];
+      const flight = suggestion.isSameCity ? [0, 0] : prices.flights?.[origin.id]?.[hubId];
+      if (!ferry || !flight) {
+        return null;
+      }
+      return {
+        suggestion,
+        min: flight[0] + ferry[0],
+        max: flight[1] + ferry[1],
+        flightMid: (flight[0] + flight[1]) / 2,
+        ferryMid: (ferry[0] + ferry[1]) / 2
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.min + a.max - (b.min + b.max));
+  if (!rows.length) {
+    return;
+  }
+
+  const scaleMax = Math.max(...rows.map((row) => row.max));
+  const chart = document.createElement("div");
+  chart.className = "planner-chart";
+
+  const title = document.createElement("p");
+  title.className = "planner-chart-title";
+  title.textContent = planner.labels.chartTitle;
+  chart.appendChild(title);
+
+  const legend = document.createElement("p");
+  legend.className = "planner-chart-legend";
+  for (const [className, text] of [["is-flight", planner.labels.chartFlight], ["is-ferry", planner.labels.chartFerry]]) {
+    const item = document.createElement("span");
+    const swatch = document.createElement("span");
+    swatch.className = `planner-swatch ${className}`;
+    item.append(swatch, document.createTextNode(text));
+    legend.appendChild(item);
+  }
+  chart.appendChild(legend);
+
+  for (const row of rows) {
+    const { hub } = row.suggestion;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "planner-chart-row";
+    if (row.suggestion.warnings.some((warning) => warning.severe)) {
+      button.classList.add("is-dimmed");
+    }
+
+    const label = document.createElement("span");
+    label.className = "planner-chart-label";
+    label.textContent = hub.via;
+
+    const track = document.createElement("span");
+    track.className = "planner-chart-track";
+    const flightBar = document.createElement("span");
+    flightBar.className = "planner-chart-bar is-flight";
+    flightBar.style.width = `${(row.flightMid / scaleMax) * 100}%`;
+    const ferryBar = document.createElement("span");
+    ferryBar.className = "planner-chart-bar is-ferry";
+    ferryBar.style.width = `${(row.ferryMid / scaleMax) * 100}%`;
+    track.append(flightBar, ferryBar);
+
+    const value = document.createElement("span");
+    value.className = "planner-chart-value";
+    value.textContent = `€${row.min}–€${row.max}`;
+
+    button.append(label, track, value);
+    button.addEventListener("click", () => {
+      const target = container.querySelector(`[data-hub="${hub.id}"]`);
+      if (target) {
+        target.open = true;
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+    chart.appendChild(button);
+  }
+
+  const note = document.createElement("p");
+  note.className = "planner-chart-note";
+  note.textContent = planner.labels.chartNote;
+  chart.appendChild(note);
+
+  container.appendChild(chart);
+}
+
 function renderPlannerRoutes(planner, lang) {
   const container = byId("planner-routes");
   container.innerHTML = "";
 
-  const originId = plannerState.origin;
-  const origin = planner.origins.find((item) => item.id === originId);
-  const rank = (route) => {
-    if (!origin) {
-      return 0;
-    }
-    if (route.id === origin.id) {
-      return 2;
-    }
-    return route.directFrom.includes(origin.id) ? 1 : 0;
-  };
-  const routes = [...planner.routes].sort((a, b) => rank(b) - rank(a));
+  const origin = planner.origins.find((item) => item.id === plannerState.origin);
+  if (!origin) {
+    const hint = document.createElement("p");
+    hint.className = "planner-hint";
+    hint.textContent = planner.labels.pickOrigin;
+    container.appendChild(hint);
+    return;
+  }
 
-  for (const route of routes) {
+  const dayFormat = new Intl.DateTimeFormat(PLANNER_LOCALES[lang] || "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC"
+  });
+  const formatDay = (iso) => dayFormat.format(new Date(`${iso}T00:00:00Z`));
+
+  const suggestions = planner.hubs
+    .map((hub) => buildSuggestion(planner, hub, origin, formatDay))
+    .sort((a, b) => b.rank - a.rank);
+
+  if (!plannerState.openRoutes.size && suggestions.length) {
+    plannerState.openRoutes.add(suggestions[0].hub.id);
+  }
+
+  renderPriceChart(planner, origin, suggestions, container);
+
+  for (const suggestion of suggestions) {
+    const { hub } = suggestion;
     const details = document.createElement("details");
     details.className = "planner-route";
-    details.open = plannerState.openRoutes.has(route.id);
+    details.dataset.hub = hub.id;
+    details.open = plannerState.openRoutes.has(hub.id);
     details.addEventListener("toggle", () => {
       if (details.open) {
-        plannerState.openRoutes.add(route.id);
+        plannerState.openRoutes.add(hub.id);
       } else {
-        plannerState.openRoutes.delete(route.id);
+        plannerState.openRoutes.delete(hub.id);
       }
     });
 
@@ -439,99 +643,138 @@ function renderPlannerRoutes(planner, lang) {
     heading.className = "planner-route-heading";
     const title = document.createElement("span");
     title.className = "planner-route-title";
-    title.textContent = route.title;
+    title.textContent = fillTemplate(hub.title, { origin: origin.name });
     const meta = document.createElement("span");
     meta.className = "planner-route-meta";
-    meta.textContent = route.meta;
+    meta.textContent = suggestion.stay;
     heading.append(title, meta);
 
-    summary.appendChild(heading);
-    if (origin) {
-      const isSameCity = origin.id === route.id;
-      const isDirect = isSameCity || route.directFrom.includes(origin.id);
-      const badge = document.createElement("span");
-      badge.className = `planner-badge${isDirect ? " is-direct" : ""}`;
-      if (isSameCity) {
-        badge.textContent = planner.labels.noFlight;
-      } else {
-        badge.textContent = isDirect ? planner.labels.direct : planner.labels.connecting;
-      }
-      summary.appendChild(badge);
+    const badge = document.createElement("span");
+    const hasSevere = suggestion.warnings.some((warning) => warning.severe);
+    if (hasSevere) {
+      badge.className = "planner-badge is-warning";
+      badge.textContent = planner.labels.notRecommended;
+    } else if (suggestion.isSameCity) {
+      badge.className = "planner-badge is-direct";
+      badge.textContent = planner.labels.noFlight;
+    } else {
+      badge.className = `planner-badge${suggestion.isDirect ? " is-direct" : ""}`;
+      badge.textContent = suggestion.isDirect ? planner.labels.direct : planner.labels.connecting;
     }
+    summary.append(heading, badge);
     details.appendChild(summary);
 
     const body = document.createElement("div");
     body.className = "planner-route-body";
 
-    const facts = document.createElement("dl");
-    facts.className = "planner-facts";
-    for (const fact of route.facts) {
-      const term = document.createElement("dt");
-      term.textContent = fact.label;
-      const value = document.createElement("dd");
-      value.appendChild(renderInline(fact.value));
-      facts.append(term, value);
-    }
-    body.appendChild(facts);
+    const meta2 = document.createElement("p");
+    meta2.className = "planner-route-facts";
+    meta2.appendChild(renderInline(hub.meta));
+    body.appendChild(meta2);
 
-    if (route.tip) {
+    for (const warning of suggestion.warnings) {
+      const warn = document.createElement("p");
+      warn.className = `planner-warning${warning.severe ? " is-severe" : ""}`;
+      warn.textContent = warning.text;
+      body.appendChild(warn);
+    }
+
+    const legs = document.createElement("div");
+    legs.className = "planner-legs";
+    legs.append(
+      createStepList(planner.labels.outbound, suggestion.outSteps),
+      createStepList(planner.labels.back, suggestion.retSteps)
+    );
+    body.appendChild(legs);
+
+    if (hub.tip) {
       const tip = document.createElement("p");
       tip.className = "planner-tip";
-      tip.appendChild(renderInline(route.tip));
+      tip.appendChild(renderInline(hub.tip));
       body.appendChild(tip);
     }
 
     const links = document.createElement("div");
     links.className = "planner-links";
-    if (origin && origin.id !== route.id) {
-      const query = `Flights from ${origin.search} to ${route.airport}`;
+    if (!suggestion.isSameCity) {
+      const query = `Flights from ${origin.search} to ${hub.airport} on ${plannerState.out} through ${plannerState.ret}`;
       const flightUrl = `https://www.google.com/travel/flights?hl=${lang}&q=${encodeURIComponent(query)}`;
-      links.appendChild(createExternalLink(`${planner.labels.flights}: ${origin.name} → ${route.airport}`, flightUrl, "planner-link"));
+      links.appendChild(createExternalLink(`✈ ${planner.labels.flights}`, flightUrl, "planner-link"));
     }
-    for (const link of route.links || []) {
-      if (isSafeHttpUrl(link.url)) {
-        links.appendChild(createExternalLink(link.label, link.url, "planner-link"));
-      }
+    if (isSafeHttpUrl(hub.ferryUrl)) {
+      links.appendChild(createExternalLink(`⛴ ${planner.labels.ferry}`, hub.ferryUrl, "planner-link"));
     }
-    if (links.childElementCount) {
-      body.appendChild(links);
-    }
+    body.appendChild(links);
 
     details.appendChild(body);
     container.appendChild(details);
   }
 }
 
+function renderPlannerTips(planner) {
+  const container = byId("planner-tips");
+  container.innerHTML = "";
+  if (!planner.tips?.length) {
+    return;
+  }
+  const title = document.createElement("p");
+  title.className = "rich-callout-title";
+  title.textContent = planner.labels.tipsTitle;
+  const list = document.createElement("ul");
+  list.className = "rich-list";
+  for (const tip of planner.tips) {
+    const li = document.createElement("li");
+    li.appendChild(renderInline(tip));
+    list.appendChild(li);
+  }
+  container.append(title, list);
+}
+
 function renderPlanner(planner, lang) {
+  planner.lang = lang;
   setText("planner-label", planner.label);
   setText("planner-title", planner.title);
   setText("planner-intro", planner.intro);
   setText("planner-origin-label", planner.labels.origin);
+  setText("planner-out-label", planner.labels.outDate);
+  setText("planner-ret-label", planner.labels.retDate);
   setText("planner-note", planner.note);
 
   if (!planner.origins.some((item) => item.id === plannerState.origin)) {
     plannerState.origin = null;
   }
-
-  const originsEl = byId("planner-origins");
-  originsEl.setAttribute("aria-label", planner.labels.origin);
-  originsEl.innerHTML = "";
-  for (const item of planner.origins) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "planner-chip";
-    button.textContent = item.name;
-    const isActive = item.id === plannerState.origin;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-    button.addEventListener("click", () => {
-      plannerState.origin = isActive ? null : item.id;
-      renderPlanner(planner, lang);
-    });
-    originsEl.appendChild(button);
+  if (!planner.outDates.includes(plannerState.out)) {
+    plannerState.out = planner.defaultOut;
+  }
+  if (!planner.retDates.includes(plannerState.ret)) {
+    plannerState.ret = planner.defaultRet;
   }
 
+  const dayFormat = new Intl.DateTimeFormat(PLANNER_LOCALES[lang] || "en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC"
+  });
+  const toDateChip = (iso) => ({ id: iso, name: dayFormat.format(new Date(`${iso}T00:00:00Z`)) });
+  const rerender = () => renderPlanner(planner, lang);
+
+  renderChips("planner-origins", planner.labels.origin, planner.origins, plannerState.origin, (id, isActive) => {
+    plannerState.origin = isActive ? null : id;
+    plannerState.openRoutes.clear();
+    rerender();
+  });
+  renderChips("planner-out", planner.labels.outDate, planner.outDates.map(toDateChip), plannerState.out, (id) => {
+    plannerState.out = id;
+    rerender();
+  });
+  renderChips("planner-ret", planner.labels.retDate, planner.retDates.map(toDateChip), plannerState.ret, (id) => {
+    plannerState.ret = id;
+    rerender();
+  });
+
   renderPlannerRoutes(planner, lang);
+  renderPlannerTips(planner);
 }
 
 function renderFaq(faqItems) {
@@ -786,12 +1029,13 @@ async function fetchLocalizedData(lang, fileName) {
 }
 
 async function renderWebsite(lang) {
-  const [site, schedule, travel, faq, planner] = await Promise.all([
+  const [site, schedule, travel, faq, planner, plannerPrices] = await Promise.all([
     fetchLocalizedData(lang, "site"),
     fetchLocalizedData(lang, "schedule"),
     fetchLocalizedData(lang, "travel"),
     fetchLocalizedData(lang, "faq"),
-    fetchLocalizedData(lang, "planner")
+    fetchLocalizedData(lang, "planner"),
+    fetchJson("content/planner-prices.json")
   ]);
 
   applyUiText(lang);
@@ -806,7 +1050,7 @@ async function renderWebsite(lang) {
   renderDispersedPhotos(site.photos);
   renderSchedule(schedule, lang);
   renderTravel(travel);
-  renderPlanner(planner, lang);
+  renderPlanner({ ...planner, prices: plannerPrices }, lang);
   renderFaq(faq.items);
 }
 
