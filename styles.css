@@ -382,6 +382,27 @@ main {
   box-shadow: 0 20px 46px rgba(72, 48, 36, 0.11);
 }
 
+.travel-planner-card {
+  padding: 1.7rem 1.5rem 1.5rem;
+}
+
+.travel-planner-frame {
+  width: 100%;
+  height: 720px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #faf9f6;
+}
+
+.travel-planner-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #faf9f6;
+}
+
 .section-label {
   margin: 0 0 0.35rem;
   color: var(--muted);
@@ -761,6 +782,10 @@ h2 {
 
   .card {
     padding: 1.3rem 1rem 1.45rem;
+  }
+
+  .travel-planner-frame {
+    height: 860px;
   }
 
   .wedding-highlight {
