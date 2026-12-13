@@ -7,6 +7,7 @@ This is a static wedding website with content managed in code.
 - `index.html`, `styles.css`, `script.js`: public website
 - `content/*.json`: site content
 - `content/*.en.json`, `content/*.pl.json`, `content/*.el.json`: language-specific content
+- `content/planner.*.json`: travel planner (departure cities, routes via Kos/Rhodes/Athens, ferry links)
 
 `content/site*.json` also supports media fields:
 

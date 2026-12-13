@@ -1,0 +1,68 @@
+{
+  "label": "Planer podróży",
+  "title": "Jak dotrzeć na Patmos",
+  "intro": "Leć do Aten, na Kos lub Rodos, a dalej promem. Kliknij, aby zaplanować trasę.",
+  "labels": {
+    "origin": "Lecę z",
+    "direct": "Loty bezpośrednie",
+    "connecting": "1 przesiadka",
+    "noFlight": "Bez lotu",
+    "flights": "Loty"
+  },
+  "origins": [
+    { "id": "VIE", "name": "Wiedeń", "search": "Vienna" },
+    { "id": "MUC", "name": "Monachium", "search": "Munich" },
+    { "id": "WAW", "name": "Warszawa", "search": "Warsaw" },
+    { "id": "KRK", "name": "Kraków", "search": "Krakow" },
+    { "id": "KTW", "name": "Katowice", "search": "Katowice" },
+    { "id": "GDN", "name": "Gdańsk", "search": "Gdansk" },
+    { "id": "ATH", "name": "Ateny", "search": "Athens" }
+  ],
+  "routes": [
+    {
+      "id": "KGS",
+      "airport": "KGS",
+      "title": "Przez Kos",
+      "meta": "Najkrótszy prom · 2–4 godz.",
+      "directFrom": ["VIE", "MUC", "WAW", "KTW", "GDN", "ATH"],
+      "facts": [
+        { "label": "Loty bezpośrednie", "value": "Wiedeń, Monachium, Warszawa, Ateny · czartery z Katowic i Gdańska" },
+        { "label": "Do portu", "value": "Autobus lub taksówka do miasta Kos, ok. 30 min" },
+        { "label": "Prom", "value": "Katamaran Dodekanisos Seaways ok. 2 godz. 15 min lub Blue Star ok. 3–4 godz. (wieczorem)" },
+        { "label": "Cena", "value": "Od ok. 25 € w jedną stronę" }
+      ],
+      "tip": "Lądujesz wieczorem? Przenocuj w mieście Kos i złap poranny katamaran.",
+      "links": [{ "label": "Rozkład promów", "url": "https://www.directferries.com/kos_patmos_ferry.htm" }]
+    },
+    {
+      "id": "RHO",
+      "airport": "RHO",
+      "title": "Przez Rodos",
+      "meta": "Duży wybór lotów · prom 4,5–7 godz.",
+      "directFrom": ["VIE", "MUC", "WAW", "KRK", "KTW", "GDN", "ATH"],
+      "facts": [
+        { "label": "Loty bezpośrednie", "value": "Wiedeń, Monachium, Warszawa, Kraków, Katowice, Ateny · czartery z Gdańska" },
+        { "label": "Do portu", "value": "Autobus lub taksówka do miasta Rodos, ok. 25 min" },
+        { "label": "Prom", "value": "Dodekanisos Seaways ok. 4,5–5 godz. lub Blue Star ok. 7 godz." }
+      ],
+      "tip": "Rejs jest długi, więc zaplanuj nocleg w mieście Rodos po drodze.",
+      "links": [{ "label": "Rozkład promów", "url": "https://www.directferries.com/rhodes_patmos_ferry.htm" }]
+    },
+    {
+      "id": "ATH",
+      "airport": "ATH",
+      "title": "Przez Ateny (Pireus)",
+      "meta": "Często najtańsze loty · prom 7–8 godz.",
+      "directFrom": ["VIE", "MUC", "WAW", "KRK", "KTW", "GDN"],
+      "facts": [
+        { "label": "Loty bezpośrednie", "value": "Wiedeń, Monachium, Warszawa, Kraków, Katowice, Gdańsk" },
+        { "label": "Do portu", "value": "Metro linii 3 jedzie bezpośrednio do Pireusu, ok. 1 godz. (co ok. 36 min), lub taksówka" },
+        { "label": "Prom", "value": "Blue Star Ferries ok. 7–8 godz., kilka rejsów w tygodniu, często wieczorem" },
+        { "label": "Cena", "value": "Od ok. 50–60 € w jedną stronę (miejsce na pokładzie)" }
+      ],
+      "tip": "Pireus to duży port — zostaw co najmniej 2 godz. między lądowaniem a promem.",
+      "links": [{ "label": "Rozkład promów", "url": "https://www.directferries.com/piraeus_patmos_ferry.htm" }]
+    }
+  ],
+  "note": "Rozkłady promów na czerwiec 2027 pojawiają się zwykle wiosną — sprawdź godziny przed rezerwacją. Najlepiej przyjedź do czwartku 3 czerwca, aby dołączyć do piątkowego dnia na plaży."
+}

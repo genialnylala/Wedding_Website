@@ -1,0 +1,68 @@
+{
+  "label": "Travel planner",
+  "title": "How to get to Patmos",
+  "intro": "Fly to Athens, Kos or Rhodes, then take the ferry. Tap to plan your route.",
+  "labels": {
+    "origin": "I'm flying from",
+    "direct": "Direct flights",
+    "connecting": "1 stop",
+    "noFlight": "No flight needed",
+    "flights": "Flights"
+  },
+  "origins": [
+    { "id": "VIE", "name": "Vienna", "search": "Vienna" },
+    { "id": "MUC", "name": "Munich", "search": "Munich" },
+    { "id": "WAW", "name": "Warsaw", "search": "Warsaw" },
+    { "id": "KRK", "name": "Kraków", "search": "Krakow" },
+    { "id": "KTW", "name": "Katowice", "search": "Katowice" },
+    { "id": "GDN", "name": "Gdańsk", "search": "Gdansk" },
+    { "id": "ATH", "name": "Athens", "search": "Athens" }
+  ],
+  "routes": [
+    {
+      "id": "KGS",
+      "airport": "KGS",
+      "title": "Via Kos",
+      "meta": "Shortest ferry · 2–4 h",
+      "directFrom": ["VIE", "MUC", "WAW", "KTW", "GDN", "ATH"],
+      "facts": [
+        { "label": "Direct flights", "value": "Vienna, Munich, Warsaw, Athens · charters from Katowice & Gdańsk" },
+        { "label": "To the port", "value": "Bus or taxi to Kos Town, ~30 min" },
+        { "label": "Ferry", "value": "Dodekanisos Seaways catamaran ~2 h 15 min, or Blue Star ~3–4 h (evenings)" },
+        { "label": "Fare", "value": "From ~€25 one way" }
+      ],
+      "tip": "Landing in the evening? Stay a night in Kos Town and take the morning catamaran.",
+      "links": [{ "label": "Ferry times", "url": "https://www.directferries.com/kos_patmos_ferry.htm" }]
+    },
+    {
+      "id": "RHO",
+      "airport": "RHO",
+      "title": "Via Rhodes",
+      "meta": "Wide choice of flights · ferry 4.5–7 h",
+      "directFrom": ["VIE", "MUC", "WAW", "KRK", "KTW", "GDN", "ATH"],
+      "facts": [
+        { "label": "Direct flights", "value": "Vienna, Munich, Warsaw, Kraków, Katowice, Athens · charters from Gdańsk" },
+        { "label": "To the port", "value": "Bus or taxi to Rhodes Town, ~25 min" },
+        { "label": "Ferry", "value": "Dodekanisos Seaways ~4.5–5 h, or Blue Star ~7 h" }
+      ],
+      "tip": "The ferry ride is long, so plan a night in Rhodes Town on the way.",
+      "links": [{ "label": "Ferry times", "url": "https://www.directferries.com/rhodes_patmos_ferry.htm" }]
+    },
+    {
+      "id": "ATH",
+      "airport": "ATH",
+      "title": "Via Athens (Piraeus)",
+      "meta": "Often the cheapest flights · ferry 7–8 h",
+      "directFrom": ["VIE", "MUC", "WAW", "KRK", "KTW", "GDN"],
+      "facts": [
+        { "label": "Direct flights", "value": "Vienna, Munich, Warsaw, Kraków, Katowice, Gdańsk" },
+        { "label": "To the port", "value": "Metro line 3 runs direct to Piraeus, ~1 h (every ~36 min), or taxi" },
+        { "label": "Ferry", "value": "Blue Star Ferries ~7–8 h, a few sailings a week, often in the evening" },
+        { "label": "Fare", "value": "From ~€50–60 one way (deck seat)" }
+      ],
+      "tip": "Piraeus is a big port — leave at least 2 h between landing and the ferry.",
+      "links": [{ "label": "Ferry times", "url": "https://www.directferries.com/piraeus_patmos_ferry.htm" }]
+    }
+  ],
+  "note": "June 2027 ferry timetables are usually published in spring, so check times before booking. Aim to arrive by Thursday 3 June to join Friday's beach day."
+}

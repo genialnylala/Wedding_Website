@@ -88,15 +88,23 @@
           <div id="faq-list" class="faq-list"></div>
         </section>
 
-        <section id="travel-planner" class="section card travel-planner-card animate-up">
-          <div class="travel-planner-frame">
-            <iframe
-              src="travel-planner.html"
-              title="Patmos wedding travel planner"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-            ></iframe>
-          </div>
+        <section id="travel-planner" class="section card planner-card animate-up">
+          <details id="planner-details" class="planner">
+            <summary class="planner-summary">
+              <span>
+                <span id="planner-label" class="section-label"></span>
+                <span id="planner-title" class="planner-title"></span>
+                <span id="planner-intro" class="planner-intro"></span>
+              </span>
+              <span class="planner-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="planner-body">
+              <p id="planner-origin-label" class="planner-origin-label"></p>
+              <div id="planner-origins" class="planner-origins" role="group"></div>
+              <div id="planner-routes" class="planner-routes"></div>
+              <p id="planner-note" class="planner-note"></p>
+            </div>
+          </details>
         </section>
       </main>
 
