@@ -217,7 +217,11 @@ function renderBlocks(container, blocks, plannerElement = null) {
       }
       const wrapper = document.createElement("div");
       wrapper.className = "rich-link";
-      wrapper.appendChild(createExternalLink(block.text, block.url, "planner-link"));
+      const link = createExternalLink(block.text, block.url, "planner-link");
+      if (block.featured) {
+        link.classList.add("rich-link-featured");
+      }
+      wrapper.appendChild(link);
       container.appendChild(wrapper);
     } else if (block.type === "planner") {
       if (!plannerElement) {

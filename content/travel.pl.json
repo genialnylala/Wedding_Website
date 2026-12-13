@@ -65,6 +65,16 @@
         },
         {
           "type": "planner"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jeśli wiecie już, kiedy i jak chcecie dotrzeć, wypełnijcie poniższy formularz Google:"
+        },
+        {
+          "type": "link",
+          "text": "Wypełnij formularz przyjazdu",
+          "featured": true,
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdfZe54gK2R3EblO_T86joR1esl0bkWgt8zvJBQtWH7n-qCIA/viewform"
         }
       ]
     },

@@ -11,7 +11,7 @@ This is a static wedding website with content managed in code.
 - `content/planner-prices.json`: archived approximate round-trip ferry fares per route; not currently used by the planner
 - `content/planner-flights.json`: real flights from Google Flights per route and date (departure/arrival, airline, price), checked on the date in `searchedOn` — refresh before sharing the site, as prices change daily
 
-Travel content supports `link` blocks with a `text` label and an absolute HTTP(S) `url`.
+Travel content supports `link` blocks with a `text` label, an absolute HTTP(S) `url`, and an optional `featured` boolean for prominent links.
 
 `content/site*.json` also supports media fields:
 

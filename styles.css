@@ -952,6 +952,19 @@ h2 {
   margin: 0.9rem 0 1.1rem;
 }
 
+.rich-link-featured {
+  min-height: 3.5rem;
+  padding: 0.85rem 1.5rem;
+  background: #593e31;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(72, 48, 36, 0.25);
+}
+
+.rich-link-featured:hover {
+  background: #3f2a21;
+}
+
 .rich-list {
   margin: 0 0 0.75rem;
   padding-left: 1.35rem;
