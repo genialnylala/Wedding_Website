@@ -11,7 +11,6 @@
     "connecting": "1 przesiadka",
     "noFlight": "Bez lotu",
     "notRecommended": "Niezalecane",
-    "flights": "Loty na te daty",
     "ferry": "Rozkład promów",
     "outbound": "Na Patmos",
     "back": "Powrót do domu",
@@ -26,10 +25,18 @@
     "warnWedding": "Na Patmos dotrzesz dopiero w dniu ślubu — wybierz wcześniejszą datę.",
     "warnLeave": "Musiałbyś wyjechać z Patmos w dniu ślubu — wybierz późniejszy powrót.",
     "tipsTitle": "Nasze wskazówki",
-    "chartTitle": "Szacunkowy koszt na osobę (w obie strony)",
-    "chartFlight": "Loty",
+    "chartTitle": "Koszt na osobę w Twoich datach (w obie strony)",
     "chartFerry": "Prom",
-    "chartNote": "Orientacyjne ceny przy wczesnej rezerwacji. Bez noclegów na Kos lub Rodos. Kliknij pasek, aby zobaczyć szczegóły."
+    "chartNote": "Najtańsze loty z Google Flights (sprawdzone 13.12.2026) + orientacyjna cena promu. Ceny zmieniają się codziennie. Kliknij pasek, aby zobaczyć szczegóły.",
+    "flightOut": "Lot tam",
+    "flightBack": "Lot powrotny",
+    "nonstop": "bezpośredni",
+    "viaStop": "1 przesiadka ({via})",
+    "otherFlights": "Inne opcje",
+    "noFlightsDay": "Brak lotów w Google Flights tego dnia — wybierz inną datę.",
+    "noFlights": "Brak lotów w Google Flights w tych dniach. Na tej trasie mogą latać czartery (np. tui.pl, r.pl, itaka.pl).",
+    "chartNoFlights": "brak lotów",
+    "chartFlight": "Loty"
   },
   "outDates": [
     "2027-06-01",
@@ -88,41 +95,27 @@
       "airport": "KGS",
       "title": "{origin} → Kos → Patmos",
       "meta": "Najkrótszy prom: katamaran ok. 2 godz. 15 min lub Blue Star ok. 3–4 godz. · od ok. 25 € w jedną stronę",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos",
+      "landBy": "16:00",
+      "departAfter": "14:00",
       "arriveOffset": 0,
       "leaveOffset": 0,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: lot {origin} → Kos"
-        },
-        {
           "text": "Autobus lub taksówka do portu w mieście Kos (ok. 30 min)"
         },
         {
-          "text": "Prom na Patmos. Późny przylot? Przenocuj w Kos i popłyń {outNext}"
+          "text": "{arrive}: prom na Patmos (nocleg w Kos, jeśli lądujesz późno)"
         }
       ],
       "retSteps": [
         {
-          "text": "{ret}: poranny prom Patmos → Kos"
+          "text": "{leave}: poranny prom Patmos → Kos"
         },
         {
           "text": "Autobus lub taksówka na lotnisko"
-        },
-        {
-          "flight": true,
-          "text": "Popołudniowy lub wieczorny lot Kos → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos"
+      ]
     },
     {
       "id": "RHO",
@@ -130,42 +123,27 @@
       "airport": "RHO",
       "title": "{origin} → Rodos → Patmos",
       "meta": "Prom ok. 4,5–5 godz. (katamaran) lub ok. 7 godz. (Blue Star) · zaplanuj nocleg w mieście Rodos",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos",
+      "landBy": null,
+      "departAfter": null,
       "arriveOffset": 1,
       "leaveOffset": 1,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: lot {origin} → Rodos"
-        },
-        {
           "text": "Nocleg w mieście Rodos (ok. 25 min od lotniska)"
         },
         {
-          "text": "{outNext}: prom na Patmos"
+          "text": "{arrive}: prom na Patmos"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: prom Patmos → Rodos"
+          "text": "{leave}: prom Patmos → Rodos"
         },
         {
           "text": "Nocleg w mieście Rodos"
-        },
-        {
-          "flight": true,
-          "text": "{ret}: lot Rodos → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos"
+      ]
     },
     {
       "id": "ATH",
@@ -173,42 +151,30 @@
       "airport": "ATH",
       "title": "{origin} → Ateny → Patmos",
       "meta": "Blue Star z Pireusu ok. 7–8 godz. · od ok. 50–60 € w jedną stronę · nie codziennie",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN"
-      ],
+      "tip": "Przed rezerwacją lotów sprawdź, czy prom płynie w Twoim terminie.",
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos",
+      "landBy": "14:00",
+      "departAfter": "11:30",
       "arriveOffset": 0,
       "leaveOffset": 1,
       "outSteps": [
         {
           "flight": true,
-          "text": "{out}: lot {origin} → Ateny, lądowanie do wczesnego popołudnia"
-        },
-        {
           "text": "Metro linii 3 bezpośrednio do Pireusu (ok. 1 godz.)"
         },
         {
-          "text": "Blue Star na Patmos, przypłynięcie późnym wieczorem lub w nocy"
+          "text": "{arrive}: Blue Star na Patmos (ok. 7–8 godz.)"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: Blue Star Patmos → Pireus (często nocny)"
-        },
-        {
-          "text": "Metro linii 3 na lotnisko (ok. 1 godz.)"
+          "text": "{leave}: Blue Star Patmos → Pireus (często nocny)"
         },
         {
           "flight": true,
-          "text": "{ret}: lot Ateny → {origin}"
+          "text": "Metro linii 3 na lotnisko (ok. 1 godz.)"
         }
-      ],
-      "tip": "Przed rezerwacją lotów sprawdź, czy prom płynie w Twoim terminie.",
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos"
+      ]
     }
   ],
   "tips": [
@@ -218,5 +184,5 @@
     "Sprawdź też miejsca w czarterach na Kos lub Rodos na tui.pl, r.pl i itaka.pl.",
     "Dwa osobne loty? Leć z bagażem podręcznym i zostaw zapas czasu na przesiadkę."
   ],
-  "note": "Godziny i ceny są orientacyjne. Przed rezerwacją zawsze sprawdź aktualny rozkład."
+  "note": "Godziny i ceny lotów z Google Flights, sprawdzone 13.12.2026. Godziny promów są orientacyjne — sprawdź rozkład przed rezerwacją."
 }

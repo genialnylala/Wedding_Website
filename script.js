@@ -439,24 +439,62 @@ function renderChips(containerId, label, items, activeId, onSelect) {
   }
 }
 
+function timeToMinutes(value) {
+  const [h, m] = value.slice(0, 5).split(":").map(Number);
+  return h * 60 + m;
+}
+
+function dayShift(value) {
+  const match = value.match(/\+(\d)$/);
+  return match ? Number(match[1]) : 0;
+}
+
+function pickFlight(list, accept) {
+  if (!list?.length) {
+    return null;
+  }
+  return list.find((flight) => !flight.via && accept(flight)) || list.find(accept) || list[0];
+}
+
 function buildSuggestion(planner, hub, origin, formatDay) {
   const out = plannerState.out;
   const ret = plannerState.ret;
   const isSameCity = origin.id === hub.id;
-  const isDirect = isSameCity || hub.directFrom.includes(origin.id);
-  const arrive = addDays(out, hub.arriveOffset);
-  const leave = addDays(ret, -hub.leaveOffset);
+  const flightData = planner.flights?.routes || {};
+  const outFlights = isSameCity ? [] : flightData[`${origin.id}>${hub.id}`]?.[out] || [];
+  const retFlights = isSameCity ? [] : flightData[`${hub.id}>${origin.id}`]?.[ret] || [];
+  const landBy = hub.landBy ? timeToMinutes(hub.landBy) : -1;
+  const departAfter = hub.departAfter ? timeToMinutes(hub.departAfter) : 0;
+  const outFlight = pickFlight(outFlights, (flight) => !dayShift(flight.arr) && timeToMinutes(flight.arr) <= landBy);
+  const retFlight = pickFlight(retFlights, (flight) => timeToMinutes(flight.dep) >= departAfter);
+  const isDirect = isSameCity || Boolean(outFlight && !outFlight.via && retFlight && !retFlight.via);
+
+  let arrive = addDays(out, hub.arriveOffset);
+  if (outFlight) {
+    const landsInTime = !dayShift(outFlight.arr) && timeToMinutes(outFlight.arr) <= landBy;
+    arrive = addDays(out, dayShift(outFlight.arr) + (landsInTime ? 0 : 1));
+  }
+  let leave = addDays(ret, -hub.leaveOffset);
+  if (retFlight && timeToMinutes(retFlight.dep) < departAfter) {
+    leave = addDays(leave, -1);
+  }
   const nights = daysBetween(arrive, leave);
   const vars = {
     origin: origin.name,
     out: formatDay(out),
     outNext: formatDay(addDays(out, 1)),
     ret: formatDay(ret),
-    retPrev: formatDay(addDays(ret, -1))
+    retPrev: formatDay(addDays(ret, -1)),
+    arrive: formatDay(arrive),
+    leave: formatDay(leave)
   };
   const steps = (list) => list.filter((step) => !(isSameCity && step.flight)).map((step) => fillTemplate(step.text, vars));
 
   const warnings = [];
+  const missingFlights = !isSameCity && (!outFlight || !retFlight);
+  if (missingFlights) {
+    warnings.push({ severe: true, text: planner.labels.noFlights });
+  }
   if (arrive >= WEDDING_DAY) {
     warnings.push({ severe: true, text: planner.labels.warnWedding });
   } else if (arrive === BEACH_DAY) {
@@ -467,7 +505,9 @@ function buildSuggestion(planner, hub, origin, formatDay) {
   }
 
   const severity = warnings.filter((warning) => warning.severe).length;
-  const rank = (isSameCity ? 20 : isDirect ? 10 : 0) - severity * 100;
+  const mild = warnings.length - severity;
+  const flightCost = isSameCity ? 0 : outFlight && retFlight && outFlight.price != null && retFlight.price != null ? outFlight.price + retFlight.price : null;
+  const rank = (isSameCity ? 20 : isDirect ? 5 : 0) - severity * 100 - mild * 10;
   const pluralKey = new Intl.PluralRules(PLANNER_LOCALES[planner.lang] || "en-GB").select(nights);
   const nightsLabel = planner.labels.nights[pluralKey] || planner.labels.nights.other;
 
@@ -476,11 +516,61 @@ function buildSuggestion(planner, hub, origin, formatDay) {
     isSameCity,
     isDirect,
     rank,
+    outFlight,
+    retFlight,
+    outFlights,
+    retFlights,
+    flightCost,
+    missingFlights,
     stay: fillTemplate(planner.labels.stay, { arrive: formatDay(arrive), leave: formatDay(leave), nights, nightsLabel }),
     outSteps: steps(hub.outSteps),
     retSteps: steps(hub.retSteps),
     warnings
   };
+}
+
+function createFlightBox(planner, title, dateLabel, chosen, list) {
+  const box = document.createElement("div");
+  box.className = "planner-flight";
+  const heading = document.createElement("p");
+  heading.className = "planner-leg-title";
+  heading.textContent = `✈ ${title} · ${dateLabel}`;
+  box.appendChild(heading);
+
+  if (!chosen) {
+    const none = document.createElement("p");
+    none.className = "planner-flight-none";
+    none.textContent = planner.labels.noFlightsDay;
+    box.appendChild(none);
+    return box;
+  }
+
+  const describe = (flight) => {
+    const stop = flight.via ? fillTemplate(planner.labels.viaStop, { via: flight.via }) : planner.labels.nonstop;
+    const price = flight.price != null ? ` · €${flight.price}` : "";
+    return `${flight.airline} · ${flight.duration} · ${stop}${price}`;
+  };
+
+  const main = document.createElement("p");
+  main.className = "planner-flight-main";
+  const times = document.createElement("strong");
+  times.textContent = `${chosen.from} ${chosen.dep} → ${chosen.to} ${chosen.arr}`;
+  main.append(times, document.createElement("br"), document.createTextNode(describe(chosen)));
+  box.appendChild(main);
+
+  const others = list.filter((flight) => flight !== chosen).slice(0, 2);
+  if (others.length) {
+    const alt = document.createElement("p");
+    alt.className = "planner-flight-alt";
+    alt.textContent = `${planner.labels.otherFlights}: ${others.map((flight) => `${flight.dep} → ${flight.arr} (${flight.airline}${flight.price != null ? `, €${flight.price}` : ""})`).join(" · ")}`;
+    box.appendChild(alt);
+  }
+  return box;
+}
+
+function googleFlightsUrl(lang, from, to, date) {
+  const query = `one way flights from ${from} to ${to} on ${date}`;
+  return `https://www.google.com/travel/flights?hl=${lang}&curr=EUR&q=${encodeURIComponent(query)}`;
 }
 
 function createStepList(title, items) {
@@ -501,33 +591,27 @@ function createStepList(title, items) {
 }
 
 function renderPriceChart(planner, origin, suggestions, container) {
-  const prices = planner.prices;
-  if (!prices) {
+  const ferryPrices = planner.prices?.ferry;
+  if (!ferryPrices) {
     return;
   }
   const rows = suggestions
     .map((suggestion) => {
-      const hubId = suggestion.hub.id;
-      const ferry = prices.ferry?.[hubId];
-      const flight = suggestion.isSameCity ? [0, 0] : prices.flights?.[origin.id]?.[hubId];
-      if (!ferry || !flight) {
+      const ferry = ferryPrices[suggestion.hub.id];
+      if (!ferry) {
         return null;
       }
-      return {
-        suggestion,
-        min: flight[0] + ferry[0],
-        max: flight[1] + ferry[1],
-        flightMid: (flight[0] + flight[1]) / 2,
-        ferryMid: (ferry[0] + ferry[1]) / 2
-      };
+      const ferryMid = Math.round((ferry[0] + ferry[1]) / 2);
+      const flight = suggestion.flightCost;
+      return { suggestion, flight, ferryMid, total: flight == null ? null : flight + ferryMid };
     })
     .filter(Boolean)
-    .sort((a, b) => a.min + a.max - (b.min + b.max));
+    .sort((a, b) => (a.total ?? Infinity) - (b.total ?? Infinity));
   if (!rows.length) {
     return;
   }
 
-  const scaleMax = Math.max(...rows.map((row) => row.max));
+  const scaleMax = Math.max(...rows.map((row) => row.total ?? 0), 1);
   const chart = document.createElement("div");
   chart.className = "planner-chart";
 
@@ -562,17 +646,19 @@ function renderPriceChart(planner, origin, suggestions, container) {
 
     const track = document.createElement("span");
     track.className = "planner-chart-track";
-    const flightBar = document.createElement("span");
-    flightBar.className = "planner-chart-bar is-flight";
-    flightBar.style.width = `${(row.flightMid / scaleMax) * 100}%`;
-    const ferryBar = document.createElement("span");
-    ferryBar.className = "planner-chart-bar is-ferry";
-    ferryBar.style.width = `${(row.ferryMid / scaleMax) * 100}%`;
-    track.append(flightBar, ferryBar);
+    if (row.total != null) {
+      const flightBar = document.createElement("span");
+      flightBar.className = "planner-chart-bar is-flight";
+      flightBar.style.width = `${(row.flight / scaleMax) * 100}%`;
+      const ferryBar = document.createElement("span");
+      ferryBar.className = "planner-chart-bar is-ferry";
+      ferryBar.style.width = `${(row.ferryMid / scaleMax) * 100}%`;
+      track.append(flightBar, ferryBar);
+    }
 
     const value = document.createElement("span");
     value.className = "planner-chart-value";
-    value.textContent = `€${row.min}–€${row.max}`;
+    value.textContent = row.total != null ? `~€${row.total}` : planner.labels.chartNoFlights;
 
     button.append(label, track, value);
     button.addEventListener("click", () => {
@@ -616,7 +702,7 @@ function renderPlannerRoutes(planner, lang) {
 
   const suggestions = planner.hubs
     .map((hub) => buildSuggestion(planner, hub, origin, formatDay))
-    .sort((a, b) => b.rank - a.rank);
+    .sort((a, b) => b.rank - a.rank || (a.flightCost ?? Infinity) - (b.flightCost ?? Infinity));
 
   if (!plannerState.openRoutes.size && suggestions.length) {
     plannerState.openRoutes.add(suggestions[0].hub.id);
@@ -679,6 +765,16 @@ function renderPlannerRoutes(planner, lang) {
       body.appendChild(warn);
     }
 
+    if (!suggestion.isSameCity) {
+      const flights = document.createElement("div");
+      flights.className = "planner-legs";
+      flights.append(
+        createFlightBox(planner, planner.labels.flightOut, formatDay(plannerState.out), suggestion.outFlight, suggestion.outFlights),
+        createFlightBox(planner, planner.labels.flightBack, formatDay(plannerState.ret), suggestion.retFlight, suggestion.retFlights)
+      );
+      body.appendChild(flights);
+    }
+
     const legs = document.createElement("div");
     legs.className = "planner-legs";
     legs.append(
@@ -697,9 +793,8 @@ function renderPlannerRoutes(planner, lang) {
     const links = document.createElement("div");
     links.className = "planner-links";
     if (!suggestion.isSameCity) {
-      const query = `Flights from ${origin.search} to ${hub.airport} on ${plannerState.out} through ${plannerState.ret}`;
-      const flightUrl = `https://www.google.com/travel/flights?hl=${lang}&q=${encodeURIComponent(query)}`;
-      links.appendChild(createExternalLink(`✈ ${planner.labels.flights}`, flightUrl, "planner-link"));
+      links.appendChild(createExternalLink(`✈ ${planner.labels.flightOut}`, googleFlightsUrl(lang, origin.search, hub.airport, plannerState.out), "planner-link"));
+      links.appendChild(createExternalLink(`✈ ${planner.labels.flightBack}`, googleFlightsUrl(lang, hub.airport, origin.search, plannerState.ret), "planner-link"));
     }
     if (isSafeHttpUrl(hub.ferryUrl)) {
       links.appendChild(createExternalLink(`⛴ ${planner.labels.ferry}`, hub.ferryUrl, "planner-link"));
@@ -1029,13 +1124,14 @@ async function fetchLocalizedData(lang, fileName) {
 }
 
 async function renderWebsite(lang) {
-  const [site, schedule, travel, faq, planner, plannerPrices] = await Promise.all([
+  const [site, schedule, travel, faq, planner, plannerPrices, plannerFlights] = await Promise.all([
     fetchLocalizedData(lang, "site"),
     fetchLocalizedData(lang, "schedule"),
     fetchLocalizedData(lang, "travel"),
     fetchLocalizedData(lang, "faq"),
     fetchLocalizedData(lang, "planner"),
-    fetchJson("content/planner-prices.json")
+    fetchJson("content/planner-prices.json"),
+    fetchJson("content/planner-flights.json")
   ]);
 
   applyUiText(lang);
@@ -1050,7 +1146,7 @@ async function renderWebsite(lang) {
   renderDispersedPhotos(site.photos);
   renderSchedule(schedule, lang);
   renderTravel(travel);
-  renderPlanner({ ...planner, prices: plannerPrices }, lang);
+  renderPlanner({ ...planner, prices: plannerPrices, flights: plannerFlights }, lang);
   renderFaq(faq.items);
 }
 

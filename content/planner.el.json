@@ -11,7 +11,6 @@
     "connecting": "1 στάση",
     "noFlight": "Χωρίς πτήση",
     "notRecommended": "Δεν προτείνεται",
-    "flights": "Πτήσεις για αυτές τις μέρες",
     "ferry": "Δρομολόγια πλοίων",
     "outbound": "Προς Πάτμο",
     "back": "Επιστροφή",
@@ -24,10 +23,18 @@
     "warnWedding": "Θα φτάνατε στην Πάτμο την ημέρα του γάμου — διαλέξτε νωρίτερη ημερομηνία.",
     "warnLeave": "Θα έπρεπε να φύγετε από την Πάτμο την ημέρα του γάμου — διαλέξτε αργότερη επιστροφή.",
     "tipsTitle": "Οι προτάσεις μας",
-    "chartTitle": "Εκτιμώμενο κόστος ανά άτομο (μετ’ επιστροφής)",
-    "chartFlight": "Πτήσεις",
+    "chartTitle": "Κόστος ανά άτομο για τις μέρες σας (μετ’ επιστροφής)",
     "chartFerry": "Πλοίο",
-    "chartNote": "Ενδεικτικές τιμές για έγκαιρη κράτηση. Δεν περιλαμβάνεται διαμονή σε Κω ή Ρόδο. Πατήστε μια μπάρα για λεπτομέρειες."
+    "chartNote": "Φθηνότερες πτήσεις στο Google Flights (έλεγχος 13/12/2026) + ενδεικτικό εισιτήριο πλοίου. Οι τιμές αλλάζουν καθημερινά. Πατήστε μια μπάρα για λεπτομέρειες.",
+    "flightOut": "Πτήση μετάβασης",
+    "flightBack": "Πτήση επιστροφής",
+    "nonstop": "απευθείας",
+    "viaStop": "1 στάση ({via})",
+    "otherFlights": "Άλλες επιλογές",
+    "noFlightsDay": "Δεν υπάρχουν πτήσεις στο Google Flights αυτή τη μέρα — δοκιμάστε άλλη ημερομηνία.",
+    "noFlights": "Δεν υπάρχουν πτήσεις στο Google Flights για αυτές τις μέρες. Ίσως υπάρχουν πτήσεις charter σε αυτή τη διαδρομή.",
+    "chartNoFlights": "χωρίς πτήσεις",
+    "chartFlight": "Πτήσεις"
   },
   "outDates": [
     "2027-06-01",
@@ -86,42 +93,30 @@
       "airport": "ATH",
       "title": "{origin} → Πειραιάς → Πάτμος",
       "meta": "Blue Star από Πειραιά ~7–8 ώρες · από ~50–60 € η απλή · όχι καθημερινά",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN"
-      ],
+      "tip": "Ελέγξτε ότι υπάρχει πλοίο την ημέρα σας πριν κλείσετε πτήσεις.",
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos",
+      "landBy": "14:00",
+      "departAfter": "11:30",
       "arriveOffset": 0,
       "leaveOffset": 1,
       "outSteps": [
         {
           "flight": true,
-          "text": "{out}: πτήση {origin} → Αθήνα, με άφιξη έως νωρίς το απόγευμα"
-        },
-        {
           "text": "Μετρό γραμμή 3 απευθείας για Πειραιά (~1 ώρα)"
         },
         {
-          "text": "Blue Star για Πάτμο, άφιξη αργά το βράδυ ή τη νύχτα"
+          "text": "{arrive}: Blue Star για Πάτμο (~7–8 ώρες)"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: Blue Star Πάτμος → Πειραιάς (συχνά βραδινό)"
-        },
-        {
-          "text": "Μετρό γραμμή 3 για το αεροδρόμιο (~1 ώρα)"
+          "text": "{leave}: Blue Star Πάτμος → Πειραιάς (συχνά βραδινό)"
         },
         {
           "flight": true,
-          "text": "{ret}: πτήση Αθήνα → {origin}"
+          "text": "Μετρό γραμμή 3 για το αεροδρόμιο (~1 ώρα)"
         }
-      ],
-      "tip": "Ελέγξτε ότι υπάρχει πλοίο την ημέρα σας πριν κλείσετε πτήσεις.",
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos"
+      ]
     },
     {
       "id": "KGS",
@@ -129,41 +124,27 @@
       "airport": "KGS",
       "title": "{origin} → Κως → Πάτμος",
       "meta": "Το συντομότερο πλοίο: καταμαράν ~2 ώρες 15' ή Blue Star ~3–4 ώρες · από ~25 € η απλή",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos",
+      "landBy": "16:00",
+      "departAfter": "14:00",
       "arriveOffset": 0,
       "leaveOffset": 0,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: πτήση {origin} → Κως"
+          "text": "Λεωφορείο ή ταξί για το λιμάνι της Κω (~30’)"
         },
         {
-          "text": "Λεωφορείο ή ταξί για το λιμάνι της Κω (~30')"
-        },
-        {
-          "text": "Πλοίο για Πάτμο. Φτάνετε αργά; Μείνετε στην Κω και ταξιδέψτε {outNext}"
+          "text": "{arrive}: πλοίο για Πάτμο (διανυκτέρευση στην Κω αν φτάνετε αργά)"
         }
       ],
       "retSteps": [
         {
-          "text": "{ret}: πρωινό πλοίο Πάτμος → Κως"
+          "text": "{leave}: πρωινό πλοίο Πάτμος → Κως"
         },
         {
           "text": "Λεωφορείο ή ταξί για το αεροδρόμιο"
-        },
-        {
-          "flight": true,
-          "text": "Απογευματινή ή βραδινή πτήση Κως → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos"
+      ]
     },
     {
       "id": "RHO",
@@ -171,42 +152,27 @@
       "airport": "RHO",
       "title": "{origin} → Ρόδος → Πάτμος",
       "meta": "Πλοίο ~4,5–5 ώρες (καταμαράν) ή ~7 ώρες (Blue Star) · υπολογίστε μια νύχτα στη Ρόδο",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos",
+      "landBy": null,
+      "departAfter": null,
       "arriveOffset": 1,
       "leaveOffset": 1,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: πτήση {origin} → Ρόδος"
+          "text": "Διανυκτέρευση στην πόλη της Ρόδου (~25’ από το αεροδρόμιο)"
         },
         {
-          "text": "Διανυκτέρευση στην πόλη της Ρόδου (~25' από το αεροδρόμιο)"
-        },
-        {
-          "text": "{outNext}: πλοίο για Πάτμο"
+          "text": "{arrive}: πλοίο για Πάτμο"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: πλοίο Πάτμος → Ρόδος"
+          "text": "{leave}: πλοίο Πάτμος → Ρόδος"
         },
         {
           "text": "Διανυκτέρευση στη Ρόδο"
-        },
-        {
-          "flight": true,
-          "text": "{ret}: πτήση Ρόδος → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos"
+      ]
     }
   ],
   "tips": [
@@ -215,5 +181,5 @@
     "Τα πλοία δεν έχουν καθημερινά δρομολόγια — τα δρομολόγια Ιουνίου 2027 βγαίνουν την άνοιξη.",
     "Από Αθήνα, το πλοίο από τον Πειραιά είναι συνήθως η πιο απλή λύση."
   ],
-  "note": "Οι ώρες και οι τιμές είναι ενδεικτικές. Ελέγχετε πάντα τα τρέχοντα δρομολόγια πριν κλείσετε."
+  "note": "Ώρες και τιμές πτήσεων από το Google Flights, έλεγχος 13/12/2026. Οι ώρες των πλοίων είναι ενδεικτικές — ελέγξτε τα δρομολόγια πριν κλείσετε."
 }

@@ -650,6 +650,31 @@ main {
   margin-top: 1.2rem;
 }
 
+.planner-flight {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #f8f4ef;
+}
+
+.planner-flight-main {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.planner-flight-main strong {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.planner-flight-alt,
+.planner-flight-none {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .planner-chart {
   padding: 1rem 1.1rem 0.9rem;
   border: 1px solid var(--line);

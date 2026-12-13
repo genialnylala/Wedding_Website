@@ -11,7 +11,6 @@
     "connecting": "1 stop",
     "noFlight": "No flight needed",
     "notRecommended": "Not recommended",
-    "flights": "Flights for these dates",
     "ferry": "Ferry times",
     "outbound": "To Patmos",
     "back": "Back home",
@@ -24,10 +23,18 @@
     "warnWedding": "You'd only reach Patmos on the wedding day — pick an earlier date.",
     "warnLeave": "You'd have to leave Patmos on the wedding day — pick a later return.",
     "tipsTitle": "Our suggestions",
-    "chartTitle": "Estimated cost per person (round trip)",
-    "chartFlight": "Flights",
+    "chartTitle": "Cost per person for your dates (round trip)",
     "chartFerry": "Ferry",
-    "chartNote": "Rough estimates for early booking. Hotels in Kos or Rhodes not included. Tap a bar for details."
+    "chartNote": "Cheapest flights on Google Flights (checked 13 Dec 2026) + approx. ferry fare. Prices change daily. Tap a bar for details.",
+    "flightOut": "Flight there",
+    "flightBack": "Flight back",
+    "nonstop": "direct",
+    "viaStop": "1 stop ({via})",
+    "otherFlights": "Other options",
+    "noFlightsDay": "No flights on Google Flights for this day — try another date.",
+    "noFlights": "No flights on Google Flights for these dates. Charter flights (e.g. tui.pl, r.pl, itaka.pl) may still fly this route.",
+    "chartNoFlights": "no flights",
+    "chartFlight": "Flights"
   },
   "outDates": [
     "2027-06-01",
@@ -86,41 +93,27 @@
       "airport": "KGS",
       "title": "{origin} → Kos → Patmos",
       "meta": "Shortest ferry: catamaran ~2 h 15 min or Blue Star ~3–4 h · from ~€25 one way",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos",
+      "landBy": "16:00",
+      "departAfter": "14:00",
       "arriveOffset": 0,
       "leaveOffset": 0,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: fly {origin} → Kos"
-        },
-        {
           "text": "Bus or taxi to Kos Town port (~30 min)"
         },
         {
-          "text": "Ferry to Patmos. Landing late? Stay in Kos Town and sail on {outNext}"
+          "text": "{arrive}: ferry to Patmos (night in Kos Town if you land late)"
         }
       ],
       "retSteps": [
         {
-          "text": "{ret}: morning ferry Patmos → Kos"
+          "text": "{leave}: morning ferry Patmos → Kos"
         },
         {
           "text": "Bus or taxi to the airport"
-        },
-        {
-          "flight": true,
-          "text": "Afternoon or evening flight Kos → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/kos-patmos"
+      ]
     },
     {
       "id": "RHO",
@@ -128,42 +121,27 @@
       "airport": "RHO",
       "title": "{origin} → Rhodes → Patmos",
       "meta": "Ferry ~4.5–5 h (catamaran) or ~7 h (Blue Star) · plan a night in Rhodes Town",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN",
-        "ATH"
-      ],
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos",
+      "landBy": null,
+      "departAfter": null,
       "arriveOffset": 1,
       "leaveOffset": 1,
       "outSteps": [
         {
-          "flight": true,
-          "text": "{out}: fly {origin} → Rhodes"
-        },
-        {
           "text": "Night in Rhodes Town (~25 min from the airport)"
         },
         {
-          "text": "{outNext}: ferry to Patmos"
+          "text": "{arrive}: ferry to Patmos"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: ferry Patmos → Rhodes"
+          "text": "{leave}: ferry Patmos → Rhodes"
         },
         {
           "text": "Night in Rhodes Town"
-        },
-        {
-          "flight": true,
-          "text": "{ret}: fly Rhodes → {origin}"
         }
-      ],
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/rodos-patmos"
+      ]
     },
     {
       "id": "ATH",
@@ -171,42 +149,30 @@
       "airport": "ATH",
       "title": "{origin} → Athens → Patmos",
       "meta": "Blue Star from Piraeus ~7–8 h · from ~€50–60 one way · not daily",
-      "directFrom": [
-        "VIE",
-        "MUC",
-        "WAW",
-        "KRK",
-        "KTW",
-        "GDN"
-      ],
+      "tip": "Check the ferry sails on your date before booking flights.",
+      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos",
+      "landBy": "14:00",
+      "departAfter": "11:30",
       "arriveOffset": 0,
       "leaveOffset": 1,
       "outSteps": [
         {
           "flight": true,
-          "text": "{out}: fly {origin} → Athens, landing by early afternoon"
-        },
-        {
           "text": "Metro line 3 direct to Piraeus (~1 h)"
         },
         {
-          "text": "Blue Star to Patmos, arriving late evening or night"
+          "text": "{arrive}: Blue Star to Patmos (~7–8 h)"
         }
       ],
       "retSteps": [
         {
-          "text": "{retPrev}: Blue Star Patmos → Piraeus (often overnight)"
-        },
-        {
-          "text": "Metro line 3 to the airport (~1 h)"
+          "text": "{leave}: Blue Star Patmos → Piraeus (often overnight)"
         },
         {
           "flight": true,
-          "text": "{ret}: fly Athens → {origin}"
+          "text": "Metro line 3 to the airport (~1 h)"
         }
-      ],
-      "tip": "Check the ferry sails on your date before booking flights.",
-      "ferryUrl": "https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-patmos"
+      ]
     }
   ],
   "tips": [
@@ -216,5 +182,5 @@
     "From Poland, also check charter seats to Kos or Rhodes on tui.pl, r.pl and itaka.pl.",
     "Booking two separate flights? Travel light and leave extra time between them."
   ],
-  "note": "Times and fares are approximate. Always check the latest timetable before booking."
+  "note": "Flight times and prices from Google Flights, checked on 13 Dec 2026. Ferry times are approximate — check the timetable before booking."
 }

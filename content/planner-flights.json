@@ -1,0 +1,3002 @@
+{
+ "searchedOn": "2026-12-13",
+ "source": "Google Flights (one-way, economy, 1 adult, EUR)",
+ "routes": {
+  "ATH>GDN": {
+   "2027-06-06": [
+    {
+     "dep": "11:45",
+     "arr": "21:55",
+     "airline": "Norwegian",
+     "duration": "11h 10m",
+     "via": "OSL",
+     "from": "ATH",
+     "to": "GDN",
+     "price": 156
+    },
+    {
+     "dep": "06:55",
+     "arr": "18:35",
+     "airline": "SWISS",
+     "duration": "12h 40m",
+     "via": "ZRH",
+     "from": "ATH",
+     "to": "GDN",
+     "price": 205
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "21:25",
+     "arr": "23:25",
+     "airline": "Wizz Air",
+     "duration": "3h",
+     "via": null,
+     "from": "ATH",
+     "to": "GDN",
+     "price": 60
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "13:40",
+     "arr": "22:30",
+     "airline": "KLM",
+     "duration": "9h 50m",
+     "via": "AMS",
+     "from": "ATH",
+     "to": "GDN",
+     "price": 156
+    },
+    {
+     "dep": "14:00",
+     "arr": "17:45",
+     "airline": "LOT",
+     "duration": "4h 45m",
+     "via": "WAW",
+     "from": "ATH",
+     "to": "GDN",
+     "price": 180
+    }
+   ]
+  },
+  "ATH>KGS": {
+   "2027-06-01": [
+    {
+     "dep": "16:35",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "55m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "23:35",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "07:45",
+     "arr": "08:50",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    },
+    {
+     "dep": "15:00",
+     "arr": "16:00",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 73
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "16:35",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "55m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "23:35",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "15:00",
+     "arr": "16:00",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 66
+    },
+    {
+     "dep": "11:30",
+     "arr": "12:35",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "16:35",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "55m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "23:35",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "11:30",
+     "arr": "12:35",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    },
+    {
+     "dep": "07:45",
+     "arr": "08:50",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "23:35",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 62
+    },
+    {
+     "dep": "11:30",
+     "arr": "12:35",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    },
+    {
+     "dep": "16:35",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "55m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    },
+    {
+     "dep": "07:45",
+     "arr": "08:50",
+     "airline": "Aegean",
+     "duration": "1h 5m",
+     "via": null,
+     "from": "ATH",
+     "to": "KGS",
+     "price": 72
+    }
+   ]
+  },
+  "ATH>KRK": {
+   "2027-06-06": [
+    {
+     "dep": "11:15",
+     "arr": "12:45",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "ATH",
+     "to": "KRK",
+     "price": 114
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "09:40",
+     "arr": "11:10",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "ATH",
+     "to": "KRK",
+     "price": 66
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "10:40",
+     "arr": "12:10",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "ATH",
+     "to": "KRK",
+     "price": 70
+    }
+   ]
+  },
+  "ATH>KTW": {
+   "2027-06-06": [
+    {
+     "dep": "16:55",
+     "arr": "18:25",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "ATH",
+     "to": "KTW",
+     "price": 133
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "09:35",
+     "arr": "11:05",
+     "airline": "Wizz Air",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "ATH",
+     "to": "KTW",
+     "price": 60
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "09:25",
+     "arr": "14:15",
+     "airline": "Aegean, LOT",
+     "duration": "5h 50m",
+     "via": "WAW",
+     "from": "ATH",
+     "to": "KTW",
+     "price": 205
+    },
+    {
+     "dep": "09:25",
+     "arr": "21:10",
+     "airline": "Aegean, LOT",
+     "duration": "12h 45m",
+     "via": "WAW",
+     "from": "ATH",
+     "to": "KTW",
+     "price": 205
+    }
+   ]
+  },
+  "ATH>MUC": {
+   "2027-06-06": [
+    {
+     "dep": "08:25",
+     "arr": "10:05",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 86
+    },
+    {
+     "dep": "06:00",
+     "arr": "07:40",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 98
+    },
+    {
+     "dep": "10:20",
+     "arr": "12:00",
+     "airline": "SKY express",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 125
+    },
+    {
+     "dep": "19:30",
+     "arr": "21:15",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 132
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "10:20",
+     "arr": "12:00",
+     "airline": "SKY express",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 81
+    },
+    {
+     "dep": "16:05",
+     "arr": "17:45",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 86
+    },
+    {
+     "dep": "15:45",
+     "arr": "17:25",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 98
+    },
+    {
+     "dep": "06:00",
+     "arr": "07:40",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 98
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "10:20",
+     "arr": "12:00",
+     "airline": "SKY express",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 81
+    },
+    {
+     "dep": "08:25",
+     "arr": "10:05",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 86
+    },
+    {
+     "dep": "12:40",
+     "arr": "14:25",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 98
+    },
+    {
+     "dep": "06:00",
+     "arr": "07:40",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "MUC",
+     "price": 98
+    }
+   ]
+  },
+  "ATH>RHO": {
+   "2027-06-01": [
+    {
+     "dep": "23:10",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 61
+    },
+    {
+     "dep": "11:40",
+     "arr": "12:40",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 69
+    },
+    {
+     "dep": "19:00",
+     "arr": "20:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 69
+    },
+    {
+     "dep": "08:00",
+     "arr": "09:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 77
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "23:10",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 61
+    },
+    {
+     "dep": "19:00",
+     "arr": "20:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 69
+    },
+    {
+     "dep": "20:35",
+     "arr": "21:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 72
+    },
+    {
+     "dep": "11:40",
+     "arr": "12:40",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 77
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "23:10",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 61
+    },
+    {
+     "dep": "06:50",
+     "arr": "07:50",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 68
+    },
+    {
+     "dep": "19:00",
+     "arr": "20:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 69
+    },
+    {
+     "dep": "20:35",
+     "arr": "21:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 72
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "23:10",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 61
+    },
+    {
+     "dep": "20:35",
+     "arr": "21:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 72
+    },
+    {
+     "dep": "19:00",
+     "arr": "20:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 77
+    },
+    {
+     "dep": "08:00",
+     "arr": "09:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "ATH",
+     "to": "RHO",
+     "price": 77
+    }
+   ]
+  },
+  "ATH>VIE": {
+   "2027-06-06": [
+    {
+     "dep": "06:30",
+     "arr": "07:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 63
+    },
+    {
+     "dep": "11:40",
+     "arr": "13:00",
+     "airline": "SKY express",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 63
+    },
+    {
+     "dep": "09:20",
+     "arr": "10:40",
+     "airline": "Aegean, Austrian",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 73
+    },
+    {
+     "dep": "13:35",
+     "arr": "14:50",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 15m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 99
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "22:15",
+     "arr": "23:40",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 50
+    },
+    {
+     "dep": "09:20",
+     "arr": "10:40",
+     "airline": "Aegean, Austrian",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 59
+    },
+    {
+     "dep": "06:30",
+     "arr": "07:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 63
+    },
+    {
+     "dep": "13:35",
+     "arr": "14:50",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 15m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 79
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "19:35",
+     "arr": "21:00",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 52
+    },
+    {
+     "dep": "06:30",
+     "arr": "07:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 63
+    },
+    {
+     "dep": "13:35",
+     "arr": "14:50",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 15m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 63
+    },
+    {
+     "dep": "11:40",
+     "arr": "13:00",
+     "airline": "SKY express",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "ATH",
+     "to": "VIE",
+     "price": 89
+    }
+   ]
+  },
+  "ATH>WAW": {
+   "2027-06-06": [
+    {
+     "dep": "10:00",
+     "arr": "11:45",
+     "airline": "Ryanair",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "ATH",
+     "to": "WMI",
+     "price": 90
+    },
+    {
+     "dep": "23:45",
+     "arr": "01:25+1",
+     "airline": "Wizz Air",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "WMI",
+     "price": 90
+    },
+    {
+     "dep": "15:55",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 125
+    },
+    {
+     "dep": "19:05",
+     "arr": "20:45",
+     "airline": "LOT",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 206
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "23:45",
+     "arr": "01:25+1",
+     "airline": "Wizz Air",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "WMI",
+     "price": 60
+    },
+    {
+     "dep": "15:15",
+     "arr": "17:00",
+     "airline": "Ryanair",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "ATH",
+     "to": "WMI",
+     "price": 62
+    },
+    {
+     "dep": "09:00",
+     "arr": "10:35",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 79
+    },
+    {
+     "dep": "15:55",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 84
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "21:20",
+     "arr": "23:05",
+     "airline": "Ryanair",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "ATH",
+     "to": "WMI",
+     "price": 52
+    },
+    {
+     "dep": "13:15",
+     "arr": "14:50",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 95
+    },
+    {
+     "dep": "09:25",
+     "arr": "11:00",
+     "airline": "Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 101
+    },
+    {
+     "dep": "14:00",
+     "arr": "15:40",
+     "airline": "LOT",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "ATH",
+     "to": "WAW",
+     "price": 112
+    }
+   ]
+  },
+  "GDN>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "12:00",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "5h 5m",
+     "via": "WAW",
+     "from": "GDN",
+     "to": "ATH",
+     "price": 105
+    },
+    {
+     "dep": "08:25",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "8h 40m",
+     "via": "WAW",
+     "from": "GDN",
+     "to": "ATH",
+     "price": 111
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "12:45",
+     "arr": "16:45",
+     "airline": "Wizz Air",
+     "duration": "3h",
+     "via": null,
+     "from": "GDN",
+     "to": "ATH",
+     "price": 70
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "12:00",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "5h 5m",
+     "via": "WAW",
+     "from": "GDN",
+     "to": "ATH",
+     "price": 118
+    },
+    {
+     "dep": "05:35",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "11h 30m",
+     "via": "WAW",
+     "from": "GDN",
+     "to": "ATH",
+     "price": 118
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "16:45",
+     "arr": "20:45",
+     "airline": "Wizz Air",
+     "duration": "3h",
+     "via": null,
+     "from": "GDN",
+     "to": "ATH",
+     "price": 83
+    }
+   ]
+  },
+  "GDN>KGS": {
+   "2027-06-01": [],
+   "2027-06-02": [],
+   "2027-06-03": [],
+   "2027-06-04": [
+    {
+     "dep": "14:35",
+     "arr": "08:50+1",
+     "airline": "Lufthansa, Discover Airlines",
+     "duration": "17h 15m",
+     "via": "FRA",
+     "from": "GDN",
+     "to": "KGS",
+     "price": 257
+    },
+    {
+     "dep": "21:00",
+     "arr": "12:00+1",
+     "airline": "Eurowings",
+     "duration": "14h",
+     "via": "DUS",
+     "from": "GDN",
+     "to": "KGS",
+     "price": 272
+    }
+   ]
+  },
+  "GDN>RHO": {
+   "2027-06-01": [],
+   "2027-06-02": [],
+   "2027-06-03": [],
+   "2027-06-04": [
+    {
+     "dep": "21:00",
+     "arr": "11:20+1",
+     "airline": "Eurowings",
+     "duration": "13h 20m",
+     "via": "DUS",
+     "from": "GDN",
+     "to": "RHO",
+     "price": 166
+    },
+    {
+     "dep": "06:10",
+     "arr": "17:35",
+     "airline": "Lufthansa, Discover Airlines, LOT, Aegean",
+     "duration": "10h 25m",
+     "via": "FRA",
+     "from": "GDN",
+     "to": "RHO",
+     "price": 224
+    }
+   ]
+  },
+  "KGS>ATH": {
+   "2027-06-06": [
+    {
+     "dep": "09:20",
+     "arr": "10:30",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "08:35",
+     "arr": "09:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 61
+    },
+    {
+     "dep": "16:30",
+     "arr": "17:30",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 61
+    },
+    {
+     "dep": "06:00",
+     "arr": "07:10",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 67
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "06:00",
+     "arr": "07:10",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "09:20",
+     "arr": "10:30",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "18:10",
+     "arr": "19:05",
+     "airline": "Aegean",
+     "duration": "55m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "08:35",
+     "arr": "09:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 61
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "06:00",
+     "arr": "07:10",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "09:20",
+     "arr": "10:30",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 55
+    },
+    {
+     "dep": "08:35",
+     "arr": "09:35",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 61
+    },
+    {
+     "dep": "13:05",
+     "arr": "14:15",
+     "airline": "Aegean",
+     "duration": "1h 10m",
+     "via": null,
+     "from": "KGS",
+     "to": "ATH",
+     "price": 67
+    }
+   ]
+  },
+  "KGS>GDN": {
+   "2027-06-06": [],
+   "2027-06-07": [
+    {
+     "dep": "11:15",
+     "arr": "18:05",
+     "airline": "Discover Airlines, Lufthansa, LOT",
+     "duration": "7h 50m",
+     "via": "FRA",
+     "from": "KGS",
+     "to": "GDN",
+     "price": 139
+    },
+    {
+     "dep": "11:15",
+     "arr": "21:50",
+     "airline": "Discover Airlines, Lufthansa, LOT",
+     "duration": "11h 35m",
+     "via": "FRA",
+     "from": "KGS",
+     "to": "GDN",
+     "price": 139
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "20:30",
+     "arr": "13:30+1",
+     "airline": "Edelweiss Air, SWISS",
+     "duration": "18h",
+     "via": "ZRH",
+     "from": "KGS",
+     "to": "GDN",
+     "price": 197
+    }
+   ]
+  },
+  "KGS>KRK": {
+   "2027-06-06": [
+    {
+     "dep": "17:50",
+     "arr": "08:45+1",
+     "airline": "Edelweiss Air, SWISS",
+     "duration": "15h 55m",
+     "via": "ZRH",
+     "from": "KGS",
+     "to": "KRK",
+     "price": 193
+    },
+    {
+     "dep": "11:25",
+     "arr": "17:20",
+     "airline": "Brussels Airlines",
+     "duration": "6h 55m",
+     "via": "BRU",
+     "from": "KGS",
+     "to": "KRK",
+     "price": 219
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "11:00",
+     "arr": "19:00",
+     "airline": "Edelweiss Air, SWISS",
+     "duration": "9h",
+     "via": "ZRH",
+     "from": "KGS",
+     "to": "KRK",
+     "price": 164
+    },
+    {
+     "dep": "11:15",
+     "arr": "22:05",
+     "airline": "Discover Airlines, Lufthansa",
+     "duration": "11h 50m",
+     "via": "FRA",
+     "from": "KGS",
+     "to": "KRK",
+     "price": 184
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "20:30",
+     "arr": "08:45+1",
+     "airline": "Edelweiss Air, SWISS",
+     "duration": "13h 15m",
+     "via": "ZRH",
+     "from": "KGS",
+     "to": "KRK",
+     "price": 139
+    }
+   ]
+  },
+  "KGS>KTW": {
+   "2027-06-06": [],
+   "2027-06-07": [],
+   "2027-06-08": []
+  },
+  "KGS>MUC": {
+   "2027-06-06": [
+    {
+     "dep": "19:55",
+     "arr": "21:55",
+     "airline": "Condor",
+     "duration": "3h",
+     "via": null,
+     "from": "KGS",
+     "to": "MUC",
+     "price": 110
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "12:40",
+     "arr": "14:35",
+     "airline": "Discover Airlines, Lufthansa, Aegean",
+     "duration": "2h 55m",
+     "via": null,
+     "from": "KGS",
+     "to": "MUC",
+     "price": 150
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "08:35",
+     "arr": "12:00",
+     "airline": "SKY express",
+     "duration": "4h 25m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "MUC",
+     "price": 152
+    }
+   ]
+  },
+  "KGS>VIE": {
+   "2027-06-06": [
+    {
+     "dep": "10:10",
+     "arr": "11:40",
+     "airline": "Austrian",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "KGS",
+     "to": "VIE",
+     "price": 267
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "20:15",
+     "arr": "21:50",
+     "airline": "Ryanair",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "KGS",
+     "to": "VIE",
+     "price": 66
+    },
+    {
+     "dep": "20:50",
+     "arr": "22:20",
+     "airline": "Austrian",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "KGS",
+     "to": "VIE",
+     "price": 267
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "20:00",
+     "arr": "21:35",
+     "airline": "Ryanair",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "KGS",
+     "to": "VIE",
+     "price": 50
+    }
+   ]
+  },
+  "KGS>WAW": {
+   "2027-06-06": [
+    {
+     "dep": "22:25",
+     "arr": "10:35+1",
+     "airline": "SKY express",
+     "duration": "13h 10m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 98
+    },
+    {
+     "dep": "06:00",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "12h 30m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 158
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "22:25",
+     "arr": "14:50+1",
+     "airline": "SKY express",
+     "duration": "17h 25m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 110
+    },
+    {
+     "dep": "06:00",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "12h 30m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 110
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "22:25",
+     "arr": "12:05+1",
+     "airline": "SKY express",
+     "duration": "14h 40m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 98
+    },
+    {
+     "dep": "08:35",
+     "arr": "14:50",
+     "airline": "SKY express",
+     "duration": "7h 15m",
+     "via": "ATH",
+     "from": "KGS",
+     "to": "WAW",
+     "price": 110
+    }
+   ]
+  },
+  "KRK>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "06:55",
+     "arr": "10:15",
+     "airline": "Ryanair",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "KRK",
+     "to": "ATH",
+     "price": 115
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "07:50",
+     "arr": "11:10",
+     "airline": "Ryanair",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "KRK",
+     "to": "ATH",
+     "price": 81
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "09:50",
+     "arr": "13:10",
+     "airline": "Ryanair",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "KRK",
+     "to": "ATH",
+     "price": 102
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "13:15",
+     "arr": "16:35",
+     "airline": "Ryanair",
+     "duration": "2h 20m",
+     "via": null,
+     "from": "KRK",
+     "to": "ATH",
+     "price": 106
+    }
+   ]
+  },
+  "KRK>KGS": {
+   "2027-06-01": [],
+   "2027-06-02": [
+    {
+     "dep": "09:30",
+     "arr": "19:55",
+     "airline": "SWISS, Edelweiss Air",
+     "duration": "9h 25m",
+     "via": "ZRH",
+     "from": "KRK",
+     "to": "KGS",
+     "price": 200
+    }
+   ],
+   "2027-06-03": [],
+   "2027-06-04": [
+    {
+     "dep": "14:50",
+     "arr": "20:50",
+     "airline": "Austrian, LOT",
+     "duration": "5h",
+     "via": "VIE",
+     "from": "KRK",
+     "to": "KGS",
+     "price": 140
+    },
+    {
+     "dep": "19:30",
+     "arr": "08:50+1",
+     "airline": "Lufthansa, Discover Airlines, LOT",
+     "duration": "12h 20m",
+     "via": "FRA",
+     "from": "KRK",
+     "to": "KGS",
+     "price": 238
+    }
+   ]
+  },
+  "KRK>RHO": {
+   "2027-06-01": [
+    {
+     "dep": "11:40",
+     "arr": "15:20",
+     "airline": "Ryanair",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "KRK",
+     "to": "RHO",
+     "price": 84
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "18:10",
+     "arr": "11:20+1",
+     "airline": "Brussels Airlines",
+     "duration": "16h 10m",
+     "via": "BRU",
+     "from": "KRK",
+     "to": "RHO",
+     "price": 220
+    },
+    {
+     "dep": "14:50",
+     "arr": "09:30+1",
+     "airline": "Austrian, LOT",
+     "duration": "17h 40m",
+     "via": "VIE",
+     "from": "KRK",
+     "to": "RHO",
+     "price": 264
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "16:15",
+     "arr": "19:55",
+     "airline": "Ryanair",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "KRK",
+     "to": "RHO",
+     "price": 87
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "06:15",
+     "arr": "09:55",
+     "airline": "Ryanair",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "KRK",
+     "to": "RHO",
+     "price": 139
+    }
+   ]
+  },
+  "KTW>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "08:30",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "8h 35m",
+     "via": "WAW",
+     "from": "KTW",
+     "to": "ATH",
+     "price": 118
+    },
+    {
+     "dep": "08:30",
+     "arr": "15:25",
+     "airline": "LOT, Aegean",
+     "duration": "5h 55m",
+     "via": "WAW",
+     "from": "KTW",
+     "to": "ATH",
+     "price": 188
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "19:45",
+     "arr": "23:10",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "KTW",
+     "to": "ATH",
+     "price": 59
+    },
+    {
+     "dep": "19:40",
+     "arr": "23:10",
+     "airline": "Wizz Air",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "KTW",
+     "to": "ATH",
+     "price": 74
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "05:40",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "11h 25m",
+     "via": "WAW",
+     "from": "KTW",
+     "to": "ATH",
+     "price": 118
+    },
+    {
+     "dep": "05:40",
+     "arr": "13:00",
+     "airline": "LOT",
+     "duration": "6h 20m",
+     "via": "WAW",
+     "from": "KTW",
+     "to": "ATH",
+     "price": 133
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "05:25",
+     "arr": "08:55",
+     "airline": "Wizz Air",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "KTW",
+     "to": "ATH",
+     "price": 70
+    },
+    {
+     "dep": "18:55",
+     "arr": "22:20",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "KTW",
+     "to": "ATH",
+     "price": 96
+    }
+   ]
+  },
+  "KTW>KGS": {
+   "2027-06-01": [],
+   "2027-06-02": [],
+   "2027-06-03": [],
+   "2027-06-04": []
+  },
+  "KTW>RHO": {
+   "2027-06-01": [],
+   "2027-06-02": [],
+   "2027-06-03": [],
+   "2027-06-04": []
+  },
+  "MUC>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "13:00",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 100
+    },
+    {
+     "dep": "19:30",
+     "arr": "23:05",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 123
+    },
+    {
+     "dep": "18:40",
+     "arr": "22:10",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 130
+    },
+    {
+     "dep": "15:05",
+     "arr": "18:40",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 153
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "13:00",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 122
+    },
+    {
+     "dep": "19:30",
+     "arr": "23:05",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 123
+    },
+    {
+     "dep": "18:40",
+     "arr": "22:10",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 130
+    },
+    {
+     "dep": "08:20",
+     "arr": "11:50",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 153
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "13:00",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 100
+    },
+    {
+     "dep": "18:40",
+     "arr": "22:10",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 157
+    },
+    {
+     "dep": "19:30",
+     "arr": "23:05",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 184
+    },
+    {
+     "dep": "08:20",
+     "arr": "11:50",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 197
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "13:00",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 122
+    },
+    {
+     "dep": "18:40",
+     "arr": "22:10",
+     "airline": "Aegean, Lufthansa",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 157
+    },
+    {
+     "dep": "19:30",
+     "arr": "23:05",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 190
+    },
+    {
+     "dep": "08:20",
+     "arr": "11:50",
+     "airline": "Lufthansa, Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "MUC",
+     "to": "ATH",
+     "price": 197
+    }
+   ]
+  },
+  "MUC>KGS": {
+   "2027-06-01": [
+    {
+     "dep": "11:15",
+     "arr": "19:40",
+     "airline": "Lufthansa, Edelweiss Air, SWISS",
+     "duration": "7h 25m",
+     "via": "ZRH",
+     "from": "MUC",
+     "to": "KGS",
+     "price": 196
+    },
+    {
+     "dep": "13:00",
+     "arr": "21:55",
+     "airline": "SKY express",
+     "duration": "7h 55m",
+     "via": "ATH",
+     "from": "MUC",
+     "to": "KGS",
+     "price": 201
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "11:15",
+     "arr": "19:55",
+     "airline": "Lufthansa, Edelweiss Air, SWISS",
+     "duration": "7h 40m",
+     "via": "ZRH",
+     "from": "MUC",
+     "to": "KGS",
+     "price": 168
+    },
+    {
+     "dep": "18:40",
+     "arr": "00:35+1",
+     "airline": "Aegean, Lufthansa",
+     "duration": "4h 55m",
+     "via": "ATH",
+     "from": "MUC",
+     "to": "KGS",
+     "price": 186
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "06:35",
+     "arr": "10:15",
+     "airline": "Condor",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "MUC",
+     "to": "KGS",
+     "price": 176
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "06:00",
+     "arr": "09:40",
+     "airline": "Condor",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "MUC",
+     "to": "KGS",
+     "price": 186
+    }
+   ]
+  },
+  "MUC>RHO": {
+   "2027-06-01": [
+    {
+     "dep": "06:00",
+     "arr": "09:50",
+     "airline": "Condor",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "MUC",
+     "to": "RHO",
+     "price": 256
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "07:30",
+     "arr": "11:20",
+     "airline": "Discover Airlines, Lufthansa, Aegean",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "MUC",
+     "to": "RHO",
+     "price": 111
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "16:15",
+     "arr": "20:05",
+     "airline": "Condor",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "MUC",
+     "to": "RHO",
+     "price": 126
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "06:10",
+     "arr": "10:00",
+     "airline": "Condor",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "MUC",
+     "to": "RHO",
+     "price": 176
+    }
+   ]
+  },
+  "RHO>ATH": {
+   "2027-06-06": [
+    {
+     "dep": "08:30",
+     "arr": "09:30",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 62
+    },
+    {
+     "dep": "22:15",
+     "arr": "23:15",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 62
+    },
+    {
+     "dep": "19:10",
+     "arr": "20:25",
+     "airline": "SKY express",
+     "duration": "1h 15m",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 66
+    },
+    {
+     "dep": "17:00",
+     "arr": "18:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 82
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "22:15",
+     "arr": "23:15",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 49
+    },
+    {
+     "dep": "08:30",
+     "arr": "09:30",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 62
+    },
+    {
+     "dep": "19:15",
+     "arr": "20:15",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 66
+    },
+    {
+     "dep": "13:20",
+     "arr": "14:20",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 82
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "08:30",
+     "arr": "09:30",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 57
+    },
+    {
+     "dep": "22:15",
+     "arr": "23:15",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 57
+    },
+    {
+     "dep": "19:15",
+     "arr": "20:15",
+     "airline": "SKY express",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 66
+    },
+    {
+     "dep": "17:00",
+     "arr": "18:00",
+     "airline": "Aegean",
+     "duration": "1h",
+     "via": null,
+     "from": "RHO",
+     "to": "ATH",
+     "price": 82
+    }
+   ]
+  },
+  "RHO>GDN": {
+   "2027-06-06": [
+    {
+     "dep": "09:40",
+     "arr": "21:50",
+     "airline": "Discover Airlines, Lufthansa",
+     "duration": "13h 10m",
+     "via": "FRA",
+     "from": "RHO",
+     "to": "GDN",
+     "price": 236
+    },
+    {
+     "dep": "09:40",
+     "arr": "18:05",
+     "airline": "Discover Airlines, Lufthansa, LOT",
+     "duration": "9h 25m",
+     "via": "FRA",
+     "from": "RHO",
+     "to": "GDN",
+     "price": 282
+    }
+   ],
+   "2027-06-07": [],
+   "2027-06-08": [
+    {
+     "dep": "12:45",
+     "arr": "19:35",
+     "airline": "Scandinavian Airlines",
+     "duration": "7h 50m",
+     "via": "CPH",
+     "from": "RHO",
+     "to": "GDN",
+     "price": null
+    }
+   ]
+  },
+  "RHO>KRK": {
+   "2027-06-06": [
+    {
+     "dep": "20:50",
+     "arr": "08:45+1",
+     "airline": "Edelweiss Air, SWISS",
+     "duration": "12h 55m",
+     "via": "ZRH",
+     "from": "RHO",
+     "to": "KRK",
+     "price": 193
+    },
+    {
+     "dep": "10:30",
+     "arr": "23:30",
+     "airline": "Discover Airlines, Lufthansa",
+     "duration": "14h",
+     "via": "MUC",
+     "from": "RHO",
+     "to": "KRK",
+     "price": 213
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "15:00",
+     "arr": "16:50",
+     "airline": "Ryanair",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "RHO",
+     "to": "KRK",
+     "price": 66
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "09:55",
+     "arr": "11:45",
+     "airline": "Wizz Air",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "RHO",
+     "to": "KRK",
+     "price": 46
+    },
+    {
+     "dep": "15:45",
+     "arr": "17:35",
+     "airline": "Ryanair",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "RHO",
+     "to": "KRK",
+     "price": 76
+    }
+   ]
+  },
+  "RHO>KTW": {
+   "2027-06-06": [],
+   "2027-06-07": [],
+   "2027-06-08": []
+  },
+  "RHO>MUC": {
+   "2027-06-06": [
+    {
+     "dep": "12:30",
+     "arr": "14:30",
+     "airline": "Condor",
+     "duration": "3h",
+     "via": null,
+     "from": "RHO",
+     "to": "MUC",
+     "price": 150
+    },
+    {
+     "dep": "10:30",
+     "arr": "12:30",
+     "airline": "Discover Airlines, Lufthansa, Aegean",
+     "duration": "3h",
+     "via": null,
+     "from": "RHO",
+     "to": "MUC",
+     "price": 203
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "16:35",
+     "arr": "08:45+1",
+     "airline": "Air Serbia",
+     "duration": "17h 10m",
+     "via": "BEG",
+     "from": "RHO",
+     "to": "MUC",
+     "price": 87
+    },
+    {
+     "dep": "19:15",
+     "arr": "12:00+1",
+     "airline": "SKY express",
+     "duration": "17h 45m",
+     "via": "ATH",
+     "from": "RHO",
+     "to": "MUC",
+     "price": 98
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "10:50",
+     "arr": "12:50",
+     "airline": "Condor",
+     "duration": "3h",
+     "via": null,
+     "from": "RHO",
+     "to": "MUC",
+     "price": 150
+    }
+   ]
+  },
+  "RHO>VIE": {
+   "2027-06-06": [
+    {
+     "dep": "09:05",
+     "arr": "10:45",
+     "airline": "Austrian",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 164
+    },
+    {
+     "dep": "15:30",
+     "arr": "17:10",
+     "airline": "Austrian",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 164
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "11:05",
+     "arr": "12:55",
+     "airline": "Ryanair",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 72
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "17:25",
+     "arr": "19:15",
+     "airline": "Ryanair",
+     "duration": "2h 50m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 105
+    },
+    {
+     "dep": "10:05",
+     "arr": "11:45",
+     "airline": "Austrian",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 164
+    },
+    {
+     "dep": "21:00",
+     "arr": "22:40",
+     "airline": "Austrian",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "RHO",
+     "to": "VIE",
+     "price": 164
+    }
+   ]
+  },
+  "RHO>WAW": {
+   "2027-06-06": [
+    {
+     "dep": "20:40",
+     "arr": "22:40",
+     "airline": "Wizz Air",
+     "duration": "3h",
+     "via": null,
+     "from": "RHO",
+     "to": "WAW",
+     "price": 50
+    }
+   ],
+   "2027-06-07": [
+    {
+     "dep": "20:40",
+     "arr": "22:40",
+     "airline": "Wizz Air",
+     "duration": "3h",
+     "via": null,
+     "from": "RHO",
+     "to": "WAW",
+     "price": 50
+    }
+   ],
+   "2027-06-08": [
+    {
+     "dep": "14:45",
+     "arr": "16:50",
+     "airline": "Ryanair",
+     "duration": "3h 5m",
+     "via": null,
+     "from": "RHO",
+     "to": "WMI",
+     "price": 87
+    },
+    {
+     "dep": "19:15",
+     "arr": "12:05+1",
+     "airline": "SKY express",
+     "duration": "17h 50m",
+     "via": "ATH",
+     "from": "RHO",
+     "to": "WAW",
+     "price": 98
+    },
+    {
+     "dep": "22:15",
+     "arr": "12:05+1",
+     "airline": "SKY express",
+     "duration": "14h 50m",
+     "via": "ATH",
+     "from": "RHO",
+     "to": "WAW",
+     "price": 98
+    }
+   ]
+  },
+  "VIE>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "15:55",
+     "arr": "19:10",
+     "airline": "Ryanair",
+     "duration": "2h 15m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 67
+    },
+    {
+     "dep": "20:35",
+     "arr": "23:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 85
+    },
+    {
+     "dep": "09:35",
+     "arr": "12:45",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 85
+    },
+    {
+     "dep": "14:00",
+     "arr": "17:00",
+     "airline": "SKY express",
+     "duration": "2h",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 111
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "20:45",
+     "arr": "23:59",
+     "airline": "Ryanair",
+     "duration": "2h 14m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 57
+    },
+    {
+     "dep": "09:35",
+     "arr": "12:45",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 85
+    },
+    {
+     "dep": "20:35",
+     "arr": "23:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 85
+    },
+    {
+     "dep": "11:40",
+     "arr": "14:45",
+     "airline": "Aegean, Austrian",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 86
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "05:50",
+     "arr": "09:05",
+     "airline": "Ryanair",
+     "duration": "2h 15m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 71
+    },
+    {
+     "dep": "20:35",
+     "arr": "23:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 85
+    },
+    {
+     "dep": "11:40",
+     "arr": "14:45",
+     "airline": "Aegean, Austrian",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 86
+    },
+    {
+     "dep": "14:00",
+     "arr": "17:00",
+     "airline": "SKY express",
+     "duration": "2h",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 86
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "11:40",
+     "arr": "14:45",
+     "airline": "Aegean, Austrian",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 105
+    },
+    {
+     "dep": "20:35",
+     "arr": "23:40",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 5m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 125
+    },
+    {
+     "dep": "09:35",
+     "arr": "12:45",
+     "airline": "Austrian, Aegean",
+     "duration": "2h 10m",
+     "via": null,
+     "from": "VIE",
+     "to": "ATH",
+     "price": 134
+    }
+   ]
+  },
+  "VIE>KGS": {
+   "2027-06-01": [
+    {
+     "dep": "16:05",
+     "arr": "19:30",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "KGS",
+     "price": 68
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "11:40",
+     "arr": "17:30",
+     "airline": "Aegean, Austrian",
+     "duration": "4h 50m",
+     "via": "ATH",
+     "from": "VIE",
+     "to": "KGS",
+     "price": 164
+    },
+    {
+     "dep": "11:40",
+     "arr": "00:35+1",
+     "airline": "Aegean, Austrian",
+     "duration": "11h 55m",
+     "via": "ATH",
+     "from": "VIE",
+     "to": "KGS",
+     "price": 164
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "18:20",
+     "arr": "21:45",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "KGS",
+     "price": 122
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "16:30",
+     "arr": "19:55",
+     "airline": "Ryanair",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "KGS",
+     "price": 82
+    }
+   ]
+  },
+  "VIE>RHO": {
+   "2027-06-01": [
+    {
+     "dep": "13:30",
+     "arr": "17:00",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 117
+    },
+    {
+     "dep": "16:45",
+     "arr": "20:10",
+     "airline": "Austrian",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 156
+    },
+    {
+     "dep": "05:50",
+     "arr": "09:15",
+     "airline": "Austrian",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 186
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "11:15",
+     "arr": "14:45",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 62
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "17:50",
+     "arr": "21:20",
+     "airline": "Ryanair",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 83
+    },
+    {
+     "dep": "06:05",
+     "arr": "09:30",
+     "airline": "Austrian",
+     "duration": "2h 25m",
+     "via": null,
+     "from": "VIE",
+     "to": "RHO",
+     "price": 186
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "20:45",
+     "arr": "15:50+1",
+     "airline": "Air Serbia",
+     "duration": "18h 5m",
+     "via": "BEG",
+     "from": "VIE",
+     "to": "RHO",
+     "price": 120
+    }
+   ]
+  },
+  "WAW>ATH": {
+   "2027-06-01": [
+    {
+     "dep": "17:20",
+     "arr": "20:55",
+     "airline": "Ryanair",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "WMI",
+     "to": "ATH",
+     "price": 62
+    },
+    {
+     "dep": "11:55",
+     "arr": "15:25",
+     "airline": "Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 97
+    },
+    {
+     "dep": "09:20",
+     "arr": "13:00",
+     "airline": "LOT",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 106
+    },
+    {
+     "dep": "14:20",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 106
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "19:25",
+     "arr": "23:05",
+     "airline": "Wizz Air",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "WMI",
+     "to": "ATH",
+     "price": 63
+    },
+    {
+     "dep": "13:05",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 75
+    },
+    {
+     "dep": "06:15",
+     "arr": "09:50",
+     "airline": "Ryanair",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "WMI",
+     "to": "ATH",
+     "price": 113
+    },
+    {
+     "dep": "18:25",
+     "arr": "21:55",
+     "airline": "Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 122
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "18:25",
+     "arr": "21:55",
+     "airline": "Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 79
+    },
+    {
+     "dep": "14:20",
+     "arr": "18:05",
+     "airline": "LOT",
+     "duration": "2h 45m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 106
+    },
+    {
+     "dep": "13:05",
+     "arr": "16:35",
+     "airline": "SKY express",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 110
+    },
+    {
+     "dep": "09:20",
+     "arr": "13:00",
+     "airline": "LOT",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 116
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "19:25",
+     "arr": "23:05",
+     "airline": "Wizz Air",
+     "duration": "2h 40m",
+     "via": null,
+     "from": "WMI",
+     "to": "ATH",
+     "price": 70
+    },
+    {
+     "dep": "18:40",
+     "arr": "22:10",
+     "airline": "SKY express",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 75
+    },
+    {
+     "dep": "16:35",
+     "arr": "20:10",
+     "airline": "Ryanair",
+     "duration": "2h 35m",
+     "via": null,
+     "from": "WMI",
+     "to": "ATH",
+     "price": 75
+    },
+    {
+     "dep": "18:25",
+     "arr": "21:55",
+     "airline": "Aegean",
+     "duration": "2h 30m",
+     "via": null,
+     "from": "WAW",
+     "to": "ATH",
+     "price": 97
+    }
+   ]
+  },
+  "WAW>KGS": {
+   "2027-06-01": [
+    {
+     "dep": "11:55",
+     "arr": "17:30",
+     "airline": "Aegean",
+     "duration": "4h 35m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 154
+    },
+    {
+     "dep": "11:55",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "11h 40m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 154
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "13:05",
+     "arr": "21:55",
+     "airline": "SKY express",
+     "duration": "7h 50m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 98
+    },
+    {
+     "dep": "13:05",
+     "arr": "08:05+1",
+     "airline": "SKY express",
+     "duration": "18h",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 111
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "18:25",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "5h 10m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 129
+    },
+    {
+     "dep": "18:25",
+     "arr": "12:35+1",
+     "airline": "Aegean",
+     "duration": "17h 10m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 147
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "18:40",
+     "arr": "08:05+1",
+     "airline": "SKY express",
+     "duration": "12h 25m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 111
+    },
+    {
+     "dep": "18:25",
+     "arr": "00:35+1",
+     "airline": "Aegean",
+     "duration": "5h 10m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "KGS",
+     "price": 154
+    }
+   ]
+  },
+  "WAW>RHO": {
+   "2027-06-01": [
+    {
+     "dep": "10:25",
+     "arr": "14:20",
+     "airline": "Ryanair",
+     "duration": "2h 55m",
+     "via": null,
+     "from": "WMI",
+     "to": "RHO",
+     "price": 121
+    },
+    {
+     "dep": "11:55",
+     "arr": "20:00",
+     "airline": "Aegean",
+     "duration": "7h 5m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 147
+    },
+    {
+     "dep": "11:55",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "11h 15m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 147
+    }
+   ],
+   "2027-06-02": [
+    {
+     "dep": "05:40",
+     "arr": "09:35",
+     "airline": "Ryanair",
+     "duration": "2h 55m",
+     "via": null,
+     "from": "WMI",
+     "to": "RHO",
+     "price": 121
+    },
+    {
+     "dep": "13:05",
+     "arr": "18:35",
+     "airline": "SKY express",
+     "duration": "4h 30m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 98
+    },
+    {
+     "dep": "18:25",
+     "arr": "12:40+1",
+     "airline": "Aegean",
+     "duration": "17h 15m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 143
+    }
+   ],
+   "2027-06-03": [
+    {
+     "dep": "18:25",
+     "arr": "00:10+1",
+     "airline": "Aegean",
+     "duration": "4h 45m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 123
+    },
+    {
+     "dep": "18:25",
+     "arr": "09:00+1",
+     "airline": "Aegean",
+     "duration": "13h 35m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 162
+    }
+   ],
+   "2027-06-04": [
+    {
+     "dep": "06:00",
+     "arr": "09:55",
+     "airline": "Ryanair",
+     "duration": "2h 55m",
+     "via": null,
+     "from": "WMI",
+     "to": "RHO",
+     "price": 136
+    },
+    {
+     "dep": "18:40",
+     "arr": "07:50+1",
+     "airline": "SKY express",
+     "duration": "12h 10m",
+     "via": "ATH",
+     "from": "WAW",
+     "to": "RHO",
+     "price": 111
+    }
+   ]
+  }
+ }
+}
