@@ -11,17 +11,31 @@
       href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mynerve&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="page-shell">
+      <details class="section-menu" id="section-menu">
+        <summary class="section-menu-toggle">
+          <span class="section-menu-icon" aria-hidden="true"></span>
+          <span class="visually-hidden" id="section-menu-label" data-i18n="menuLabel">Section menu</span>
+        </summary>
+        <nav class="section-menu-links" aria-labelledby="section-menu-label">
+          <a href="#hero" data-i18n="homeLabel">Home</a>
+          <a href="#wedding-info" data-i18n="weddingInfoLabel">Wedding details</a>
+          <a href="#our-story" data-i18n="storyLabel">Who are we?</a>
+          <a href="#schedule" data-i18n="scheduleLabel">Schedule</a>
+          <a href="#travel" data-i18n="travelTitle">Travel &amp; Stay</a>
+          <a href="#travel-planner" data-i18n="plannerLabel">Travel planner</a>
+        </nav>
+      </details>
       <div class="language-switcher" aria-label="Language switcher">
         <button class="lang-btn" data-lang="el" type="button">EL</button>
         <button class="lang-btn" data-lang="pl" type="button">PL</button>
         <button class="lang-btn" data-lang="en" type="button">EN</button>
       </div>
 
-      <header class="hero">
+      <header id="hero" class="hero">
         <div id="hero-media" class="hero-media" aria-hidden="true"></div>
         <div class="hero-overlay">
           <div class="hero-top">
@@ -120,6 +134,6 @@
       </footer>
     </div>
 
-    <script src="script.js?v=5" type="module"></script>
+    <script src="script.js?v=6" type="module"></script>
   </body>
 </html>

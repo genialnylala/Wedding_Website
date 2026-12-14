@@ -39,6 +39,7 @@ The site supports three languages:
 
 Use the language switcher in the header or `?lang=en|pl|el` in the URL.
 The selected language is saved in local storage.
+The menu at the top left links to the main sections and travel planner.
 
 ## Local preview
 

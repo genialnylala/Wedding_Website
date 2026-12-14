@@ -7,6 +7,10 @@ const SITE_BASE_URL = new URL(".", window.location.href);
 
 const UI_TEXT = {
   en: {
+    menuLabel: "Section menu",
+    homeLabel: "Home",
+    weddingInfoLabel: "Wedding details",
+    plannerLabel: "Travel planner",
     dateLabel: "Wedding date",
     locationLabel: "Location",
     countdownLabel: "Day countdown",
@@ -27,6 +31,10 @@ const UI_TEXT = {
     errorBody: "Please check your content files in /content and try again."
   },
   pl: {
+    menuLabel: "Menu sekcji",
+    homeLabel: "Strona główna",
+    weddingInfoLabel: "Szczegóły ślubu",
+    plannerLabel: "Planer podróży",
     dateLabel: "Data ślubu",
     locationLabel: "Miejsce",
     countdownLabel: "Odliczanie",
@@ -47,6 +55,10 @@ const UI_TEXT = {
     errorBody: "Sprawdź pliki w /content i spróbuj ponownie."
   },
   el: {
+    menuLabel: "Μενού ενοτήτων",
+    homeLabel: "Αρχική",
+    weddingInfoLabel: "Λεπτομέρειες γάμου",
+    plannerLabel: "Πλάνο ταξιδιού",
     dateLabel: "Ημερομηνία γάμου",
     locationLabel: "Τοποθεσία",
     countdownLabel: "Αντίστροφη μέτρηση",
@@ -1203,10 +1215,33 @@ function setupLanguageSwitcher(initialLang) {
   setActiveLanguageButton(initialLang);
 }
 
+function setupSectionMenu() {
+  const menu = byId("section-menu");
+  const toggle = menu.querySelector("summary");
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      menu.open = false;
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+  menu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      toggle.focus();
+    }
+  });
+}
+
 async function start() {
   const lang = getSelectedLanguage();
   applyLanguageToUrl(lang);
   setupLanguageSwitcher(lang);
+  setupSectionMenu();
   try {
     await renderWebsite(lang);
     setupRevealAnimations();
