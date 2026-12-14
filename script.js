@@ -10,7 +10,7 @@ const UI_TEXT = {
     menuLabel: "Section menu",
     homeLabel: "Home",
     weddingInfoLabel: "Wedding details",
-    plannerLabel: "Travel planner",
+    plannerLabel: "AI travel planning assistant",
     dateLabel: "Wedding date",
     locationLabel: "Location",
     countdownLabel: "Day countdown",
@@ -34,7 +34,7 @@ const UI_TEXT = {
     menuLabel: "Menu sekcji",
     homeLabel: "Strona główna",
     weddingInfoLabel: "Szczegóły ślubu",
-    plannerLabel: "Planer podróży",
+    plannerLabel: "Asystent AI do planowania podróży",
     dateLabel: "Data ślubu",
     locationLabel: "Miejsce",
     countdownLabel: "Odliczanie",
@@ -58,7 +58,7 @@ const UI_TEXT = {
     menuLabel: "Μενού ενοτήτων",
     homeLabel: "Αρχική",
     weddingInfoLabel: "Λεπτομέρειες γάμου",
-    plannerLabel: "Πλάνο ταξιδιού",
+    plannerLabel: "Βοηθός AI για τον σχεδιασμό ταξιδιού",
     dateLabel: "Ημερομηνία γάμου",
     locationLabel: "Τοποθεσία",
     countdownLabel: "Αντίστροφη μέτρηση",
@@ -1217,21 +1217,34 @@ function setupLanguageSwitcher(initialLang) {
 
 function setupSectionMenu() {
   const menu = byId("section-menu");
-  const toggle = menu.querySelector("summary");
+  const toggle = menu.querySelector(".section-menu-toggle");
+  const links = byId("section-menu-links");
 
+  function setOpen(open) {
+    if (!open && links.contains(document.activeElement)) {
+      toggle.focus({ preventScroll: true });
+    }
+    toggle.setAttribute("aria-expanded", String(open));
+    links.setAttribute("aria-hidden", String(!open));
+    links.inert = !open;
+  }
+
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
-      menu.open = false;
+      setOpen(false);
     }
   });
   document.addEventListener("click", (event) => {
     if (!menu.contains(event.target)) {
-      menu.open = false;
+      setOpen(false);
     }
   });
-  menu.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.open) {
-      menu.open = false;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
       toggle.focus();
     }
   });
